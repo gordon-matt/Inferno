@@ -1,27 +1,27 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
-  </PropertyGroup>
-  <ItemGroup>
-    <FrameworkReference Include="Microsoft.AspNetCore.App" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Inferno.Tasks\Inferno.Tasks.csproj" />
-    <ProjectReference Include="..\Inferno.Web\Inferno.Web.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <InternalsVisibleTo Include="Inferno.Tests" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="BlogKrafter.Data" />
-    <PackageReference Include="BlogKrafter.Services" />
-    <PackageReference Include="GridKrafter.Components" />
-    <PackageReference Include="Localize.Core" />
-    <PackageReference Include="Localize.Data" />
-    <PackageReference Include="Localize.Services" />
-    <PackageReference Include="PageKrafter.Components" />
-    <PackageReference Include="Pickstack" />
-  </ItemGroup>
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+	</PropertyGroup>
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Inferno.Tasks\Inferno.Tasks.csproj" />
+		<ProjectReference Include="..\Inferno.Web\Inferno.Web.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<InternalsVisibleTo Include="Inferno.Tests" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="BlogKrafter.Data" />
+		<PackageReference Include="BlogKrafter.Services" />
+		<PackageReference Include="GridKrafter.Components" />
+		<PackageReference Include="Localize.Core" />
+		<PackageReference Include="Localize.Data" />
+		<PackageReference Include="Localize.Services" />
+		<PackageReference Include="PageKrafter.Components" />
+		<PackageReference Include="Pickstack" />
+	</ItemGroup>
 </Project>

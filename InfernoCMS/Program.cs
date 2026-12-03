@@ -37,8 +37,8 @@ using Kameleon;
 using Kameleon.Components;
 using Kameleon.Data.Sql;
 using Kameleon.Tenancy;
-using Localize.Components;
-using Localize.Components.Pages;
+using Localize.Admin;
+using Localize.Admin.Pages;
 using LogVue;
 using LogVue.Data.Sql;
 using Microsoft.AspNetCore.Authorization;
@@ -124,7 +124,7 @@ services.ConfigureApplicationCookie(options =>
 services.AddInfernoIdentity().AddDefaultUI();
 services.AddSingleton<IAuthProviderService>(new AuthProviderService(AuthProvider.Identity, null));
 services.AddNetForgeComponents(ui => ui.ThemeStorageKey = "inferno.theme");
-services.AddNetForgeToolbarItem<LanguageMenu>();
+//services.AddNetForgeToolbarItem<LanguageMenu>();
 services.AddLogVue(options => options.Title = "Inferno CMS");
 // The connection string comes from installation. Until then LogVue starts without a store.
 if (!string.IsNullOrWhiteSpace(connectionString))

@@ -17,13 +17,13 @@
     <PackageReference Include="BlogKrafter.Data.Sql" />
     <PackageReference Include="Dependo.Autofac" />
     <PackageReference Include="IdentityNexus" />
+    <PackageReference Include="Localize.Admin" />
     <PackageReference Include="PageKrafter.Components" />
     <PackageReference Include="EPPlus" />
     <PackageReference Include="Extenso.AspNetCore.Mvc" />
     <PackageReference Include="Flatmate" />
     <PackageReference Include="Kameleon" />
     <PackageReference Include="Kameleon.Data.Sql" />
-    <PackageReference Include="Localize.Components" />
     <PackageReference Include="LogVue" />
     <PackageReference Include="LogVue.Data.Sql" />
     <PackageReference Include="LogVue.Providers.Serilog" />
