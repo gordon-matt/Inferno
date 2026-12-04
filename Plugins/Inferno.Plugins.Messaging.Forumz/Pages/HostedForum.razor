@@ -1,6 +1,9 @@
 @page "/forums"
 @page "/forums/{*Path}"
 @layout global::Forumz.Components.Shared.ForumHostLayout
+@using global::Forumz.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer L
 
 @switch (page)
 {
@@ -32,7 +35,7 @@
         <Topic TopicId="id" />
         break;
     default:
-        <EmptyState Icon="search" Title="That page isn't here" Description="The link doesn't match a forum page." />
+        <EmptyState Icon="search" Title="@L[ForumzStrings.Nav.PageMissing]" Description="@L[ForumzStrings.Nav.PageMissingBody]" />
         break;
 }
 

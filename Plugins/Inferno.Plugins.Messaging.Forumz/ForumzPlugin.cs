@@ -8,6 +8,7 @@ using Inferno.Web.ContentManagement.Infrastructure;
 using Inferno.Web.Infrastructure;
 using Inferno.Web.Navigation;
 using Inferno.Web.Security.Permissions;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Pluginz;
@@ -52,6 +53,12 @@ public sealed class ForumzPlugin : PluginBase, IWebPlugin
         services.AddSingleton<INavigationProvider, ForumzNavigationProvider>();
         services.AddSingleton<IAutoMenuProvider, ForumzAutoMenuProvider>();
     }
+
+    /// <inheritdoc />
+    public void Configure(IApplicationBuilder app, PluginRuntimeContext context) =>
+        // Selects the request culture before the forum pages run. A host that already called
+        // UseLocalize, including Inferno, ignores this second call.
+        app.UseForumz();
 
     /// <inheritdoc />
     public void MapEndpoints(IEndpointRouteBuilder endpoints, PluginRuntimeContext context) =>
