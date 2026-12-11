@@ -66,11 +66,11 @@ public sealed class ContentDashboardContributor : IDashboardContributor
     public int Order => 0;
 
     /// <summary>The statistic, activity, mix, recent, attention, scheduled, shortcut, role, and account widgets.</summary>
-    public IReadOnlyList<WidgetDefinition> Widgets { get; } =
+    public IReadOnlyList<WidgetDefinition> Widgets =>
     [
-        WidgetDefinition.For<StatWidget>(DashboardKinds.Stat, "Statistic").With(definition =>
+        WidgetDefinition.For<StatWidget>(DashboardKinds.Stat, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.Statistic)).With(definition =>
         {
-            definition.Description = "A count of pages, posts, drafts, scheduled posts, items needing attention, or accounts.";
+            definition.Description = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.StatisticDescription);
             definition.Icon = "activity";
             definition.W = 2;
             definition.H = 2;
@@ -82,19 +82,19 @@ public sealed class ContentDashboardContributor : IDashboardContributor
             [
                 WidgetOption.Select(
                     "metric",
-                    "Show",
+                    Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.ShowMetric),
                     DashboardMetrics.PublishedPages,
-                    (DashboardMetrics.PublishedPages, "Published pages"),
-                    (DashboardMetrics.PublishedPosts, "Published posts"),
-                    (DashboardMetrics.Drafts, "Drafts"),
-                    (DashboardMetrics.ScheduledPosts, "Scheduled posts"),
-                    (DashboardMetrics.Attention, "Needs attention"),
-                    (DashboardMetrics.Users, "Accounts")),
+                    (DashboardMetrics.PublishedPages, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.PublishedPages)),
+                    (DashboardMetrics.PublishedPosts, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.PublishedPosts)),
+                    (DashboardMetrics.Drafts, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.Drafts)),
+                    (DashboardMetrics.ScheduledPosts, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.ScheduledPosts)),
+                    (DashboardMetrics.Attention, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.NeedsAttention)),
+                    (DashboardMetrics.Users, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.Accounts))),
             ];
         }),
-        WidgetDefinition.For<ActivityWidget>(DashboardKinds.Activity, "Content activity").With(definition =>
+        WidgetDefinition.For<ActivityWidget>(DashboardKinds.Activity, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.ContentActivity)).With(definition =>
         {
-            definition.Description = "Pages and posts updated over the last eight weeks.";
+            definition.Description = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.ContentActivityDescription);
             definition.Icon = "chart";
             definition.Color = "blue";
             definition.W = 8;
@@ -102,9 +102,9 @@ public sealed class ContentDashboardContributor : IDashboardContributor
             definition.MinW = 4;
             definition.MinH = 4;
         }),
-        WidgetDefinition.For<MixWidget>(DashboardKinds.Mix, "Content mix").With(definition =>
+        WidgetDefinition.For<MixWidget>(DashboardKinds.Mix, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.ContentMix)).With(definition =>
         {
-            definition.Description = "How pages and posts are split between published, draft and the rest.";
+            definition.Description = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.ContentMixDescription);
             definition.Icon = "layout";
             definition.Color = "violet";
             definition.W = 4;
@@ -112,18 +112,18 @@ public sealed class ContentDashboardContributor : IDashboardContributor
             definition.MinW = 3;
             definition.MinH = 4;
         }),
-        WidgetDefinition.For<RecentWidget>(DashboardKinds.Recent, "Recently edited").With(definition =>
+        WidgetDefinition.For<RecentWidget>(DashboardKinds.Recent, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.RecentlyEdited)).With(definition =>
         {
-            definition.Description = "The pages and posts edited most recently.";
+            definition.Description = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.RecentlyEditedDescription);
             definition.Icon = "pencil";
             definition.W = 7;
             definition.H = 6;
             definition.MinW = 4;
             definition.MinH = 4;
         }),
-        WidgetDefinition.For<AttentionWidget>(DashboardKinds.Attention, "Needs attention").With(definition =>
+        WidgetDefinition.For<AttentionWidget>(DashboardKinds.Attention, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.NeedsAttention)).With(definition =>
         {
-            definition.Description = "Drafts left untouched, missing search text, switched-off pages and locked accounts.";
+            definition.Description = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.AttentionDescription);
             definition.Icon = "alert";
             definition.Color = "orange";
             definition.W = 5;
@@ -131,9 +131,9 @@ public sealed class ContentDashboardContributor : IDashboardContributor
             definition.MinW = 3;
             definition.MinH = 4;
         }),
-        WidgetDefinition.For<ScheduledWidget>(DashboardKinds.Scheduled, "Scheduled posts").With(definition =>
+        WidgetDefinition.For<ScheduledWidget>(DashboardKinds.Scheduled, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.ScheduledPosts)).With(definition =>
         {
-            definition.Description = "Posts that will be published later.";
+            definition.Description = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.ScheduledPostsDescription);
             definition.Icon = "clock";
             definition.Color = "teal";
             definition.W = 6;
@@ -141,9 +141,9 @@ public sealed class ContentDashboardContributor : IDashboardContributor
             definition.MinW = 3;
             definition.MinH = 3;
         }),
-        WidgetDefinition.For<ShortcutsWidget>(DashboardKinds.Shortcuts, "Shortcuts").With(definition =>
+        WidgetDefinition.For<ShortcutsWidget>(DashboardKinds.Shortcuts, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.Shortcuts)).With(definition =>
         {
-            definition.Description = "The admin sections this account can open.";
+            definition.Description = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.ShortcutsDescription);
             definition.Icon = "link";
             definition.W = 6;
             definition.H = 4;
@@ -151,9 +151,9 @@ public sealed class ContentDashboardContributor : IDashboardContributor
             definition.MinH = 3;
             definition.AutoHeight = true;
         }),
-        WidgetDefinition.For<RolesWidget>(DashboardKinds.Roles, "Roles").With(definition =>
+        WidgetDefinition.For<RolesWidget>(DashboardKinds.Roles, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.Roles)).With(definition =>
         {
-            definition.Description = "How many accounts are in each role.";
+            definition.Description = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.RolesDescription);
             definition.Icon = "users";
             definition.Color = "indigo";
             definition.W = 6;
@@ -161,9 +161,9 @@ public sealed class ContentDashboardContributor : IDashboardContributor
             definition.MinW = 3;
             definition.MinH = 4;
         }),
-        WidgetDefinition.For<AccountsWidget>(DashboardKinds.Accounts, "Accounts").With(definition =>
+        WidgetDefinition.For<AccountsWidget>(DashboardKinds.Accounts, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.Accounts)).With(definition =>
         {
-            definition.Description = "Accounts on this site.";
+            definition.Description = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.AccountsDescription);
             definition.Icon = "users";
             definition.W = 6;
             definition.H = 5;
@@ -176,27 +176,29 @@ public sealed class ContentDashboardContributor : IDashboardContributor
     /// <param name="board">The board being filled. Existing items are left in place.</param>
     public void AddDefaults(DashboardBoard board)
     {
-        board.Sections.Add(new DashboardSection { Id = "overview", Title = "Overview", Icon = "home" });
-        board.Sections.Add(new DashboardSection { Id = "content", Title = "Content", Icon = "pencil" });
-        board.Sections.Add(new DashboardSection { Id = "people", Title = "People", Icon = "users" });
+        board.Sections.Add(new DashboardSection { Id = "overview", Title = Text(InfernoCmsLocalizableStrings.Dashboard.Overview), Icon = "home" });
+        board.Sections.Add(new DashboardSection { Id = "content", Title = Text(InfernoCmsLocalizableStrings.Dashboard.ContentSection), Icon = "pencil" });
+        board.Sections.Add(new DashboardSection { Id = "people", Title = Text(InfernoCmsLocalizableStrings.Dashboard.People), Icon = "users" });
 
-        board.Items.Add(Stat("published-pages", "Published pages", "code", "green", DashboardMetrics.PublishedPages, 0));
-        board.Items.Add(Stat("published-posts", "Published posts", "file", "blue", DashboardMetrics.PublishedPosts, 2));
-        board.Items.Add(Stat("drafts", "Drafts", "pencil", "amber", DashboardMetrics.Drafts, 4));
-        board.Items.Add(Stat("scheduled", "Scheduled", "clock", "teal", DashboardMetrics.ScheduledPosts, 6));
-        board.Items.Add(Stat("attention", "Needs attention", "alert", "orange", DashboardMetrics.Attention, 8));
-        board.Items.Add(Stat("accounts", "Accounts", "users", "violet", DashboardMetrics.Users, 10));
-        board.Items.Add(Item(DashboardKinds.Activity, "activity", "Content updated", "chart", "blue", "overview", 0, 2, 8, 5));
-        board.Items.Add(Item(DashboardKinds.Mix, "mix", "Content mix", "layout", "violet", "overview", 8, 2, 4, 5));
+        board.Items.Add(Stat("published-pages", Text(InfernoCmsLocalizableStrings.Dashboard.PublishedPages), "code", "green", DashboardMetrics.PublishedPages, 0));
+        board.Items.Add(Stat("published-posts", Text(InfernoCmsLocalizableStrings.Dashboard.PublishedPosts), "file", "blue", DashboardMetrics.PublishedPosts, 2));
+        board.Items.Add(Stat("drafts", Text(InfernoCmsLocalizableStrings.Dashboard.Drafts), "pencil", "amber", DashboardMetrics.Drafts, 4));
+        board.Items.Add(Stat("scheduled", Text(InfernoCmsLocalizableStrings.Dashboard.Scheduled), "clock", "teal", DashboardMetrics.ScheduledPosts, 6));
+        board.Items.Add(Stat("attention", Text(InfernoCmsLocalizableStrings.Dashboard.NeedsAttention), "alert", "orange", DashboardMetrics.Attention, 8));
+        board.Items.Add(Stat("accounts", Text(InfernoCmsLocalizableStrings.Dashboard.Accounts), "users", "violet", DashboardMetrics.Users, 10));
+        board.Items.Add(Item(DashboardKinds.Activity, "activity", Text(InfernoCmsLocalizableStrings.Dashboard.ContentUpdated), "chart", "blue", "overview", 0, 2, 8, 5));
+        board.Items.Add(Item(DashboardKinds.Mix, "mix", Text(InfernoCmsLocalizableStrings.Dashboard.ContentMix), "layout", "violet", "overview", 8, 2, 4, 5));
 
-        board.Items.Add(Item(DashboardKinds.Recent, "recent", "Recently edited", "pencil", null, "content", 0, 0, 7, 6));
-        board.Items.Add(Item(DashboardKinds.Attention, "needs-attention", "Needs attention", "alert", "orange", "content", 7, 0, 5, 6));
-        board.Items.Add(Item(DashboardKinds.Scheduled, "scheduled-list", "Scheduled posts", "clock", "teal", "content", 0, 6, 6, 4));
-        board.Items.Add(Item(DashboardKinds.Shortcuts, "shortcuts", "Shortcuts", "link", null, "content", 6, 6, 6, 4));
+        board.Items.Add(Item(DashboardKinds.Recent, "recent", Text(InfernoCmsLocalizableStrings.Dashboard.RecentlyEdited), "pencil", null, "content", 0, 0, 7, 6));
+        board.Items.Add(Item(DashboardKinds.Attention, "needs-attention", Text(InfernoCmsLocalizableStrings.Dashboard.NeedsAttention), "alert", "orange", "content", 7, 0, 5, 6));
+        board.Items.Add(Item(DashboardKinds.Scheduled, "scheduled-list", Text(InfernoCmsLocalizableStrings.Dashboard.ScheduledPosts), "clock", "teal", "content", 0, 6, 6, 4));
+        board.Items.Add(Item(DashboardKinds.Shortcuts, "shortcuts", Text(InfernoCmsLocalizableStrings.Dashboard.Shortcuts), "link", null, "content", 6, 6, 6, 4));
 
-        board.Items.Add(Item(DashboardKinds.Roles, "roles", "Roles", "users", "indigo", "people", 0, 0, 6, 5));
-        board.Items.Add(Item(DashboardKinds.Accounts, "account-list", "Accounts", "users", null, "people", 6, 0, 6, 5));
+        board.Items.Add(Item(DashboardKinds.Roles, "roles", Text(InfernoCmsLocalizableStrings.Dashboard.Roles), "users", "indigo", "people", 0, 0, 6, 5));
+        board.Items.Add(Item(DashboardKinds.Accounts, "account-list", Text(InfernoCmsLocalizableStrings.Dashboard.Accounts), "users", null, "people", 6, 0, 6, 5));
     }
+
+    private static string Text(string key) => Inferno.Web.Localization.LocalText.Get(key);
 
     private static DashboardItem Stat(string id, string title, string icon, string color, string metric, int x) =>
         Item(DashboardKinds.Stat, id, title, icon, color, "overview", x, 0, 2, 2, WidgetChrome.Plain, new JsonObject { ["metric"] = metric });

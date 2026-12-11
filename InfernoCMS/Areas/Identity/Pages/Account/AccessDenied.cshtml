@@ -1,9 +1,9 @@
 ﻿@page
 @model AccessDeniedModel
 @{
-    ViewData["Title"] = "Access denied";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageAccessDenied];
 }
 
 <h1>@ViewData["Title"]</h1>
-<p class="nf-hint">You do not have access to this resource.</p>
-<p class="nf-hint"><a href="/admin">Back to admin</a></p>
+<p class="nf-hint">@T[LocalizableStrings.Errors.AccessDenied]</p>
+<p class="nf-hint"><a href="/admin">@T[LocalizableStrings.Errors.BackToAdmin]</a></p>

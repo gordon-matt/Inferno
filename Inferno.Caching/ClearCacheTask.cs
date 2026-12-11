@@ -1,5 +1,6 @@
 ﻿using Dependo;
 using Inferno.Tasks;
+using Localize;
 
 namespace Inferno.Caching;
 
@@ -9,7 +10,7 @@ namespace Inferno.Caching;
 public class ClearCacheTask : ITask
 {
     /// <summary>The name shown for this job.</summary>
-    public string Name => "Clear Cache Task";
+    public string Name => LocalizeRuntime.GetString(CachingLocalizableStrings.ClearCacheTask);
 
     /// <summary>Ten minutes, until an administrator changes it.</summary>
     public int DefaultInterval => 600;

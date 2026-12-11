@@ -1,8 +1,8 @@
 ﻿@page
 @model LockoutModel
 @{
-    ViewData["Title"] = "Locked out";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageLockedOut];
 }
 
 <h1>@ViewData["Title"]</h1>
-<p class="nf-hint">This account has been locked out. Try again later.</p>
+<p class="nf-hint">@T[LocalizableStrings.Account.Lockout]</p>

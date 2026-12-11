@@ -101,12 +101,12 @@ public class TenantAdminService(
     {
         if (string.IsNullOrWhiteSpace(tenant.Name))
         {
-            return Result<Tenant>.Invalid(new ValidationError { Identifier = nameof(Tenant.Name), ErrorMessage = "Enter a name." });
+            return Result<Tenant>.Invalid(new ValidationError { Identifier = nameof(Tenant.Name), ErrorMessage = Localization.LocalText.Get(InfernoWebLocalizableStrings.Validation.EnterName) });
         }
 
         if (string.IsNullOrWhiteSpace(tenant.Url))
         {
-            return Result<Tenant>.Invalid(new ValidationError { Identifier = nameof(Tenant.Url), ErrorMessage = "Enter the site URL." });
+            return Result<Tenant>.Invalid(new ValidationError { Identifier = nameof(Tenant.Url), ErrorMessage = Localization.LocalText.Get(InfernoWebLocalizableStrings.Validation.EnterSiteUrl) });
         }
 
         try
@@ -153,7 +153,7 @@ public class TenantAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not save tenant {TenantId}", tenant.Id);
-            return Result<Tenant>.Error("The tenant could not be saved.");
+            return Result<Tenant>.Error(Localization.LocalText.Get(InfernoWebLocalizableStrings.Validation.TenantSaveFailed));
         }
     }
 
@@ -176,7 +176,7 @@ public class TenantAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not delete tenant {TenantId}", id);
-            return Result.Error("The tenant could not be deleted.");
+            return Result.Error(Localization.LocalText.Get(InfernoWebLocalizableStrings.Validation.TenantDeleteFailed));
         }
     }
 

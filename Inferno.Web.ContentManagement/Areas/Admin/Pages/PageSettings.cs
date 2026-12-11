@@ -16,7 +16,7 @@ public class PageSettings : ISettings
     #region ISettings Members
 
     /// <inheritdoc />
-    public string Name => "CMS: Page Settings";
+    public string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.Settings.Pages.GroupName);
 
     /// <inheritdoc />
     public bool IsTenantRestricted => false;

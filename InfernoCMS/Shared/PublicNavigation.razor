@@ -20,12 +20,12 @@
                 </AuthorizeView>
                 <li class="nav-item">
                     <form method="post" action="/Identity/Account/LogOut" data-enhance="false">
-                        <button type="submit" class="nav-link btn btn-link">Log out</button>
+                        <button type="submit" class="nav-link btn btn-link">@T[InfernoWebLocalizableStrings.Account.LogOut]</button>
                     </form>
                 </li>
             </Authorized>
             <NotAuthorized>
-                <li class="nav-item"><a class="nav-link" href="/Identity/Account/Login">Log in</a></li>
+                <li class="nav-item"><a class="nav-link" href="/Identity/Account/Login">@T[InfernoWebLocalizableStrings.Account.LogIn]</a></li>
             </NotAuthorized>
         </AuthorizeView>
         @if (SiteSettings.ShowLanguageSwitcher)

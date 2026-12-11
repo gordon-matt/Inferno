@@ -13,9 +13,9 @@
             <FocusOnNavigate RouteData="@routeData" Selector="h1" />
         </Found>
         <NotFound>
-            <PageTitle>Not found</PageTitle>
+            <PageTitle>@T[InfernoWebLocalizableStrings.General.NotFound]</PageTitle>
             <LayoutView Layout="@typeof(ErrorLayout)">
-                <p role="alert">Sorry, there's nothing at this address.</p>
+                <p role="alert">@T[InfernoWebLocalizableStrings.General.NotFoundMessage]</p>
             </LayoutView>
         </NotFound>
     </Router>

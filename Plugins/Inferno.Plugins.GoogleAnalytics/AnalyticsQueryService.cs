@@ -64,7 +64,7 @@ public sealed class AnalyticsBundle
     public static AnalyticsBundle NotConfigured() => new()
     {
         IsConfigured = false,
-        Error = "Add a GA4 property ID and a service account key to show visitor numbers.",
+        Error = Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.NotConfigured),
     };
 
     /// <summary>A configured bundle whose reports failed.</summary>
@@ -230,7 +230,7 @@ public sealed class AnalyticsQueryService(
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException)
         {
             logger.LogWarning(exception, "Google Analytics could not be reached for tenant {TenantId}.", tenantId);
-            return AnalyticsBundle.Failed("Google Analytics could not be reached.");
+            return AnalyticsBundle.Failed(Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.CouldNotReach));
         }
     }
 

@@ -1,13 +1,13 @@
 @page
 @model DeletePersonalDataModel
 @{
-    ViewData["Title"] = "Delete Personal Data";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageDeleteData];
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
 <h3>@ViewData["Title"]</h3>
 <div class="nf-callout nf-callout-danger" role="alert">
-    <p><strong>Deleting this data permanently removes your account, and this cannot be recovered.</strong></p>
+    <p><strong>@T[LocalizableStrings.Account.DeleteWarning]</strong></p>
 </div>
 <form id="delete-user" method="post">
     <div asp-validation-summary="ModelOnly" class="nf-validation" role="alert"></div>
@@ -19,7 +19,7 @@
             <span asp-validation-for="Input.Password" class="nf-validation"></span>
         </div>
     }
-    <button class="nf-button nf-button-danger-solid nf-button-block" type="submit">Delete data and close my account</button>
+    <button class="nf-button nf-button-danger-solid nf-button-block" type="submit">@T[LocalizableStrings.Account.DeleteAccount]</button>
 </form>
 
 @section Scripts {

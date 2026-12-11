@@ -1,7 +1,9 @@
 @using Heroicsoft.NetForge.Components.Forms
 @using Inferno.Web.Components
+@using Microsoft.Extensions.Localization
 @inherits SettingsEditor<ForumSettings>
+@inject IStringLocalizer Localizer
 
 <Switch @bind-Value="Model.OpenInNewTab"
-        Label="Open in a new tab"
-        Description="The forum keeps its own top bar. Leave this off to show it under the site menu." />
+        Label="@Localizer[ForumzLocalizableStrings.OpenInNewTab]"
+        Description="@Localizer[ForumzLocalizableStrings.OpenInNewTabHint]" />

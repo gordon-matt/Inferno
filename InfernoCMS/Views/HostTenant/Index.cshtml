@@ -1,4 +1,7 @@
 @model IReadOnlyList<Inferno.Tenants.Entities.Tenant>
+@using InfernoCMS
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer T
 @{
     Layout = null;
 }
@@ -7,7 +10,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Choose a site</title>
+    <title>@T[LocalizableStrings.Host.ChooseSite]</title>
     <style>
         body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
         main { max-width: 40rem; margin: 4rem auto; padding: 0 1rem; }
@@ -22,11 +25,11 @@
 </head>
 <body>
     <main>
-        <h1>Choose a site</h1>
-        <p>This host is not assigned to a tenant. Pick the site to open. The choice stays on this browser.</p>
+        <h1>@T[LocalizableStrings.Host.ChooseSite]</h1>
+        <p>@T[LocalizableStrings.Host.Intro]</p>
         @if (Model.Count == 0)
         {
-            <p>No tenants have been created yet.</p>
+            <p>@T[LocalizableStrings.Host.None]</p>
         }
         else
         {

@@ -2,7 +2,7 @@
 
 @if (languages.Count > 0)
 {
-    <ActionMenu Icon="translate" Label="Language">
+    <ActionMenu Icon="translate" Label="@T[InfernoWebLocalizableStrings.Localization.Language]">
         @foreach (var language in languages)
         {
             <ActionMenuItem Text="@language.Name"

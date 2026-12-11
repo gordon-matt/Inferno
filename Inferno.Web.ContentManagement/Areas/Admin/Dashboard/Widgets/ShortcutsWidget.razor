@@ -8,14 +8,14 @@
 
 @if (visible.Count == 0)
 {
-    <p class="nf-muted">No admin sections are available for this account.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.NoAdminSections]</p>
 }
 else
 {
     <div class="inferno-shortcuts">
         @foreach (var group in visible.GroupBy(tile => tile.Group))
         {
-            <p class="inferno-shortcuts-heading">@group.Key</p>
+            <p class="inferno-shortcuts-heading">@T[group.Key]</p>
             @foreach (var tile in group)
             {
                 <a href="@tile.Href" target="@(tile.NewTab ? "_blank" : null)" rel="@(tile.NewTab ? "noopener noreferrer" : null)" data-enhance-nav="@(tile.FullReload || tile.NewTab ? "false" : null)">
@@ -32,19 +32,19 @@ else
 
     private static readonly Shortcut[] Tiles =
     [
-        new("Content", "/admin/pages/index", "code", InfernoCmsLocalizableStrings.Pages.Title),
-        new("Content", "/admin/blog/posts", "link", InfernoWebLocalizableStrings.Dashboard.Cards.Blog),
-        new("Content", "/admin/menus/index", "menu", InfernoWebLocalizableStrings.Dashboard.Cards.Menus),
-        new("Content", "/admin/blocks/content-blocks", "grid", InfernoWebLocalizableStrings.Dashboard.Cards.ContentBlocks),
-        new("Content", "/admin/media/index", "image", InfernoWebLocalizableStrings.Dashboard.Cards.Media),
-        new("Administration", "/admin/membership", "users", InfernoWebLocalizableStrings.Membership.Title, FullReload: true),
-        new("Administration", "/admin/configuration/settings/index", "settings", InfernoWebLocalizableStrings.General.Settings),
-        new("Administration", "/admin/themes", "palette", InfernoWebLocalizableStrings.General.Themes),
-        new("Administration", "/admin/tenants/index", "briefcase", InfernoWebLocalizableStrings.Tenants.Title),
-        new("Maintenance", ScheduledJobs.DashboardPath, "clock", InfernoWebLocalizableStrings.ScheduledTasks.Title, NewTab: true),
-        new("Maintenance", "/logvue", "logs", InfernoWebLocalizableStrings.Log.Title),
-        new("Maintenance", "/localize/languages", "translate", InfernoWebLocalizableStrings.Localization.Title),
-        new("Maintenance", "/pluginz", "puzzle", InfernoWebLocalizableStrings.Plugins.Title),
+        new(InfernoCmsLocalizableStrings.Dashboard.ContentSection, "/admin/pages/index", "code", InfernoCmsLocalizableStrings.Pages.Title),
+        new(InfernoCmsLocalizableStrings.Dashboard.ContentSection, "/admin/blog/posts", "link", InfernoWebLocalizableStrings.Dashboard.Cards.Blog),
+        new(InfernoCmsLocalizableStrings.Dashboard.ContentSection, "/admin/menus/index", "menu", InfernoWebLocalizableStrings.Dashboard.Cards.Menus),
+        new(InfernoCmsLocalizableStrings.Dashboard.ContentSection, "/admin/blocks/content-blocks", "grid", InfernoWebLocalizableStrings.Dashboard.Cards.ContentBlocks),
+        new(InfernoCmsLocalizableStrings.Dashboard.ContentSection, "/admin/media/index", "image", InfernoWebLocalizableStrings.Dashboard.Cards.Media),
+        new(InfernoWebLocalizableStrings.Dashboard.Administration, "/admin/membership", "users", InfernoWebLocalizableStrings.Membership.Title, FullReload: true),
+        new(InfernoWebLocalizableStrings.Dashboard.Administration, "/admin/configuration/settings/index", "settings", InfernoWebLocalizableStrings.General.Settings),
+        new(InfernoWebLocalizableStrings.Dashboard.Administration, "/admin/themes", "palette", InfernoWebLocalizableStrings.General.Themes),
+        new(InfernoWebLocalizableStrings.Dashboard.Administration, "/admin/tenants/index", "briefcase", InfernoWebLocalizableStrings.Tenants.Title),
+        new(InfernoWebLocalizableStrings.Maintenance.Title, ScheduledJobs.DashboardPath, "clock", InfernoWebLocalizableStrings.ScheduledTasks.Title, NewTab: true),
+        new(InfernoWebLocalizableStrings.Maintenance.Title, "/logvue", "logs", InfernoWebLocalizableStrings.Log.Title),
+        new(InfernoWebLocalizableStrings.Maintenance.Title, "/localize/languages", "translate", InfernoWebLocalizableStrings.Localization.Title),
+        new(InfernoWebLocalizableStrings.Maintenance.Title, "/pluginz", "puzzle", InfernoWebLocalizableStrings.Plugins.Title),
     ];
 
     private IReadOnlyList<Shortcut> visible = [];

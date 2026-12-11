@@ -19,7 +19,7 @@ public class DateTimeSettings : ISettings
     #region ISettings Members
 
     /// <inheritdoc />
-    public string Name => "Date/Time Settings";
+    public string Name => LocalizeRuntime.GetString(InfernoWebLocalizableStrings.Settings.DateTime.GroupName);
 
     /// <inheritdoc />
     public bool IsTenantRestricted => false;

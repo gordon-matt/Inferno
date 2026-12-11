@@ -22,7 +22,7 @@ public class NewsletterUserProfileProvider : IUserProfileProvider
     #region IUserProfileProvider Members
 
     /// <summary>The profile section name.</summary>
-    public string Name => "Newsletters";
+    public string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.UserProfile.Newsletter.GroupName);
 
     /// <summary>The display template path. The newsletter profile is edited by a component instead.</summary>
     public string DisplayTemplatePath => "Inferno.Web.ContentManagement.Views.Shared.DisplayTemplates.NewsletterUserProfileProvider";

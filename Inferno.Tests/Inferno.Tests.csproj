@@ -20,6 +20,9 @@
     <ProjectReference Include="..\Inferno.Web.ContentManagement\Inferno.Web.ContentManagement.csproj" />
     <ProjectReference Include="..\Inferno.Web\Inferno.Web.csproj" />
     <ProjectReference Include="..\Plugins\Inferno.Plugins.GoogleAnalytics\Inferno.Plugins.GoogleAnalytics.csproj" />
+    <ProjectReference Include="..\Plugins\Inferno.Plugins.Messaging.Forumz\Inferno.Plugins.Messaging.Forumz.csproj" />
+    <ProjectReference Include="..\InfernoCMS\InfernoCMS.csproj" />
+    <ProjectReference Include="..\InfernoCMS.Identity\InfernoCMS.Identity.csproj" />
   </ItemGroup>
 
 </Project>

@@ -3,6 +3,9 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
 
 namespace InfernoCMS.Areas.Identity.Pages.Account;
 
@@ -42,13 +45,13 @@ public class LoginWith2faModel : PageModel
     {
         /// <summary>The code from the authenticator app. Spaces and hyphens are removed before it is checked.</summary>
         [Required]
-        [StringLength(7, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+        [LocalizedStringLength(7, InfernoIdentityLocalizableStrings.Validation.StringLength, MinimumLength = 6)]
         [DataType(DataType.Text)]
-        [Display(Name = "Authenticator code")]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.AuthenticatorCode)]
         public string TwoFactorCode { get; set; }
 
         /// <summary>Whether this browser should skip authenticator prompts later.</summary>
-        [Display(Name = "Remember this machine")]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.RememberMachine)]
         public bool RememberMachine { get; set; }
     }
 

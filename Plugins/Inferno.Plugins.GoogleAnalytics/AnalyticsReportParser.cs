@@ -55,7 +55,7 @@ public static class AnalyticsReportParser
     {
         if (string.IsNullOrWhiteSpace(json))
         {
-            return AnalyticsTable.Failed("Google Analytics returned an empty response.");
+            return AnalyticsTable.Failed(Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.EmptyResponse));
         }
 
         try
@@ -65,8 +65,8 @@ public static class AnalyticsReportParser
             if (root.TryGetProperty("error", out var error))
             {
                 string message = error.TryGetProperty("message", out var messageElement)
-                    ? messageElement.GetString() ?? "Google Analytics refused the request."
-                    : "Google Analytics refused the request.";
+                    ? messageElement.GetString() ?? Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.Refused)
+                    : Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.Refused);
                 return AnalyticsTable.Failed(message);
             }
 
@@ -83,7 +83,7 @@ public static class AnalyticsReportParser
         }
         catch (JsonException)
         {
-            return AnalyticsTable.Failed("Google Analytics returned a response that could not be read.");
+            return AnalyticsTable.Failed(Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.UnreadableResponse));
         }
     }
 

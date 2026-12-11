@@ -15,9 +15,9 @@ public sealed class GoogleAnalyticsPermissionProvider : IPermissionProvider
     /// <inheritdoc />
     public IEnumerable<Permission> GetPermissions() =>
     [
-        new(GoogleAnalyticsPolicies.Manage, "Google Analytics", "Manage Google Analytics")
+        new(GoogleAnalyticsPolicies.Manage, GoogleAnalyticsLocalizableStrings.Title, GoogleAnalyticsLocalizableStrings.Manage)
         {
-            Description = "Save the measurement ID, the Analytics property and the service account used by the dashboard.",
+            Description = GoogleAnalyticsLocalizableStrings.ManageDescription,
         },
     ];
 }

@@ -1,15 +1,15 @@
 @page
 @model ShowRecoveryCodesModel
 @{
-    ViewData["Title"] = "Recovery codes";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageRecoveryCodes];
     ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
 }
 
 <partial name="_StatusMessage" for="StatusMessage" />
 <h3>@ViewData["Title"]</h3>
 <div class="nf-callout" role="alert">
-    <p><strong>Put these codes in a safe place.</strong></p>
-    <p>If you lose your device and don't have the recovery codes you will lose access to your account.</p>
+    <p><strong>@T[LocalizableStrings.Account.PutCodesSafe]</strong></p>
+    <p>@T[LocalizableStrings.Account.RecoveryCodesLost]</p>
 </div>
 <div class="nf-codes">
     @foreach (var code in Model.RecoveryCodes)

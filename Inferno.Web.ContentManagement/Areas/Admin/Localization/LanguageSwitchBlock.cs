@@ -38,7 +38,7 @@ public class LanguageSwitchBlock : ContentBlockBase
     #region ContentBlockBase Overrides
 
     /// <inheritdoc />
-    public override string Name => "Language Switch";
+    public override string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.ContentBlocks.LanguageSwitchName);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(LanguageSwitchBlockEditor);

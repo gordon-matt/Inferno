@@ -4,6 +4,9 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
 
 namespace InfernoCMS.Areas.Identity.Pages.Account;
 
@@ -42,15 +45,17 @@ public class LoginModel : PageModel
         /// <summary>The account email used to sign in.</summary>
         [Required]
         [EmailAddress]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.Email)]
         public string Email { get; set; }
 
         /// <summary>The account password.</summary>
         [Required]
         [DataType(DataType.Password)]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.Password)]
         public string Password { get; set; }
 
         /// <summary>Whether the sign-in cookie should persist after the browser closes.</summary>
-        [Display(Name = "Remember me?")]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.RememberMe)]
         public bool RememberMe { get; set; }
     }
 

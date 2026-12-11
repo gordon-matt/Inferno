@@ -60,6 +60,19 @@ public static class InfernoCmsLocalizableStrings
         public const string ManageZones = "Inferno.Web.ContentManagement/ContentBlocks.ManageZones";
         public const string Title = "Inferno.Web.ContentManagement/ContentBlocks.Title";
         public const string Zones = "Inferno.Web.ContentManagement/ContentBlocks.Zones";
+        public const string CategoriesBlockName = "Inferno.Web.ContentManagement/ContentBlocks.CategoriesBlockName";
+        public const string FilteredPostsBlockName = "Inferno.Web.ContentManagement/ContentBlocks.FilteredPostsBlockName";
+        public const string FormBlockName = "Inferno.Web.ContentManagement/ContentBlocks.FormBlockName";
+        public const string HtmlBlockName = "Inferno.Web.ContentManagement/ContentBlocks.HtmlBlockName";
+        public const string LanguageSwitchName = "Inferno.Web.ContentManagement/ContentBlocks.LanguageSwitchName";
+        public const string LastNPostsBlockName = "Inferno.Web.ContentManagement/ContentBlocks.LastNPostsBlockName";
+        public const string NewsletterBlockName = "Inferno.Web.ContentManagement/ContentBlocks.NewsletterBlockName";
+        public const string NewsletterNoSettings = "Inferno.Web.ContentManagement/ContentBlocks.NewsletterNoSettings";
+        public const string StyleList = "Inferno.Web.ContentManagement/ContentBlocks.StyleList";
+        public const string StyleNavbar = "Inferno.Web.ContentManagement/ContentBlocks.StyleNavbar";
+        public const string StyleSelect = "Inferno.Web.ContentManagement/ContentBlocks.StyleSelect";
+        public const string TagCloudBlockName = "Inferno.Web.ContentManagement/ContentBlocks.TagCloudBlockName";
+        public const string VideoBlockName = "Inferno.Web.ContentManagement/ContentBlocks.VideoBlockName";
         public const string ZoneInUseFormat = "Inferno.Web.ContentManagement/ContentBlocks.ZoneInUseFormat";
         public const string BackToPages = "Inferno.Web.ContentManagement/ContentBlocks.BackToPages";
         public const string ChooseLanguage = "Inferno.Web.ContentManagement/ContentBlocks.ChooseLanguage";
@@ -375,7 +388,6 @@ public static class InfernoCmsLocalizableStrings
 
     public static class Pages
     {
-        public const string ConfirmRestoreVersion = "Inferno.Web.ContentManagement/Pages.ConfirmRestoreVersion";
         public const string History = "Inferno.Web.ContentManagement/Pages.History";
         public const string ManagePages = "Inferno.Web.ContentManagement/Pages.ManagePages";
         public const string Page = "Inferno.Web.ContentManagement/Pages.Page";
@@ -405,6 +417,7 @@ public static class InfernoCmsLocalizableStrings
         public const string CreateAndDesign = "Inferno.Web.ContentManagement/Pages.CreateAndDesign";
         public const string NewPage = "Inferno.Web.ContentManagement/Pages.NewPage";
         public const string NewPageIntro = "Inferno.Web.ContentManagement/Pages.NewPageIntro";
+        public const string AccessDenied = "Inferno.Web.ContentManagement/Pages.AccessDenied";
         public const string Address = "Inferno.Web.ContentManagement/Pages.Address";
         public const string LastEdited = "Inferno.Web.ContentManagement/Pages.LastEdited";
         public const string Language = "Inferno.Web.ContentManagement/Pages.Language";
@@ -493,6 +506,7 @@ public static class InfernoCmsLocalizableStrings
 
         public static class Pages
         {
+            public const string GroupName = "Inferno.Web.ContentManagement/Settings.Pages.GroupName";
             public const string NumberOfPageVersionsToKeep = "Inferno.Web.ContentManagement/Settings.Pages.NumberOfPageVersionsToKeep";
             public const string NumberOfPageVersionsToKeepHint = "Inferno.Web.ContentManagement/Settings.Pages.NumberOfPageVersionsToKeepHint";
         }
@@ -535,7 +549,129 @@ public static class InfernoCmsLocalizableStrings
     {
         public static class Newsletter
         {
+            public const string GroupName = "Inferno.Web.ContentManagement/UserProfile.Newsletter.GroupName";
             public const string SubscribeToNewsletters = "Inferno.Web.ContentManagement/UserProfile.Newsletter.SubscribeToNewsletters";
         }
+    }
+
+    public static class Dashboard
+    {
+        public const string Accounts = "Inferno.Web.ContentManagement/Dashboard.Accounts";
+        public const string AccountsDescription = "Inferno.Web.ContentManagement/Dashboard.AccountsDescription";
+        public const string AllAccountsFormat = "Inferno.Web.ContentManagement/Dashboard.AllAccountsFormat";
+        public const string Analytics = "Inferno.Web.ContentManagement/Dashboard.Analytics";
+        public const string AndMoreFormat = "Inferno.Web.ContentManagement/Dashboard.AndMoreFormat";
+        public const string ArchivedFormat = "Inferno.Web.ContentManagement/Dashboard.ArchivedFormat";
+        public const string AttentionDescription = "Inferno.Web.ContentManagement/Dashboard.AttentionDescription";
+        public const string BlogOff = "Inferno.Web.ContentManagement/Dashboard.BlogOff";
+        public const string CannotViewAccounts = "Inferno.Web.ContentManagement/Dashboard.CannotViewAccounts";
+        public const string CannotViewPages = "Inferno.Web.ContentManagement/Dashboard.CannotViewPages";
+        public const string CannotViewPagesOrPosts = "Inferno.Web.ContentManagement/Dashboard.CannotViewPagesOrPosts";
+        public const string CannotViewPosts = "Inferno.Web.ContentManagement/Dashboard.CannotViewPosts";
+        public const string ContentActivity = "Inferno.Web.ContentManagement/Dashboard.ContentActivity";
+        public const string ContentActivityDescription = "Inferno.Web.ContentManagement/Dashboard.ContentActivityDescription";
+        public const string ContentMix = "Inferno.Web.ContentManagement/Dashboard.ContentMix";
+        public const string ContentMixDescription = "Inferno.Web.ContentManagement/Dashboard.ContentMixDescription";
+        public const string ContentSection = "Inferno.Web.ContentManagement/Dashboard.ContentSection";
+        public const string ContentUpdated = "Inferno.Web.ContentManagement/Dashboard.ContentUpdated";
+        public const string CoverImageAlt = "Inferno.Web.ContentManagement/Dashboard.CoverImageAlt";
+        public const string DraftPages = "Inferno.Web.ContentManagement/Dashboard.DraftPages";
+        public const string DraftPosts = "Inferno.Web.ContentManagement/Dashboard.DraftPosts";
+        public const string Drafts = "Inferno.Web.ContentManagement/Dashboard.Drafts";
+        public const string DraftsDetailFormat = "Inferno.Web.ContentManagement/Dashboard.DraftsDetailFormat";
+        public const string DraftStaleFormat = "Inferno.Web.ContentManagement/Dashboard.DraftStaleFormat";
+        public const string HasUnpublishedChanges = "Inferno.Web.ContentManagement/Dashboard.HasUnpublishedChanges";
+        public const string Locked = "Inferno.Web.ContentManagement/Dashboard.Locked";
+        public const string MissingMetaDescription = "Inferno.Web.ContentManagement/Dashboard.MissingMetaDescription";
+        public const string MissingSeoTitle = "Inferno.Web.ContentManagement/Dashboard.MissingSeoTitle";
+        public const string NeedsAttention = "Inferno.Web.ContentManagement/Dashboard.NeedsAttention";
+        public const string NoAccounts = "Inferno.Web.ContentManagement/Dashboard.NoAccounts";
+        public const string NoAdminSections = "Inferno.Web.ContentManagement/Dashboard.NoAdminSections";
+        public const string NoContent = "Inferno.Web.ContentManagement/Dashboard.NoContent";
+        public const string NoRecentEdits = "Inferno.Web.ContentManagement/Dashboard.NoRecentEdits";
+        public const string NoRoles = "Inferno.Web.ContentManagement/Dashboard.NoRoles";
+        public const string NoScheduledPosts = "Inferno.Web.ContentManagement/Dashboard.NoScheduledPosts";
+        public const string NothingNeedsAttention = "Inferno.Web.ContentManagement/Dashboard.NothingNeedsAttention";
+        public const string NothingUpdated = "Inferno.Web.ContentManagement/Dashboard.NothingUpdated";
+        public const string Overview = "Inferno.Web.ContentManagement/Dashboard.Overview";
+        public const string PageKind = "Inferno.Web.ContentManagement/Dashboard.PageKind";
+        public const string PagesArchived = "Inferno.Web.ContentManagement/Dashboard.PagesArchived";
+        public const string PagesInDraft = "Inferno.Web.ContentManagement/Dashboard.PagesInDraft";
+        public const string PagesPublished = "Inferno.Web.ContentManagement/Dashboard.PagesPublished";
+        public const string People = "Inferno.Web.ContentManagement/Dashboard.People";
+        public const string PostKind = "Inferno.Web.ContentManagement/Dashboard.PostKind";
+        public const string PostsInDraft = "Inferno.Web.ContentManagement/Dashboard.PostsInDraft";
+        public const string PostsPublished = "Inferno.Web.ContentManagement/Dashboard.PostsPublished";
+        public const string PostsScheduled = "Inferno.Web.ContentManagement/Dashboard.PostsScheduled";
+        public const string PublishedPages = "Inferno.Web.ContentManagement/Dashboard.PublishedPages";
+        public const string PublishedPosts = "Inferno.Web.ContentManagement/Dashboard.PublishedPosts";
+        public const string PublishesFormat = "Inferno.Web.ContentManagement/Dashboard.PublishesFormat";
+        public const string RecentlyEdited = "Inferno.Web.ContentManagement/Dashboard.RecentlyEdited";
+        public const string RecentlyEditedDescription = "Inferno.Web.ContentManagement/Dashboard.RecentlyEditedDescription";
+        public const string Roles = "Inferno.Web.ContentManagement/Dashboard.Roles";
+        public const string RolesDescription = "Inferno.Web.ContentManagement/Dashboard.RolesDescription";
+        public const string Scheduled = "Inferno.Web.ContentManagement/Dashboard.Scheduled";
+        public const string ScheduledPosts = "Inferno.Web.ContentManagement/Dashboard.ScheduledPosts";
+        public const string ScheduledPostsDescription = "Inferno.Web.ContentManagement/Dashboard.ScheduledPostsDescription";
+        public const string Shortcuts = "Inferno.Web.ContentManagement/Dashboard.Shortcuts";
+        public const string ShortcutsDescription = "Inferno.Web.ContentManagement/Dashboard.ShortcutsDescription";
+        public const string ShowMetric = "Inferno.Web.ContentManagement/Dashboard.ShowMetric";
+        public const string SiteSettings = "Inferno.Web.ContentManagement/Dashboard.SiteSettings";
+        public const string Statistic = "Inferno.Web.ContentManagement/Dashboard.Statistic";
+        public const string StatisticDescription = "Inferno.Web.ContentManagement/Dashboard.StatisticDescription";
+        public const string SwitchedOff = "Inferno.Web.ContentManagement/Dashboard.SwitchedOff";
+        public const string UpdatedByWeek = "Inferno.Web.ContentManagement/Dashboard.UpdatedByWeek";
+    }
+
+    public static class Permissions
+    {
+        public const string CategoryContent = "Inferno.Web.ContentManagement/Permissions.CategoryContent";
+        public const string CategoryMarketing = "Inferno.Web.ContentManagement/Permissions.CategoryMarketing";
+        public const string DeletePageHistory = "Inferno.Web.ContentManagement/Permissions.DeletePageHistory";
+        public const string EditContentBlocks = "Inferno.Web.ContentManagement/Permissions.EditContentBlocks";
+        public const string EditContentZones = "Inferno.Web.ContentManagement/Permissions.EditContentZones";
+        public const string EditMenus = "Inferno.Web.ContentManagement/Permissions.EditMenus";
+        public const string EditPages = "Inferno.Web.ContentManagement/Permissions.EditPages";
+        public const string EditSitemap = "Inferno.Web.ContentManagement/Permissions.EditSitemap";
+        public const string ManageMessaging = "Inferno.Web.ContentManagement/Permissions.ManageMessaging";
+        public const string ManageSubscribers = "Inferno.Web.ContentManagement/Permissions.ManageSubscribers";
+        public const string RestorePageVersions = "Inferno.Web.ContentManagement/Permissions.RestorePageVersions";
+        public const string UploadMedia = "Inferno.Web.ContentManagement/Permissions.UploadMedia";
+        public const string ViewBlog = "Inferno.Web.ContentManagement/Permissions.ViewBlog";
+        public const string ViewContentBlocks = "Inferno.Web.ContentManagement/Permissions.ViewContentBlocks";
+        public const string ViewContentZones = "Inferno.Web.ContentManagement/Permissions.ViewContentZones";
+        public const string ViewMedia = "Inferno.Web.ContentManagement/Permissions.ViewMedia";
+        public const string ViewMenus = "Inferno.Web.ContentManagement/Permissions.ViewMenus";
+        public const string ViewMessaging = "Inferno.Web.ContentManagement/Permissions.ViewMessaging";
+        public const string ViewPageHistory = "Inferno.Web.ContentManagement/Permissions.ViewPageHistory";
+        public const string ViewPages = "Inferno.Web.ContentManagement/Permissions.ViewPages";
+        public const string ViewSitemap = "Inferno.Web.ContentManagement/Permissions.ViewSitemap";
+        public const string ViewSubscribers = "Inferno.Web.ContentManagement/Permissions.ViewSubscribers";
+        public const string WriteBlog = "Inferno.Web.ContentManagement/Permissions.WriteBlog";
+    }
+
+    public static class Validation
+    {
+        public const string BlockDeleteFailed = "Inferno.Web.ContentManagement/Validation.BlockDeleteFailed";
+        public const string ChooseBlockType = "Inferno.Web.ContentManagement/Validation.ChooseBlockType";
+        public const string ChooseLanguage = "Inferno.Web.ContentManagement/Validation.ChooseLanguage";
+        public const string ChooseParent = "Inferno.Web.ContentManagement/Validation.ChooseParent";
+        public const string ChooseZone = "Inferno.Web.ContentManagement/Validation.ChooseZone";
+        public const string EnterLinkText = "Inferno.Web.ContentManagement/Validation.EnterLinkText";
+        public const string EnterName = "Inferno.Web.ContentManagement/Validation.EnterName";
+        public const string EnterTitle = "Inferno.Web.ContentManagement/Validation.EnterTitle";
+        public const string EnterUrl = "Inferno.Web.ContentManagement/Validation.EnterUrl";
+        public const string MenuDeleteFailed = "Inferno.Web.ContentManagement/Validation.MenuDeleteFailed";
+        public const string MenuItemDeleteFailed = "Inferno.Web.ContentManagement/Validation.MenuItemDeleteFailed";
+        public const string PriorityRange = "Inferno.Web.ContentManagement/Validation.PriorityRange";
+        public const string SitemapGenerateFailed = "Inferno.Web.ContentManagement/Validation.SitemapGenerateFailed";
+        public const string SitemapWriteFailed = "Inferno.Web.ContentManagement/Validation.SitemapWriteFailed";
+        public const string SubscriberRemoveFailed = "Inferno.Web.ContentManagement/Validation.SubscriberRemoveFailed";
+        public const string TemplateNameInUse = "Inferno.Web.ContentManagement/Validation.TemplateNameInUse";
+        public const string TranslationDeleteFailed = "Inferno.Web.ContentManagement/Validation.TranslationDeleteFailed";
+        public const string TranslationSaveFailed = "Inferno.Web.ContentManagement/Validation.TranslationSaveFailed";
+        public const string ZoneDeleteFailed = "Inferno.Web.ContentManagement/Validation.ZoneDeleteFailed";
+        public const string ZoneNameInUse = "Inferno.Web.ContentManagement/Validation.ZoneNameInUse";
+        public const string ZoneNameTooLongFormat = "Inferno.Web.ContentManagement/Validation.ZoneNameTooLongFormat";
     }
 }

@@ -7,11 +7,11 @@
 
 @if (!ready)
 {
-    <p>Loading...</p>
+    <p>@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (publishedPage == null)
 {
-    <PageTitle>Not found</PageTitle>
+    <PageTitle>@T[InfernoWebLocalizableStrings.General.NotFound]</PageTitle>
     <div class="alert alert-secondary" role="alert">@T[InfernoCmsLocalizableStrings.Pages.PageNotFound]</div>
 }
 else

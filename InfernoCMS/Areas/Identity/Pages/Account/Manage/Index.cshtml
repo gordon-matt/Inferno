@@ -1,7 +1,7 @@
 @page
 @model IndexModel
 @{
-    ViewData["Title"] = "Profile";
+    ViewData["Title"] = T[LocalizableStrings.Account.Profile];
     ViewData["ActivePage"] = ManageNavPages.Index;
 }
 
@@ -18,7 +18,7 @@
         <input asp-for="Input.PhoneNumber" class="nf-input" />
         <span asp-validation-for="Input.PhoneNumber" class="nf-validation"></span>
     </div>
-    <button id="update-profile-button" type="submit" class="nf-button nf-button-primary nf-button-block">Save</button>
+    <button id="update-profile-button" type="submit" class="nf-button nf-button-primary nf-button-block">@T[LocalizableStrings.Account.Save]</button>
 </form>
 
 @section Scripts {

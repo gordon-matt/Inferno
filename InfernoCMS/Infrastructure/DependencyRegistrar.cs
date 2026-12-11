@@ -21,7 +21,8 @@ public class DependencyRegistrar : IDependencyRegistrar
         builder.Register<IMembershipService, MembershipService>(ServiceLifetime.Transient);
         builder.Register<Inferno.Web.Tenants.ITenantDataCleaner, InfernoCMS.Services.TenantDataCleaner>(ServiceLifetime.Scoped);
 
-        // Localization
-        builder.Register<ILanguagePack, LanguagePackInvariant>(ServiceLifetime.Transient);
+        // Localization. The host pack and the membership permission screen live in different assemblies.
+        Inferno.Web.Localization.LanguagePackRegistration.Register(builder, typeof(DependencyRegistrar).Assembly);
+        Inferno.Web.Localization.LanguagePackRegistration.Register(builder, typeof(InfernoCMS.Identity.Permissions.PermissionsSection).Assembly);
     }
 }

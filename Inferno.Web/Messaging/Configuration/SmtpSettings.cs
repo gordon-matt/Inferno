@@ -15,7 +15,7 @@ public class SmtpSettings : Inferno.Web.Configuration.ISettings
     }
 
     /// <inheritdoc />
-    public string Name => "Messaging: SMTP Settings";
+    public string Name => LocalizeRuntime.GetString(InfernoWebLocalizableStrings.Settings.Smtp.GroupName);
 
     /// <inheritdoc />
     public bool IsTenantRestricted => false;

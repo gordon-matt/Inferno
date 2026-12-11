@@ -2,7 +2,7 @@
 
 @if (Snapshot is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (!string.IsNullOrEmpty(Snapshot.Error))
 {
@@ -10,15 +10,15 @@ else if (!string.IsNullOrEmpty(Snapshot.Error))
 }
 else if (!Snapshot.BlogEnabled)
 {
-    <p class="nf-muted">The blog is switched off. <a href="@DashboardLinks.Settings">Site settings</a></p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.BlogOff] <a href="@DashboardLinks.Settings">@T[InfernoCmsLocalizableStrings.Dashboard.SiteSettings]</a></p>
 }
 else if (!Snapshot.CanReadPosts)
 {
-    <p class="nf-muted">You can't view posts.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.CannotViewPosts]</p>
 }
 else if (Snapshot.Scheduled.Count == 0)
 {
-    <p class="nf-muted">Nothing is scheduled.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.NoScheduledPosts]</p>
 }
 else
 {
@@ -27,7 +27,7 @@ else
         {
             <li>
                 <a href="@item.Href">@item.Title</a>
-                <span class="nf-muted">Publishes @When(item.PublishAtUtc)</span>
+                <span class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.PublishesFormat, When(item.PublishAtUtc)]</span>
             </li>
         }
     </ul>

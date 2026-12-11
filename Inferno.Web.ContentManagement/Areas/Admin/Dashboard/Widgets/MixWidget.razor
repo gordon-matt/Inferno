@@ -2,7 +2,7 @@
 
 @if (Snapshot is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (!string.IsNullOrEmpty(Snapshot.Error))
 {
@@ -10,7 +10,7 @@ else if (!string.IsNullOrEmpty(Snapshot.Error))
 }
 else if (Points.Count == 0)
 {
-    <p class="nf-muted">No content yet.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.NoContent]</p>
 }
 else
 {
@@ -30,16 +30,16 @@ else
             var points = new List<MeterList.MeterPoint>();
             if (Snapshot.CanReadPages)
             {
-                points.Add(new("Pages published", Snapshot.PublishedPages));
-                points.Add(new("Pages in draft", Snapshot.DraftPages));
-                points.Add(new("Pages archived", Snapshot.ArchivedPages));
+                points.Add(new(T[InfernoCmsLocalizableStrings.Dashboard.PagesPublished], Snapshot.PublishedPages));
+                points.Add(new(T[InfernoCmsLocalizableStrings.Dashboard.PagesInDraft], Snapshot.DraftPages));
+                points.Add(new(T[InfernoCmsLocalizableStrings.Dashboard.PagesArchived], Snapshot.ArchivedPages));
             }
 
             if (Snapshot.BlogEnabled && Snapshot.CanReadPosts)
             {
-                points.Add(new("Posts published", Snapshot.PublishedPosts));
-                points.Add(new("Posts scheduled", Snapshot.ScheduledPosts));
-                points.Add(new("Posts in draft", Snapshot.DraftPosts));
+                points.Add(new(T[InfernoCmsLocalizableStrings.Dashboard.PostsPublished], Snapshot.PublishedPosts));
+                points.Add(new(T[InfernoCmsLocalizableStrings.Dashboard.PostsScheduled], Snapshot.ScheduledPosts));
+                points.Add(new(T[InfernoCmsLocalizableStrings.Dashboard.PostsInDraft], Snapshot.DraftPosts));
             }
 
             return points;

@@ -1,3 +1,7 @@
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
+
 ﻿using System.ComponentModel.DataAnnotations;
 
 namespace Inferno.Identity.Models.AccountViewModels;
@@ -16,6 +20,6 @@ public class LoginViewModel
     public string Password { get; set; }
 
     /// <summary>Whether the sign-in cookie should persist after the browser closes.</summary>
-    [Display(Name = "Remember me?")]
+    [LocalizedDisplayName(InfernoIdentityLocalizableStrings.RememberMe)]
     public bool RememberMe { get; set; }
 }

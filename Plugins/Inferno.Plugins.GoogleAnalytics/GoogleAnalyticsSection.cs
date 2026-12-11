@@ -1,4 +1,5 @@
 using Inferno.Web.Configuration;
+using Localize;
 
 namespace Inferno.Plugins.GoogleAnalytics;
 
@@ -6,10 +7,10 @@ namespace Inferno.Plugins.GoogleAnalytics;
 public sealed class GoogleAnalyticsSection : ISettingsSection
 {
     /// <inheritdoc />
-    public string Title => "Google Analytics";
+    public string Title => LocalizeRuntime.GetString(GoogleAnalyticsLocalizableStrings.Title);
 
     /// <inheritdoc />
-    public string Description => "The measurement ID is sent with every page.";
+    public string Description => LocalizeRuntime.GetString(GoogleAnalyticsLocalizableStrings.SectionDescription);
 
     /// <inheritdoc />
     public string Icon => "diagram";

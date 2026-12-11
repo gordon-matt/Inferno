@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using Inferno.Web.Localization;
+using Localize;
 
 namespace InfernoCMS.Models;
 
@@ -8,52 +10,52 @@ public class InstallationModel
     /// <summary>The email address of the first administrator.</summary>
     [Required]
     [EmailAddress]
-    [Display(Name = "Admin Email")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.AdminEmail)]
     public string AdminEmail { get; set; }
 
     /// <summary>The first administrator's password.</summary>
     [Required]
-    [StringLength(100, ErrorMessage = "The {0} must be at least {2} characters long.", MinimumLength = 8)]
+    [LocalizedStringLength(100, LocalizableStrings.Installation.PasswordLength, MinimumLength = 8)]
     [DataType(DataType.Password)]
-    [Display(Name = "Admin Password")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.AdminPassword)]
     public string AdminPassword { get; set; }
 
     /// <summary>The password typed a second time. It must match <see cref="AdminPassword"/>.</summary>
     [DataType(DataType.Password)]
-    [Compare("AdminPassword", ErrorMessage = "The password and confirmation password do not match.")]
-    [Display(Name = "Confirm Password")]
+    [LocalizedCompare("AdminPassword", LocalizableStrings.Installation.PasswordMismatch)]
+    [LocalizedDisplayName(LocalizableStrings.Installation.ConfirmPassword)]
     public string ConfirmPassword { get; set; }
 
     /// <summary>Whether the user typed a full connection string instead of the server fields.</summary>
-    [Display(Name = "Enter Connection String")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.EnterConnectionString)]
     public bool EnterConnectionString { get; set; }
 
     /// <summary>The full connection string, used when <see cref="EnterConnectionString"/> is <see langword="true"/>.</summary>
-    [Display(Name = "Connection String")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.ConnectionString)]
     public string ConnectionString { get; set; }
 
     /// <summary>The SQL Server address. Defaults to the local server.</summary>
-    [Display(Name = "Database Server")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseServer)]
     public string DatabaseServer { get; set; } = ".";
 
     /// <summary>The database name. Defaults to Inferno.</summary>
-    [Display(Name = "Database Name")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseName)]
     public string DatabaseName { get; set; } = "Inferno";
 
     /// <summary>Whether the connection uses integrated security. Defaults to <see langword="true"/>.</summary>
-    [Display(Name = "Use Windows Authentication")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.UseWindowsAuthentication)]
     public bool UseWindowsAuthentication { get; set; } = true;
 
     /// <summary>The SQL login, used when <see cref="UseWindowsAuthentication"/> is <see langword="false"/>.</summary>
-    [Display(Name = "Database Username")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseUsername)]
     public string DatabaseUsername { get; set; }
 
     /// <summary>The SQL login password, used when <see cref="UseWindowsAuthentication"/> is <see langword="false"/>.</summary>
-    [Display(Name = "Database Password")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.DatabasePassword)]
     public string DatabasePassword { get; set; }
 
     /// <summary>Whether installation should create sample data.</summary>
-    [Display(Name = "Create Sample Data")]
+    [LocalizedDisplayName(LocalizableStrings.Installation.CreateSampleData)]
     public bool CreateSampleData { get; set; }
 
     /// <summary>The site's default language. Defaults to en-US.</summary>

@@ -1,3 +1,5 @@
+using Inferno.Web;
+using Inferno.Web.ContentManagement;
 using Inferno.Web.ContentManagement.Areas.Admin.Dashboard;
 
 namespace Inferno.Web.ContentManagement.Areas.Admin.Dashboard.Widgets;
@@ -9,12 +11,12 @@ public partial class StatWidget
 
     private string Label => Metric switch
     {
-        DashboardMetrics.PublishedPosts => "Published posts",
-        DashboardMetrics.Drafts => "Drafts",
-        DashboardMetrics.ScheduledPosts => "Scheduled posts",
-        DashboardMetrics.Attention => "Needs attention",
-        DashboardMetrics.Users => "Accounts",
-        _ => "Published pages",
+        DashboardMetrics.PublishedPosts => T[InfernoCmsLocalizableStrings.Dashboard.PublishedPosts],
+        DashboardMetrics.Drafts => T[InfernoCmsLocalizableStrings.Dashboard.Drafts],
+        DashboardMetrics.ScheduledPosts => T[InfernoCmsLocalizableStrings.Dashboard.ScheduledPosts],
+        DashboardMetrics.Attention => T[InfernoCmsLocalizableStrings.Dashboard.NeedsAttention],
+        DashboardMetrics.Users => T[InfernoCmsLocalizableStrings.Dashboard.Accounts],
+        _ => T[InfernoCmsLocalizableStrings.Dashboard.PublishedPages],
     };
 
     private string UnavailableReason
@@ -28,12 +30,12 @@ public partial class StatWidget
 
             if (Metric == DashboardMetrics.Users)
             {
-                return Snapshot.CanReadUsers ? null : "You can't view accounts";
+                return Snapshot.CanReadUsers ? null : T[InfernoCmsLocalizableStrings.Dashboard.CannotViewAccounts];
             }
 
             if (Metric == DashboardMetrics.PublishedPages)
             {
-                return Snapshot.CanReadPages ? null : "You can't view pages";
+                return Snapshot.CanReadPages ? null : T[InfernoCmsLocalizableStrings.Dashboard.CannotViewPages];
             }
 
             if (Metric is DashboardMetrics.PublishedPosts or DashboardMetrics.ScheduledPosts)
@@ -43,7 +45,7 @@ public partial class StatWidget
 
             if (!Snapshot.CanReadPages && PostReason() is not null)
             {
-                return Snapshot.CanReadPages ? PostReason() : "You can't view pages or posts";
+                return Snapshot.CanReadPages ? PostReason() : T[InfernoCmsLocalizableStrings.Dashboard.CannotViewPagesOrPosts];
             }
 
             return null;
@@ -78,13 +80,13 @@ public partial class StatWidget
             if (Snapshot is null || UnavailableReason is not null || Metric != DashboardMetrics.Drafts)
             {
                 return Snapshot is { CanReadPages: true, ArchivedPages: > 0 } && Metric == DashboardMetrics.PublishedPages
-                    ? $"{Snapshot.ArchivedPages} archived"
+                    ? T[InfernoCmsLocalizableStrings.Dashboard.ArchivedFormat, Snapshot.ArchivedPages].Value
                     : null;
             }
 
             if (Snapshot.CanReadPages && PostsAvailable)
             {
-                return $"{Snapshot.DraftPages} pages · {Snapshot.DraftPosts} posts";
+                return T[InfernoCmsLocalizableStrings.Dashboard.DraftsDetailFormat, Snapshot.DraftPages, Snapshot.DraftPosts].Value;
             }
 
             return null;
@@ -124,9 +126,9 @@ public partial class StatWidget
     {
         if (!Snapshot.BlogEnabled)
         {
-            return "The blog is switched off";
+            return T[InfernoCmsLocalizableStrings.Dashboard.BlogOff];
         }
 
-        return Snapshot.CanReadPosts ? null : "You can't view posts";
+        return Snapshot.CanReadPosts ? null : T[InfernoCmsLocalizableStrings.Dashboard.CannotViewPosts];
     }
 }

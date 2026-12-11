@@ -7,6 +7,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
 
 namespace InfernoCMS.Areas.Identity.Pages.Account;
 
@@ -35,6 +38,7 @@ public class ForgotPasswordModel : PageModel
         /// <summary>The account email.</summary>
         [Required]
         [EmailAddress]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.Email)]
         public string Email { get; set; }
     }
 

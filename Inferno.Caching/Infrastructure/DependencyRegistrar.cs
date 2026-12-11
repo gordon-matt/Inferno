@@ -1,5 +1,7 @@
-﻿using Dependo;
+﻿using System.Reflection;
+using Dependo;
 using Inferno.Tasks;
+using Localize;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,6 +20,16 @@ public class DependencyRegistrar : IDependencyRegistrar
     {
         builder.RegisterNamed<ICacheManager, MemoryCacheManager>("Inferno_Cache_Static", ServiceLifetime.Singleton);
         builder.Register<ITask, ClearCacheTask>(ServiceLifetime.Singleton);
+
+        foreach (Type type in typeof(DependencyRegistrar).Assembly.GetTypes())
+        {
+            if (type is { IsClass: true, IsAbstract: false }
+                && typeof(ILanguagePack).IsAssignableFrom(type)
+                && type.GetCustomAttribute<LocalizePackAttribute>() is not null)
+            {
+                builder.Register(typeof(ILanguagePack), type, ServiceLifetime.Singleton);
+            }
+        }
     }
 
     /// <summary>Runs with the other registrars that leave the order at zero.</summary>

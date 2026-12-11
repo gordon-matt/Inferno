@@ -38,7 +38,7 @@ public class AccountUserProfileProvider : IUserProfileProvider
     #region IUserProfileProvider Members
 
     /// <inheritdoc />
-    public string Name => "Account";
+    public string Name => LocalizeRuntime.GetString(InfernoWebLocalizableStrings.UserProfile.Account.GroupName);
 
     /// <inheritdoc />
     public string DisplayTemplatePath => "Inferno.Web.Views.Shared.DisplayTemplates.AccountUserProfileProvider";

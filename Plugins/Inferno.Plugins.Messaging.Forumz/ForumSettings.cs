@@ -1,4 +1,5 @@
 using Inferno.Web.Configuration;
+using Localize;
 
 namespace Inferno.Plugins.Messaging.Forumz;
 
@@ -11,7 +12,7 @@ public sealed class ForumSettings : ISettings
     public bool OpenInNewTab { get; set; }
 
     /// <inheritdoc />
-    public string Name => "Forums";
+    public string Name => LocalizeRuntime.GetString(ForumzLocalizableStrings.Title);
 
     /// <inheritdoc />
     public bool IsTenantRestricted => false;

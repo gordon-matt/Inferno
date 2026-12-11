@@ -108,7 +108,7 @@ public class MenuAdminService(
     {
         if (string.IsNullOrWhiteSpace(menu.Name))
         {
-            return Result<Menu>.Invalid(new ValidationError { Identifier = nameof(Menu.Name), ErrorMessage = "Enter a name." });
+            return Result<Menu>.Invalid(new ValidationError { Identifier = nameof(Menu.Name), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.EnterName) });
         }
 
         try
@@ -162,7 +162,7 @@ public class MenuAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not delete menu {MenuId} for tenant {TenantId}", id, tenantId);
-            return Result.Error("The menu could not be deleted.");
+            return Result.Error(Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.MenuDeleteFailed));
         }
     }
 
@@ -189,18 +189,18 @@ public class MenuAdminService(
         var errors = new List<ValidationError>();
         if (string.IsNullOrWhiteSpace(item.Text))
         {
-            errors.Add(new ValidationError { Identifier = nameof(MenuItem.Text), ErrorMessage = "Enter the link text." });
+            errors.Add(new ValidationError { Identifier = nameof(MenuItem.Text), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.EnterLinkText) });
         }
 
         if (string.IsNullOrWhiteSpace(item.Url))
         {
-            errors.Add(new ValidationError { Identifier = nameof(MenuItem.Url), ErrorMessage = "Enter a URL." });
+            errors.Add(new ValidationError { Identifier = nameof(MenuItem.Url), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.EnterUrl) });
         }
 
         var siblings = menuItemService.GetMenuItems(item.MenuId).ToList();
         if (item.ParentId.HasValue && !IsValidParent(siblings, item.Id, item.ParentId.Value))
         {
-            errors.Add(new ValidationError { Identifier = nameof(MenuItem.ParentId), ErrorMessage = "Choose a parent that is not this item or one of its children." });
+            errors.Add(new ValidationError { Identifier = nameof(MenuItem.ParentId), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.ChooseParent) });
         }
 
         if (errors.Count > 0)
@@ -267,7 +267,7 @@ public class MenuAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not delete menu item {MenuItemId}", id);
-            return Result.Error("The menu item could not be deleted.");
+            return Result.Error(Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.MenuItemDeleteFailed));
         }
     }
 

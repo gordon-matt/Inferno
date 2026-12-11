@@ -3,6 +3,7 @@
 namespace Inferno.Identity.Infrastructure;
 
 /// <inheritdoc cref="ILanguagePack" />
+[LocalizePack]
 public class LanguagePackInvariant : ILanguagePack
 {
     #region ILanguagePack Members
@@ -34,7 +35,18 @@ public class LanguagePackInvariant : ILanguagePack
         { InfernoIdentityLocalizableStrings.Register, "Register" },
         { InfernoIdentityLocalizableStrings.RememberMe, "Remember Me?" },
         { InfernoIdentityLocalizableStrings.Title, "Account" },
-        { InfernoIdentityLocalizableStrings.UserDoesNotExistOrIsNotConfirmed, "The user either does not exist or is not confirmed." }
+        { InfernoIdentityLocalizableStrings.UserDoesNotExistOrIsNotConfirmed, "The user either does not exist or is not confirmed." },
+        { InfernoIdentityLocalizableStrings.AuthenticatorCode, "Authenticator code" },
+        { InfernoIdentityLocalizableStrings.NewEmail, "New email" },
+        { InfernoIdentityLocalizableStrings.PhoneNumber, "Phone number" },
+        { InfernoIdentityLocalizableStrings.RecoveryCode, "Recovery code" },
+        { InfernoIdentityLocalizableStrings.RememberMachine, "Remember this machine" },
+        { InfernoIdentityLocalizableStrings.VerificationCode, "Verification code" },
+        { InfernoIdentityLocalizableStrings.Validation.ExternalLoginConfirmError, "Error loading external login information during confirmation." },
+        { InfernoIdentityLocalizableStrings.Validation.ExternalLoginError, "Error loading external login information." },
+        { InfernoIdentityLocalizableStrings.Validation.NewPasswordMismatch, "The new password and confirmation password do not match." },
+        { InfernoIdentityLocalizableStrings.Validation.PasswordMismatch, "The password and confirmation password do not match." },
+        { InfernoIdentityLocalizableStrings.Validation.StringLength, "The {0} must be at least {2} and at max {1} characters long." },
     };
 
     #endregion ILanguagePack Members

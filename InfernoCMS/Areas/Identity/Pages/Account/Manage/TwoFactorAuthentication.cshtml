@@ -2,7 +2,7 @@
 @using Microsoft.AspNetCore.Http.Features
 @model TwoFactorAuthenticationModel
 @{
-    ViewData["Title"] = "Two-factor authentication (2FA)";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageTwoFactor];
     ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
 }
 
@@ -17,22 +17,22 @@
             if (Model.RecoveryCodesLeft == 0)
             {
                 <div class="nf-callout nf-callout-danger">
-                    <p><strong>You have no recovery codes left.</strong></p>
-                    <p>You must <a asp-page="./GenerateRecoveryCodes">generate a new set of recovery codes</a> before you can log in with a recovery code.</p>
+                    <p><strong>@T[LocalizableStrings.Account.RecoveryNoneLeft]</strong></p>
+                    <p>@T[LocalizableStrings.Account.YouMustGenerate] <a asp-page="./GenerateRecoveryCodes">@T[LocalizableStrings.Account.GenerateNewCodes]</a> @T[LocalizableStrings.Account.GenerateBeforeRecovery]</p>
                 </div>
             }
             else if (Model.RecoveryCodesLeft == 1)
             {
                 <div class="nf-callout nf-callout-danger">
-                    <p><strong>You have 1 recovery code left.</strong></p>
-                    <p>You can <a asp-page="./GenerateRecoveryCodes">generate a new set of recovery codes</a>.</p>
+                    <p><strong>@T[LocalizableStrings.Account.RecoveryOneLeft]</strong></p>
+                    <p>@T[LocalizableStrings.Account.YouCanGenerate] <a asp-page="./GenerateRecoveryCodes">@T[LocalizableStrings.Account.GenerateNewCodes]</a>.</p>
                 </div>
             }
             else if (Model.RecoveryCodesLeft <= 3)
             {
                 <div class="nf-callout">
-                    <p><strong>You have @Model.RecoveryCodesLeft recovery codes left.</strong></p>
-                    <p>You should <a asp-page="./GenerateRecoveryCodes">generate a new set of recovery codes</a>.</p>
+                    <p><strong>@T[LocalizableStrings.Account.RecoveryCodesLeftFormat, Model.RecoveryCodesLeft]</strong></p>
+                    <p>@T[LocalizableStrings.Account.YouShouldGenerate] <a asp-page="./GenerateRecoveryCodes">@T[LocalizableStrings.Account.GenerateNewCodes]</a>.</p>
                 </div>
             }
 
@@ -40,32 +40,32 @@
                 @if (Model.IsMachineRemembered)
                 {
                     <form method="post">
-                        <button type="submit" class="nf-button">Forget this browser</button>
+                        <button type="submit" class="nf-button">@T[LocalizableStrings.Account.ForgetBrowser]</button>
                     </form>
                 }
-                <a asp-page="./Disable2fa" class="nf-button nf-button-danger">Disable 2FA</a>
-                <a asp-page="./GenerateRecoveryCodes" class="nf-button">Reset recovery codes</a>
+                <a asp-page="./Disable2fa" class="nf-button nf-button-danger">@T[LocalizableStrings.Account.Disable2fa]</a>
+                <a asp-page="./GenerateRecoveryCodes" class="nf-button">@T[LocalizableStrings.Account.ResetRecoveryCodes]</a>
             </div>
         }
 
-        <h3>Authenticator app</h3>
+        <h3>@T[LocalizableStrings.Account.AuthenticatorApp]</h3>
         <div class="nf-actions">
             @if (!Model.HasAuthenticator)
             {
-                <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="nf-button nf-button-primary">Add authenticator app</a>
+                <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="nf-button nf-button-primary">@T[LocalizableStrings.Account.AddAuthenticator]</a>
             }
             else
             {
-                <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="nf-button nf-button-primary">Set up authenticator app</a>
-                <a id="reset-authenticator" asp-page="./ResetAuthenticator" class="nf-button nf-button-danger">Reset authenticator app</a>
+                <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="nf-button nf-button-primary">@T[LocalizableStrings.Account.SetupAuthenticator]</a>
+                <a id="reset-authenticator" asp-page="./ResetAuthenticator" class="nf-button nf-button-danger">@T[LocalizableStrings.Account.ResetAuthenticatorApp]</a>
             }
         </div>
     }
     else
     {
         <div class="nf-callout nf-callout-danger">
-            <p><strong>Privacy and cookie policy have not been accepted.</strong></p>
-            <p>You must accept the policy before you can enable two factor authentication.</p>
+            <p><strong>@T[LocalizableStrings.Account.PolicyNotAccepted]</strong></p>
+            <p>@T[LocalizableStrings.Account.PolicyRequired]</p>
         </div>
     }
 }

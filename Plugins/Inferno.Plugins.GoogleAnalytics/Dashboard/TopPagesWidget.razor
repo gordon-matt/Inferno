@@ -2,19 +2,19 @@
 
 @if (Data is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (Data.Error is not null)
 {
-    <p class="nf-muted">@Data.Error <a href="@Data.SettingsUrl">Google Analytics settings</a></p>
+    <p class="nf-muted">@Data.Error <a href="@Data.SettingsUrl">@T[GoogleAnalyticsLocalizableStrings.Settings]</a></p>
 }
 else if (Data.TopPages.Count == 0)
 {
-    <p class="nf-muted">No page views in the last 28 days.</p>
+    <p class="nf-muted">@T[GoogleAnalyticsLocalizableStrings.NoPageViews]</p>
 }
 else
 {
-    <div class="inferno-rank inferno-rank-head"><span>Page</span><span>Views</span></div>
+    <div class="inferno-rank inferno-rank-head"><span>@T[GoogleAnalyticsLocalizableStrings.Page]</span><span>@T[GoogleAnalyticsLocalizableStrings.Views]</span></div>
     @foreach (var entry in Data.TopPages)
     {
         <div class="inferno-rank">

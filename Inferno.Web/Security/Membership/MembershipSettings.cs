@@ -29,7 +29,7 @@ public class MembershipSettings : ISettings
     #region ISettings Members
 
     /// <inheritdoc />
-    public string Name => "Membership Settings";
+    public string Name => LocalizeRuntime.GetString(InfernoWebLocalizableStrings.Settings.Membership.GroupName);
 
     /// <inheritdoc />
     public bool IsTenantRestricted => false;

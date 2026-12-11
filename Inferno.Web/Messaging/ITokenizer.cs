@@ -7,8 +7,8 @@ namespace Inferno.Web.Messaging;
 
 /// <summary>
 /// Fills a message template. Liquid tags such as <c>{{ FirstName }}</c> are rendered with Fluid.
-/// A template that contains neither <c>{{</c> nor <c>{%</c> is returned unchanged.
-/// Invalid Liquid, or a render failure, is logged and the original template is returned.
+/// Older templates use <c>[FirstName]</c>. Those brackets are filled even when the rest of the text is not valid Liquid.
+/// Invalid Liquid, or a render failure, is logged and the bracket-filled text is returned.
 /// </summary>
 public interface ITokenizer
 {
@@ -49,15 +49,16 @@ public class Tokenizer : ITokenizer
         ArgumentNullException.ThrowIfNull(tokens);
 
         var list = tokens as IList<Token> ?? tokens.ToList();
-        if (!template.Contains("{{", StringComparison.Ordinal) && !template.Contains("{%", StringComparison.Ordinal))
+        string withBrackets = ReplaceBrackets(template, list, htmlEncode);
+        if (!withBrackets.Contains("{{", StringComparison.Ordinal) && !withBrackets.Contains("{%", StringComparison.Ordinal))
         {
-            return template;
+            return withBrackets;
         }
 
-        if (!parser.TryParse(template, out var fluid, out string error))
+        if (!parser.TryParse(withBrackets, out var fluid, out string error))
         {
-            logger.LogWarning("A message template was left unchanged because it is not valid Liquid. {Error}", error);
-            return template;
+            logger.LogWarning("A message template was not rendered as Liquid, so only bracket tokens were replaced. {Error}", error);
+            return withBrackets;
         }
 
         var context = new TemplateContext();
@@ -77,8 +78,47 @@ public class Tokenizer : ITokenizer
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             logger.LogWarning(ex, "A message template could not be rendered as Liquid, so only bracket tokens were replaced.");
-            return template;
+            return withBrackets;
         }
+    }
+
+    /// <summary>Older saved templates use <c>[Name]</c> rather than Liquid, so that form is filled before Fluid runs.</summary>
+    private static string ReplaceBrackets(string template, IList<Token> tokens, bool htmlEncode)
+    {
+        foreach (Token token in tokens)
+        {
+            string bracket = BracketForm(token.Key);
+            if (bracket is null || !template.Contains(bracket, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            template = template.Replace(bracket, Encode(token, htmlEncode), StringComparison.Ordinal);
+        }
+
+        return template;
+    }
+
+    private static string BracketForm(string key)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            return null;
+        }
+
+        string trimmed = key.Trim();
+        if (trimmed.Length > 2 && trimmed[0] == '[' && trimmed[^1] == ']')
+        {
+            return trimmed;
+        }
+
+        string name = VariableName(trimmed);
+        if (name is null)
+        {
+            return null;
+        }
+
+        return "[" + name + "]";
     }
 
     /// <summary>The Liquid variable a token fills. <c>{{ FirstName }}</c> and <c>FirstName</c> both mean <c>FirstName</c>.</summary>

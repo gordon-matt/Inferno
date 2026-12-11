@@ -97,7 +97,7 @@ public class SubscriberAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not unsubscribe user {UserId}", userId);
-            return Result.Error("The subscriber could not be removed.");
+            return Result.Error(Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.SubscriberRemoveFailed));
         }
     }
 }

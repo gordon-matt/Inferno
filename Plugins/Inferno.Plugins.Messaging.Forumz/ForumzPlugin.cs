@@ -51,6 +51,7 @@ public sealed class ForumzPlugin : PluginBase, IWebPlugin
         services.AddScoped<ISettings, ForumSettings>();
         services.AddSingleton<IPermissionProvider, ForumzPermissionProvider>();
         services.AddSingleton<INavigationProvider, ForumzNavigationProvider>();
+        Inferno.Web.Localization.LanguagePackRegistration.Register(services, typeof(ForumzPlugin).Assembly);
         services.AddSingleton<IAutoMenuProvider, ForumzAutoMenuProvider>();
     }
 

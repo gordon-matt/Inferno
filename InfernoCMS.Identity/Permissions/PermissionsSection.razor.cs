@@ -6,6 +6,7 @@ using Inferno.Security;
 using Inferno.Web.Security;
 using Inferno.Web.Security.Permissions;
 using Inferno.Web.Tenants;
+using InfernoCMS.Identity.Localization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -96,12 +97,16 @@ public partial class PermissionsSection : IdentityNexusSection
         var beyondReach = selected
             .Except(saved)
             .Where(name => !Catalog.IsGranted(name, mine))
-            .Select(name => Catalog.Find(name)?.DisplayName ?? name)
+            .Select(name =>
+            {
+                string label = Catalog.Find(name)?.DisplayName ?? name;
+                return T[label].Value;
+            })
             .ToList();
 
         if (beyondReach.Count > 0)
         {
-            return Result.Forbidden($"You can only grant permissions you hold yourself. Not granted: {string.Join(", ", beyondReach)}.");
+            return Result.Forbidden(T[InfernoCmsIdentityLocalizableStrings.Permissions.BeyondReachFormat, string.Join(", ", beyondReach)].Value);
         }
 
         var result = IsUser
@@ -143,9 +148,11 @@ public partial class PermissionsSection : IdentityNexusSection
 
         if (fromRoles.Count > 0)
         {
-            return $"From {string.Join(", ", fromRoles)}";
+            return T[InfernoCmsIdentityLocalizableStrings.Permissions.FromRolesFormat, string.Join(", ", fromRoles)].Value;
         }
 
-        return Catalog.Expand(selected).Contains(permission.Name) ? "Included with another permission" : null;
+        return Catalog.Expand(selected).Contains(permission.Name)
+            ? T[InfernoCmsIdentityLocalizableStrings.Permissions.IncludedWithAnother].Value
+            : null;
     }
 }

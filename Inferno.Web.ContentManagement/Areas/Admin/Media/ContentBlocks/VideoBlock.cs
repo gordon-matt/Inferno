@@ -136,7 +136,7 @@ public class VideoBlock : ContentBlockBase
     #region IContentBlock Members
 
     /// <inheritdoc />
-    public override string Name => "Video Block";
+    public override string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.ContentBlocks.VideoBlockName);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(VideoBlockEditor);

@@ -7,6 +7,9 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Localize.Core" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Inferno.Security\Inferno.Security.csproj" />
     <ProjectReference Include="..\InfernoCMS.Data\InfernoCMS.Data.csproj" />
   </ItemGroup>

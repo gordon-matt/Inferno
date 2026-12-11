@@ -1,11 +1,11 @@
 ﻿@page
 @model ResendEmailConfirmationModel
 @{
-    ViewData["Title"] = "Resend email confirmation";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageResendConfirmation];
 }
 
 <h1>@ViewData["Title"]</h1>
-<p class="nf-hint">Enter your email and the confirmation message will be sent again.</p>
+<p class="nf-hint">@T[LocalizableStrings.Account.ResendHint]</p>
 
 <form method="post">
     <div asp-validation-summary="All" class="nf-validation" role="alert"></div>
@@ -14,7 +14,7 @@
         <input asp-for="Input.Email" class="nf-input" autocomplete="username" autofocus />
         <span asp-validation-for="Input.Email" class="nf-validation"></span>
     </div>
-    <button type="submit" class="nf-button nf-button-primary nf-button-block">Resend</button>
+    <button type="submit" class="nf-button nf-button-primary nf-button-block">@T[LocalizableStrings.Account.Resend]</button>
 </form>
 
 @section Scripts {

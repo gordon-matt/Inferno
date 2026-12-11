@@ -1,11 +1,11 @@
 ﻿@page
 @model LoginWithRecoveryCodeModel
 @{
-    ViewData["Title"] = "Recovery code";
+    ViewData["Title"] = T[Inferno.Identity.InfernoIdentityLocalizableStrings.RecoveryCode];
 }
 
 <h1>@ViewData["Title"]</h1>
-<p class="nf-hint">This sign-in is not remembered until you next use an authenticator code, or turn two-factor authentication off.</p>
+<p class="nf-hint">@T[LocalizableStrings.Account.RecoveryNotRemembered]</p>
 
 <form method="post">
     <div asp-validation-summary="ModelOnly" class="nf-validation" role="alert"></div>
@@ -14,7 +14,7 @@
         <input asp-for="Input.RecoveryCode" class="nf-input" autocomplete="off" autofocus />
         <span asp-validation-for="Input.RecoveryCode" class="nf-validation"></span>
     </div>
-    <button type="submit" class="nf-button nf-button-primary nf-button-block">Sign in</button>
+    <button type="submit" class="nf-button nf-button-primary nf-button-block">@T[LocalizableStrings.Account.SignIn]</button>
 </form>
 
 @section Scripts {

@@ -1,14 +1,14 @@
 @page
 @model ExternalLoginsModel
 @{
-    ViewData["Title"] = "Manage your external logins";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageExternalLogins];
     ViewData["ActivePage"] = ManageNavPages.ExternalLogins;
 }
 
 <partial name="_StatusMessage" for="StatusMessage" />
 @if (Model.CurrentLogins?.Count > 0)
 {
-    <h3>Registered logins</h3>
+    <h3>@T[LocalizableStrings.Account.RegisteredLogins]</h3>
     <div class="nf-actions">
         @foreach (var login in Model.CurrentLogins)
         {
@@ -18,7 +18,7 @@
                 <form id="@($"remove-login-{login.LoginProvider}")" asp-page-handler="RemoveLogin" method="post">
                     <input asp-for="@login.LoginProvider" name="LoginProvider" type="hidden" />
                     <input asp-for="@login.ProviderKey" name="ProviderKey" type="hidden" />
-                    <button type="submit" class="nf-button nf-button-danger" title="Remove this @login.ProviderDisplayName login from your account">Remove</button>
+                    <button type="submit" class="nf-button nf-button-danger" title="Remove this @login.ProviderDisplayName login from your account">@T[LocalizableStrings.Account.Remove]</button>
                 </form>
             }
         }
@@ -26,7 +26,7 @@
 }
 @if (Model.OtherLogins?.Count > 0)
 {
-    <h3>Add another service to log in</h3>
+    <h3>@T[LocalizableStrings.Account.AddAnotherLogin]</h3>
     <form id="link-login-form" asp-page-handler="LinkLogin" method="post">
         <div class="nf-actions">
             @foreach (var provider in Model.OtherLogins)

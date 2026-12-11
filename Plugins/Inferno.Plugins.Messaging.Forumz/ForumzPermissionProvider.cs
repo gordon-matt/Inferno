@@ -18,14 +18,14 @@ public sealed class ForumzPermissionProvider : IPermissionProvider
     /// <inheritdoc />
     public IEnumerable<Permission> GetPermissions() =>
     [
-        new(ForumzPolicies.Moderate, "Forums", "Moderate forums")
+        new(ForumzPolicies.Moderate, ForumzLocalizableStrings.Category, ForumzLocalizableStrings.Moderate)
         {
-            Description = "Create forums, move topics, and edit any post.",
+            Description = ForumzLocalizableStrings.ModerateDescription,
             Implies = [ForumzPolicies.Write],
         },
-        new(ForumzPolicies.Write, "Forums", "Post in forums")
+        new(ForumzPolicies.Write, ForumzLocalizableStrings.Category, ForumzLocalizableStrings.Post)
         {
-            Description = "Start topics and reply. Does not open the admin area by itself.",
+            Description = ForumzLocalizableStrings.PostDescription,
             GrantsAdminAccess = false,
         },
     ];

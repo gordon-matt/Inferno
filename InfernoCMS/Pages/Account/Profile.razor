@@ -6,8 +6,8 @@
 @using Kameleon.Administration
 @using Microsoft.AspNetCore.Authorization
 
-<PageTitle>Profile</PageTitle>
-<h1>Profile</h1>
+<PageTitle>@T[LocalizableStrings.Account.Profile]</PageTitle>
+<h1>@T[LocalizableStrings.Account.Profile]</h1>
 
 @if (!string.IsNullOrEmpty(message))
 {
@@ -37,16 +37,16 @@
             </div>
         </section>
     }
-    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="submit" class="btn btn-primary">@T[LocalizableStrings.Account.Save]</button>
 </EditForm>
 
 @if (canChooseTheme)
 {
     @* Outside the form: the picker saves the moment a theme is chosen. Shown only where the site allows a personal choice. *@
     <section class="card mt-4">
-        <div class="card-header">Theme</div>
+        <div class="card-header">@T[LocalizableStrings.Account.Theme]</div>
         <div class="card-body">
-            <ThemePicker Label="Site theme" />
+            <ThemePicker Label="@T[LocalizableStrings.Account.SiteTheme]" />
         </div>
     </section>
 }
@@ -102,7 +102,7 @@
         }
 
         await MembershipService.UpdateProfileAsync(userId, values);
-        message = "Your profile has been saved.";
+        message = T[LocalizableStrings.Account.ProfileSaved];
     }
 
     private static string FieldValue(IUserProfileProvider provider, string field)

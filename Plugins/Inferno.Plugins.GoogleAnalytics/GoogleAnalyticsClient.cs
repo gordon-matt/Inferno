@@ -65,7 +65,7 @@ public sealed class GoogleAnalyticsClient(IHttpClientFactory http, IMemoryCache 
         }
         catch (Exception exception) when (exception is HttpRequestException or InvalidOperationException or CryptographicException or JsonException)
         {
-            return AnalyticsTable.Failed("Google did not accept the service account key.");
+            return AnalyticsTable.Failed(Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.KeyRejected));
         }
 
         var body = new JsonObject

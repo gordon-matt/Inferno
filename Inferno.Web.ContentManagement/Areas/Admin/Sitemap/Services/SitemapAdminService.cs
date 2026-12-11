@@ -97,7 +97,7 @@ public class SitemapAdminService(
     {
         if (priority is < 0f or > 1f)
         {
-            return Result.Invalid(new ValidationError { Identifier = nameof(SitemapConfig.Priority), ErrorMessage = "Priority must be between 0 and 1." });
+            return Result.Invalid(new ValidationError { Identifier = nameof(SitemapConfig.Priority), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.PriorityRange) });
         }
 
         var entity = await repository.FindOneAsync(id);
@@ -171,7 +171,7 @@ public class SitemapAdminService(
             if (!written)
             {
                 logger.LogError("Could not write the sitemap file {Path} for tenant {TenantId}", GetFilePath(tenantId), tenantId);
-                return Result.Error("The sitemap file could not be written.");
+                return Result.Error(Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.SitemapWriteFailed));
             }
 
             return Result.Success();
@@ -179,7 +179,7 @@ public class SitemapAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not generate the sitemap for tenant {TenantId}", tenantId);
-            return Result.Error("The sitemap file could not be generated.");
+            return Result.Error(Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.SitemapGenerateFailed));
         }
     }
 

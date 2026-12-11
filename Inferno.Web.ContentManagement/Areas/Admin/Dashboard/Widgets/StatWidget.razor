@@ -2,7 +2,7 @@
 
 @if (Snapshot is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (!string.IsNullOrEmpty(Snapshot.Error))
 {

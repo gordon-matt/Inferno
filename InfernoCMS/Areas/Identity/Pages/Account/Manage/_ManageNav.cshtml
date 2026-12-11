@@ -3,13 +3,13 @@
     var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
 }
 <nav class="nf-auth-links" aria-label="Account">
-    <a class="@ManageNavPages.IndexNavClass(ViewContext)" id="profile" asp-page="./Index">Profile</a>
-    <a class="@ManageNavPages.EmailNavClass(ViewContext)" id="email" asp-page="./Email">Email</a>
-    <a class="@ManageNavPages.ChangePasswordNavClass(ViewContext)" id="change-password" asp-page="./ChangePassword">Password</a>
+    <a class="@ManageNavPages.IndexNavClass(ViewContext)" id="profile" asp-page="./Index">@T[LocalizableStrings.Account.Profile]</a>
+    <a class="@ManageNavPages.EmailNavClass(ViewContext)" id="email" asp-page="./Email">@T[LocalizableStrings.Account.Email]</a>
+    <a class="@ManageNavPages.ChangePasswordNavClass(ViewContext)" id="change-password" asp-page="./ChangePassword">@T[LocalizableStrings.Account.Password]</a>
     @if (hasExternalLogins)
     {
-        <a id="external-login" class="@ManageNavPages.ExternalLoginsNavClass(ViewContext)" asp-page="./ExternalLogins">External logins</a>
+        <a id="external-login" class="@ManageNavPages.ExternalLoginsNavClass(ViewContext)" asp-page="./ExternalLogins">@T[LocalizableStrings.Account.ExternalLogins]</a>
     }
-    <a class="@ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" id="two-factor" asp-page="./TwoFactorAuthentication">Two-factor</a>
-    <a class="@ManageNavPages.PersonalDataNavClass(ViewContext)" id="personal-data" asp-page="./PersonalData">Personal data</a>
+    <a class="@ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" id="two-factor" asp-page="./TwoFactorAuthentication">@T[LocalizableStrings.Account.TwoFactor]</a>
+    <a class="@ManageNavPages.PersonalDataNavClass(ViewContext)" id="personal-data" asp-page="./PersonalData">@T[LocalizableStrings.Account.PersonalData]</a>
 </nav>

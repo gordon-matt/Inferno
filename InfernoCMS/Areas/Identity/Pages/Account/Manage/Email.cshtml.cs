@@ -7,6 +7,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
 
 namespace InfernoCMS.Areas.Identity.Pages.Account.Manage;
 
@@ -51,7 +54,7 @@ public class EmailModel : PageModel
         /// <summary>The proposed email address. It starts as the current address.</summary>
         [Required]
         [EmailAddress]
-        [Display(Name = "New email")]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.NewEmail)]
         public string NewEmail { get; set; }
     }
 

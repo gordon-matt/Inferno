@@ -2,7 +2,7 @@
 
 @if (Snapshot is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (!string.IsNullOrEmpty(Snapshot.Error))
 {
@@ -10,11 +10,11 @@ else if (!string.IsNullOrEmpty(Snapshot.Error))
 }
 else if (!Snapshot.CanReadUsers)
 {
-    <p class="nf-muted">You can't view accounts.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.CannotViewAccounts]</p>
 }
 else if (Snapshot.Accounts.Count == 0)
 {
-    <p class="nf-muted">No accounts yet.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.NoAccounts]</p>
 }
 else
 {
@@ -23,12 +23,12 @@ else
         {
             <li>
                 <a href="@DashboardLinks.Membership">@account.Name</a>
-                <span class="nf-muted">@account.Email@(account.Locked ? " · Locked" : "")</span>
+                <span class="nf-muted">@account.Email@(account.Locked ? $" · {T[InfernoCmsLocalizableStrings.Dashboard.Locked]}" : "")</span>
             </li>
         }
     </ul>
     @if (Snapshot.Users > Snapshot.Accounts.Count)
     {
-        <p class="nf-muted"><a href="@DashboardLinks.Membership">All @Snapshot.Users accounts</a></p>
+        <p class="nf-muted"><a href="@DashboardLinks.Membership">@T[InfernoCmsLocalizableStrings.Dashboard.AllAccountsFormat, Snapshot.Users]</a></p>
     }
 }

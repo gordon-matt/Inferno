@@ -3,6 +3,9 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
 
 namespace InfernoCMS.Areas.Identity.Pages.Account;
 
@@ -41,7 +44,7 @@ public class LoginWithRecoveryCodeModel : PageModel
         [BindProperty]
         [Required]
         [DataType(DataType.Text)]
-        [Display(Name = "Recovery Code")]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.RecoveryCode)]
         public string RecoveryCode { get; set; }
     }
 

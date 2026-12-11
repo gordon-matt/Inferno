@@ -14,7 +14,7 @@ public class LastNPostsBlock : ContentBlockBase
     #region ContentBlockBase Overrides
 
     /// <inheritdoc />
-    public override string Name => "Blog: Last (N) Posts";
+    public override string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.ContentBlocks.LastNPostsBlockName);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(LastNPostsBlockEditor);

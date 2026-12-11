@@ -3,6 +3,7 @@ using Localize;
 namespace Inferno.Web.Infrastructure;
 
 /// <summary>The invariant-culture strings for Inferno.Web.</summary>
+[LocalizePack]
 public class LanguagePackInvariant : ILanguagePack
 {
     #region ILanguagePack Members
@@ -183,6 +184,8 @@ public class LanguagePackInvariant : ILanguagePack
 
         { InfernoWebLocalizableStrings.Plugins.InstallPluginError, "There was an error when installing the plugin." },
         { InfernoWebLocalizableStrings.Plugins.InstallPluginSuccess, "Successfully installed the specified plugin." },
+        { InfernoWebLocalizableStrings.Plugins.UninstallPluginError, "There was an error when uninstalling the plugin." },
+        { InfernoWebLocalizableStrings.Plugins.UninstallPluginSuccess, "Successfully uninstalled the specified plugin." },
         { InfernoWebLocalizableStrings.Plugins.ManagePlugins, "Manage Plugins" },
         { InfernoWebLocalizableStrings.Plugins.Title, "Plugins" },
         { InfernoWebLocalizableStrings.Plugins.Model.Group, "Group" },
@@ -264,6 +267,61 @@ public class LanguagePackInvariant : ILanguagePack
         { InfernoWebLocalizableStrings.UserProfile.Account.ShowFamilyNameFirst, "Show Family Name First" },
         { InfernoWebLocalizableStrings.UserProfile.Localization.PreferredLanguage, "Preferred Language" },
         { InfernoWebLocalizableStrings.UserProfile.Mobile.DontUseMobileVersion, "Don't Use Mobile Version" },
+
+        { InfernoWebLocalizableStrings.Account.HelloFormat, "Hello, {0}!" },
+        { InfernoWebLocalizableStrings.Account.LogIn, "Log in" },
+        { InfernoWebLocalizableStrings.Account.LogOut, "Log out" },
+        { InfernoWebLocalizableStrings.Account.Register, "Register" },
+        { InfernoWebLocalizableStrings.Export.Comma, "Comma (,)" },
+        { InfernoWebLocalizableStrings.Export.Semicolon, "Semicolon (;)" },
+        { InfernoWebLocalizableStrings.Export.Tab, "Tab" },
+        { InfernoWebLocalizableStrings.Export.VerticalBar, "Vertical Bar (|)" },
+        { InfernoWebLocalizableStrings.General.ProductName, "Inferno CMS" },
+        { InfernoWebLocalizableStrings.Localization.Language, "Language" },
+        { InfernoWebLocalizableStrings.General.NotFound, "Not found" },
+        { InfernoWebLocalizableStrings.General.NotFoundMessage, "Sorry, there's nothing at this address." },
+        { InfernoWebLocalizableStrings.Host.HostView, "Host view" },
+        { InfernoWebLocalizableStrings.Host.ShowingFormat, "Showing {0}" },
+        { InfernoWebLocalizableStrings.Host.Site, "Site" },
+        { InfernoWebLocalizableStrings.Host.TenantAdminView, "Tenant admin view" },
+        { InfernoWebLocalizableStrings.Host.ThisHost, "This host" },
+        { InfernoWebLocalizableStrings.Permissions.AdminArea, "Admin area" },
+        { InfernoWebLocalizableStrings.Permissions.AdminAreaDescription, "Open the admin dashboard. Any other admin permission includes this one." },
+        { InfernoWebLocalizableStrings.Permissions.AssignPermissions, "Assign permissions" },
+        { InfernoWebLocalizableStrings.Permissions.AssignPermissionsDescription, "Grant and revoke permissions. Only permissions the user holds can be granted." },
+        { InfernoWebLocalizableStrings.Permissions.CategoryConfiguration, "Configuration" },
+        { InfernoWebLocalizableStrings.Permissions.CategoryGeneral, "General" },
+        { InfernoWebLocalizableStrings.Permissions.CategoryLocalization, "Localization" },
+        { InfernoWebLocalizableStrings.Permissions.CategoryMembership, "Membership" },
+        { InfernoWebLocalizableStrings.Permissions.ChangeTheme, "Change the theme" },
+        { InfernoWebLocalizableStrings.Permissions.EditSettings, "Edit settings" },
+        { InfernoWebLocalizableStrings.Permissions.EditTranslations, "Edit translations" },
+        { InfernoWebLocalizableStrings.Permissions.FullAccess, "Full access" },
+        { InfernoWebLocalizableStrings.Permissions.FullAccessDescription, "Every permission, plus what belongs to the whole application: tenants, plugins, the log, scheduled tasks and the theme catalog. Only the host administrator has it." },
+        { InfernoWebLocalizableStrings.Permissions.ManageLanguages, "Manage languages" },
+        { InfernoWebLocalizableStrings.Permissions.ManageUsers, "Manage users and roles" },
+        { InfernoWebLocalizableStrings.Permissions.ManageUsersDescription, "Create, edit and delete users and roles, including who is in the Administrators role." },
+        { InfernoWebLocalizableStrings.Permissions.ViewLanguages, "View languages" },
+        { InfernoWebLocalizableStrings.Permissions.ViewSettings, "View settings" },
+        { InfernoWebLocalizableStrings.Permissions.ViewThemes, "View themes" },
+        { InfernoWebLocalizableStrings.Permissions.ViewTranslations, "View translations" },
+        { InfernoWebLocalizableStrings.Settings.DateTime.GroupName, "Date/Time Settings" },
+        { InfernoWebLocalizableStrings.Settings.DateTime.DefaultTimeZoneId, "Default Time Zone" },
+        { InfernoWebLocalizableStrings.Settings.DateTime.AllowUsersToSetTimeZone, "Allow Users to Set Time Zone" },
+        { InfernoWebLocalizableStrings.Settings.Membership.GroupName, "Membership Settings" },
+        { InfernoWebLocalizableStrings.Settings.Site.GroupName, "Site Settings" },
+        { InfernoWebLocalizableStrings.Settings.Smtp.GroupName, "Messaging: SMTP Settings" },
+        { InfernoWebLocalizableStrings.Tasks.CouldNotStart, "The task could not be started." },
+        { InfernoWebLocalizableStrings.Tasks.ProcessQueuedMail, "Process Queued Mail Task" },
+        { InfernoWebLocalizableStrings.UserProfile.Account.GroupName, "Account" },
+        { InfernoWebLocalizableStrings.Validation.EnterName, "Enter a name." },
+        { InfernoWebLocalizableStrings.Validation.EnterSiteUrl, "Enter the site URL." },
+        { InfernoWebLocalizableStrings.Validation.SettingsSaveFailed, "The settings could not be saved." },
+        { InfernoWebLocalizableStrings.Validation.TenantDeleteFailed, "The tenant could not be deleted." },
+        { InfernoWebLocalizableStrings.Validation.TenantSaveFailed, "The tenant could not be saved." },
+        { InfernoWebLocalizableStrings.Validation.TokenAlreadyListed, "{0} is already in the list." },
+        { InfernoWebLocalizableStrings.Validation.TokenNotLiquid, "\"{0}\" is not a Liquid token. Use a name such as {{ FirstName }}." },
+        { InfernoWebLocalizableStrings.Validation.TokenTooLong, "\"{0}\" is too long." },
     };
 
     #endregion ILanguagePack Members

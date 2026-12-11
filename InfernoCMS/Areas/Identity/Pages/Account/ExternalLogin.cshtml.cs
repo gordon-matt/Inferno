@@ -9,6 +9,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using InfernoCMS;
+using Localize;
 
 namespace InfernoCMS.Areas.Identity.Pages.Account;
 
@@ -65,6 +69,7 @@ public class ExternalLoginModel : PageModel
         /// <summary>The email address. It is also stored as the user name.</summary>
         [Required]
         [EmailAddress]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.Email)]
         public string Email { get; set; }
     }
 
@@ -93,13 +98,13 @@ public class ExternalLoginModel : PageModel
         returnUrl ??= Url.Content("~/");
         if (remoteError != null)
         {
-            ErrorMessage = $"Error from external provider: {remoteError}";
+            ErrorMessage = Inferno.Web.Localization.LocalText.Format(LocalizableStrings.Account.ExternalProviderErrorFormat, remoteError);
             return RedirectToPage("./Login", new { ReturnUrl = returnUrl });
         }
         var info = await _signInManager.GetExternalLoginInfoAsync();
         if (info == null)
         {
-            ErrorMessage = "Error loading external login information.";
+            ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoIdentityLocalizableStrings.Validation.ExternalLoginError);
             return RedirectToPage("./Login", new { ReturnUrl = returnUrl });
         }
 
@@ -141,7 +146,7 @@ public class ExternalLoginModel : PageModel
         var info = await _signInManager.GetExternalLoginInfoAsync();
         if (info == null)
         {
-            ErrorMessage = "Error loading external login information during confirmation.";
+            ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoIdentityLocalizableStrings.Validation.ExternalLoginConfirmError);
             return RedirectToPage("./Login", new { ReturnUrl = returnUrl });
         }
 

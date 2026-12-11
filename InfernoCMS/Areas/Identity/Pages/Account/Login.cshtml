@@ -2,11 +2,11 @@
 @model InfernoCMS.Areas.Identity.Pages.Account.LoginModel
 @inject Inferno.Web.Configuration.SiteSettings SiteSettings
 @{
-    ViewData["Title"] = "Sign in";
+    ViewData["Title"] = T[LocalizableStrings.Account.SignIn];
 }
 
 <h1>@ViewData["Title"]</h1>
-<p class="nf-hint">Use the administrator account, or one an administrator created for you.</p>
+<p class="nf-hint">@T[LocalizableStrings.Account.SignInHint]</p>
 
 <form id="account" method="post">
     <div asp-validation-summary="ModelOnly" class="nf-validation" role="alert"></div>
@@ -25,19 +25,19 @@
 
     <label class="nf-check">
         <input asp-for="Input.RememberMe" />
-        <span>Remember me</span>
+        <span>@T[LocalizableStrings.Account.RememberMe]</span>
     </label>
 
-    <button id="login-submit" type="submit" class="nf-button nf-button-primary nf-button-block">Sign in</button>
+    <button id="login-submit" type="submit" class="nf-button nf-button-primary nf-button-block">@T[LocalizableStrings.Account.SignIn]</button>
 </form>
 
 <p class="nf-hint">
-    <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
+    <a id="forgot-password" asp-page="./ForgotPassword">@T[LocalizableStrings.Account.ForgotPassword]</a>
 </p>
 @if (SiteSettings.AllowRegistration)
 {
     <p class="nf-hint">
-        No account yet? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create one</a>
+        @T[LocalizableStrings.Account.NoAccountYet] <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">@T[LocalizableStrings.Account.CreateOne]</a>
     </p>
 }
 
@@ -46,7 +46,7 @@
     <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post">
         @foreach (var provider in Model.ExternalLogins!)
         {
-            <button type="submit" class="nf-button nf-button-block" name="provider" value="@provider.Name" title="Sign in using your @provider.DisplayName account">@provider.DisplayName</button>
+            <button type="submit" class="nf-button nf-button-block" name="provider" value="@provider.Name" title="@T[LocalizableStrings.Account.SignInWithFormat, provider.DisplayName]">@provider.DisplayName</button>
         }
     </form>
 }

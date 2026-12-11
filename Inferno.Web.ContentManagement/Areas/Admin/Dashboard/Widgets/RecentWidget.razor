@@ -2,7 +2,7 @@
 
 @if (Snapshot is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (!string.IsNullOrEmpty(Snapshot.Error))
 {
@@ -10,7 +10,7 @@ else if (!string.IsNullOrEmpty(Snapshot.Error))
 }
 else if (Snapshot.Recent.Count == 0)
 {
-    <p class="nf-muted">Nothing has been edited yet.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.NoRecentEdits]</p>
 }
 else
 {

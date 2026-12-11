@@ -2,20 +2,20 @@
 
 @if (Data is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (Data.Error is not null)
 {
-    <p class="nf-muted">@Data.Error <a href="@Data.SettingsUrl">Google Analytics settings</a></p>
+    <p class="nf-muted">@Data.Error <a href="@Data.SettingsUrl">@T[GoogleAnalyticsLocalizableStrings.Settings]</a></p>
 }
 else if (Points.Count == 0)
 {
-    <p class="nf-muted">No visits in this range.</p>
+    <p class="nf-muted">@T[GoogleAnalyticsLocalizableStrings.NoVisits]</p>
 }
 else
 {
-    <p class="inferno-legend"><i></i> Visitors <i class="alt"></i> Views</p>
-    <ColumnChart Label="Visitors" Points="Points" />
+    <p class="inferno-legend"><i></i> @T[GoogleAnalyticsLocalizableStrings.Visitors] <i class="alt"></i> @T[GoogleAnalyticsLocalizableStrings.Views]</p>
+    <ColumnChart Label="@T[GoogleAnalyticsLocalizableStrings.Visitors]" Points="Points" />
 }
 
 @code {

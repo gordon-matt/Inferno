@@ -2,29 +2,29 @@
 
 @if (Data is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (Data.Error is not null)
 {
-    <p class="nf-muted">@Data.Error <a href="@Data.SettingsUrl">Google Analytics settings</a></p>
+    <p class="nf-muted">@Data.Error <a href="@Data.SettingsUrl">@T[GoogleAnalyticsLocalizableStrings.Settings]</a></p>
 }
 else
 {
     <div class="inferno-ga-summary">
         <div>
             <strong>@Data.TodayUsers</strong>
-            <span class="nf-muted">Today</span>
-            <span class="inferno-stat-detail nf-muted">@Data.TodayViews views</span>
+            <span class="nf-muted">@T[GoogleAnalyticsLocalizableStrings.Today]</span>
+            <span class="inferno-stat-detail nf-muted">@T[GoogleAnalyticsLocalizableStrings.ViewsFormat, Data.TodayViews]</span>
         </div>
         <div>
             <strong>@Data.WeekUsers</strong>
-            <span class="nf-muted">7 days</span>
-            <span class="inferno-stat-detail nf-muted">@Data.WeekViews views</span>
+            <span class="nf-muted">@T[GoogleAnalyticsLocalizableStrings.Days7]</span>
+            <span class="inferno-stat-detail nf-muted">@T[GoogleAnalyticsLocalizableStrings.ViewsFormat, Data.WeekViews]</span>
         </div>
         <div>
             <strong>@Data.MonthUsers</strong>
-            <span class="nf-muted">28 days</span>
-            <span class="inferno-stat-detail nf-muted">@Data.MonthViews views</span>
+            <span class="nf-muted">@T[GoogleAnalyticsLocalizableStrings.Days28]</span>
+            <span class="inferno-stat-detail nf-muted">@T[GoogleAnalyticsLocalizableStrings.ViewsFormat, Data.MonthViews]</span>
         </div>
     </div>
 }

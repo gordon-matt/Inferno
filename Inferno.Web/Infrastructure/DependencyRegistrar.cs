@@ -63,7 +63,7 @@ public class DependencyRegistrar : IDependencyRegistrar, IAutofacDependencyRegis
         builder.Register<Localization.Services.ICultureSelector, Localization.Services.CookieCultureSelector>(ServiceLifetime.Singleton);
 
         // Localization
-        builder.Register<ILanguagePack, LanguagePackInvariant>(ServiceLifetime.Transient);
+        Localization.LanguagePackRegistration.Register(builder, typeof(DependencyRegistrar).Assembly);
 
         // User Profile Providers
         builder.Register<IUserProfileProvider, AccountUserProfileProvider>(ServiceLifetime.Singleton);

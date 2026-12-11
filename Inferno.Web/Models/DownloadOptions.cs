@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Localize;
 
 namespace Inferno.Web.Models;
 
@@ -32,18 +32,18 @@ public enum DownloadFileFormat : byte
 public enum DownloadFileDelimiter : byte
 {
     /// <summary>Comma. The file is served as CSV.</summary>
-    [Display(Name = "Comma (,)")]
+    [LocalizedDisplayName(InfernoWebLocalizableStrings.Export.Comma)]
     Comma = 0,
 
     /// <summary>Tab. The file is served as tab-separated values.</summary>
-    [Display(Name = "Tab")]
+    [LocalizedDisplayName(InfernoWebLocalizableStrings.Export.Tab)]
     Tab = 1,
 
     /// <summary>Vertical bar. The file is served as plain text.</summary>
-    [Display(Name = "Vertical Bar (|)")]
+    [LocalizedDisplayName(InfernoWebLocalizableStrings.Export.VerticalBar)]
     VerticalBar = 2,
 
     /// <summary>Semicolon. The file is served as plain text.</summary>
-    [Display(Name = "Semicolon (;)")]
+    [LocalizedDisplayName(InfernoWebLocalizableStrings.Export.Semicolon)]
     Semicolon = 3
 }

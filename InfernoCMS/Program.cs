@@ -142,8 +142,9 @@ services.Configure<ForgeShellOptions>(shell =>
     shell.UseSharedMenu = true;
     shell.SharedMenuName = AdminMenuCatalog.MenuName;
     shell.ShowVersion = false;
-    shell.UserMenuItems.Add(new ForgeNavItem { Title = "View site", Href = "/", Icon = "home" });
 });
+
+services.AddScoped<IShellNavigation, InfernoCMS.Infrastructure.InfernoShellNavigation>();
 
 services.AddIdentityNexus<ApplicationUser, ApplicationRole>(options =>
 {

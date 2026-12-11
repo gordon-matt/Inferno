@@ -1,7 +1,10 @@
 @model InfernoCMS.Models.InstallationModel
+@using InfernoCMS
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer T
 @{
     Layout = "_Layout";
-    ViewBag.Title = "Installation Page";
+    ViewBag.Title = T[LocalizableStrings.Installation.PageTitle].Value;
 }
 
 <form method="post" action="/installation">
@@ -9,7 +12,7 @@
     @Html.ValidationSummary(false, string.Empty, new { @class = "text-danger mb-3" })
 
     <div class="card mb-3">
-        <div class="card-header">Admin Login Details</div>
+        <div class="card-header">@T[LocalizableStrings.Installation.AdminLogin]</div>
         <div class="card-body">
             <div class="mb-3">
                 @Html.LabelFor(m => m.AdminEmail, new { @class = "form-label" })
@@ -24,7 +27,7 @@
                     <span class="input-group-text"><i class="fa fa-key"></i></span>
                     @Html.PasswordFor(m => m.AdminPassword, new { @class = "form-control" })
                 </div>
-                <div class="form-text">At least 8 characters, with an uppercase letter, a lowercase letter and a number.</div>
+                <div class="form-text">@T[LocalizableStrings.Installation.PasswordHint]</div>
             </div>
             <div class="mb-0">
                 @Html.LabelFor(m => m.ConfirmPassword, new { @class = "form-label" })
@@ -37,7 +40,7 @@
     </div>
 
     <div class="card mb-3">
-        <div class="card-header">Database</div>
+        <div class="card-header">@T[LocalizableStrings.Installation.Database]</div>
         <div class="card-body">
             <div class="mb-3">
                 <div class="form-check">
@@ -91,9 +94,9 @@
                     @Html.CheckBoxFor(m => m.CreateSampleData, new { @class = "form-check-input" })
                     @Html.LabelFor(m => m.CreateSampleData, new { @class = "form-check-label" })
                 </div>
-                <div class="form-text">Creates three fake sites (tenants) with their own host names and themes, each with pages, menus and content blocks, and a blog for two of them. Demo accounts such as owner@brewhouse.test and hello@pixelpine.test use the password Demo@12345. Leave this off for a real site.</div>
+                <div class="form-text">@T[LocalizableStrings.Installation.SampleDataHint]</div>
             </div>
-            <input type="submit" class="btn btn-secondary" value="Install Now" />
+            <input type="submit" class="btn btn-secondary" value="@T[LocalizableStrings.Installation.InstallNow]" />
         </div>
     </div>
 </form>
