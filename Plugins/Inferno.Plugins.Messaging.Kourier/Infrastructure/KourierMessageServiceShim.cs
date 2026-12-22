@@ -8,7 +8,7 @@ using Inferno.Web.Messaging.Entities;
 using Inferno.Web.Messaging.Services;
 using Kourier.Core;
 
-namespace InfernoCMS.Infrastructure.Kourier;
+namespace Inferno.Plugins.Kourier.Infrastructure;
 
 /// <summary>
 /// Queues mail through Kourier. Keeps the old <see cref="QueuedEmail"/> table readable for any remaining
@@ -74,7 +74,7 @@ public sealed class KourierMessageServiceShim(
     {
         var model = tokens?
             .Where(token => !string.IsNullOrWhiteSpace(token.Key))
-            .ToDictionary(token => token.Key, token => (object?)token.Value, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(token => ToSnakeCase(token.Key), token => (object?)token.Value, StringComparer.OrdinalIgnoreCase)
             ?? new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
 
         var result = email.SendTemplateAsync(
@@ -101,5 +101,37 @@ public sealed class KourierMessageServiceShim(
     /// <inheritdoc />
     public void OnSendError(IMailMessage mailMessage)
     {
+    }
+
+    /// <summary>Kourier templates use snake_case keys. Inferno tokens such as <c>UserName</c> become <c>user_name</c>.</summary>
+    private static string ToSnakeCase(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+        {
+            return name;
+        }
+
+        var builder = new System.Text.StringBuilder(name.Length + 8);
+        for (int index = 0; index < name.Length; index++)
+        {
+            char current = name[index];
+            if (char.IsUpper(current))
+            {
+                bool previousIsLowerOrDigit = index > 0 && (char.IsLower(name[index - 1]) || char.IsDigit(name[index - 1]));
+                bool nextIsLower = index + 1 < name.Length && char.IsLower(name[index + 1]);
+                if (index > 0 && (previousIsLowerOrDigit || nextIsLower))
+                {
+                    builder.Append('_');
+                }
+
+                builder.Append(char.ToLowerInvariant(current));
+            }
+            else
+            {
+                builder.Append(current);
+            }
+        }
+
+        return builder.ToString();
     }
 }

@@ -4,7 +4,7 @@ using Inferno.Security.Membership;
 using Inferno.Web.Security.Membership;
 using Kourier.Core;
 
-namespace InfernoCMS.Infrastructure.Kourier;
+namespace Inferno.Plugins.Kourier.Infrastructure;
 
 /// <summary>
 /// Host users for Kourier campaigns, previews and user tokens, loaded through Inferno membership

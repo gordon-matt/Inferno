@@ -6,7 +6,7 @@ using Inferno.Web.Configuration.Services;
 using Kourier.Core;
 using Microsoft.Extensions.Options;
 
-namespace InfernoCMS.Infrastructure.Kourier;
+namespace Inferno.Plugins.Kourier.Infrastructure;
 
 /// <summary>Site name and public URL from the Inferno tenant and its site settings.</summary>
 public sealed class InfernoKourierSiteInfo(

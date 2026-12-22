@@ -11,6 +11,12 @@
       "enabled": true,
       "installedVersion": "1.0.0",
       "installedUtc": "2026-11-11T11:04:16.0518259Z"
+    },
+    "Inferno.Plugins.Messaging.Kourier": {
+      "installed": true,
+      "enabled": true,
+      "installedVersion": "1.0.0",
+      "installedUtc": "2026-12-22T21:07:53.7044497Z"
     }
   }
 }

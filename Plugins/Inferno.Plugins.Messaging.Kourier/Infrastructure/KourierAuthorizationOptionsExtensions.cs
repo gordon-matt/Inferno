@@ -2,7 +2,7 @@ using Inferno.Web.Security.Permissions;
 using Kourier.Core;
 using Microsoft.AspNetCore.Authorization;
 
-namespace InfernoCMS.Infrastructure.Kourier;
+namespace Inferno.Plugins.Kourier.Infrastructure;
 
 /// <summary>
 /// Registers each Kourier policy name so Inferno's permission system answers it, and so Kourier does not

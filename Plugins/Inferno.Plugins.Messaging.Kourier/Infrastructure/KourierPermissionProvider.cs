@@ -1,7 +1,7 @@
 using Inferno.Web.Security.Permissions;
 using Kourier.Core;
 
-namespace InfernoCMS.Infrastructure.Kourier;
+namespace Inferno.Plugins.Kourier.Infrastructure;
 
 /// <summary>Declares Kourier's policies as Inferno permissions so they can be granted per role.</summary>
 public sealed class KourierPermissionProvider : IPermissionProvider

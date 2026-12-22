@@ -4,7 +4,7 @@ using Heroicsoft.NetForge.Results;
 using Inferno.Web.Messaging.Services;
 using Kourier.Core;
 
-namespace InfernoCMS.Infrastructure.Kourier;
+namespace Inferno.Plugins.Kourier.Infrastructure;
 
 /// <summary>Sends form-block and other immediate mail through Kourier instead of System.Net.Mail SMTP.</summary>
 public sealed class KourierEmailSenderShim(IKourierEmailService email) : IEmailSender

@@ -1,6 +1,7 @@
 ﻿using Dependo;
 using Inferno.Web.Navigation;
 using Microsoft.Extensions.Localization;
+using Pluginz.Registry;
 
 namespace Inferno.Web.ContentManagement;
 
@@ -21,10 +22,16 @@ public class CmsNavigationProvider : INavigationProvider
     /// <summary>The admin menu these items belong to.</summary>
     public string MenuName => InfernoWebConstants.Areas.Admin;
 
-    /// <summary>Adds the CMS group and the messaging group.</summary>
+    /// <summary>Adds the CMS group, and the built-in messaging group when Kourier is not handling email.</summary>
     /// <param name="builder">The admin menu being built.</param>
-    public void GetNavigation(NavigationBuilder builder) =>
+    public void GetNavigation(NavigationBuilder builder)
+    {
         builder.Add(T[InfernoCmsLocalizableStrings.Navigation.CMS].Value, "2", BuildCmsMenu);
+        if (!KourierIsActive())
+        {
+            builder.Add(T[InfernoCmsLocalizableStrings.Messaging.Title].Value, "2", BuildMessagingMenu);
+        }
+    }
 
     #endregion INavigationProvider Members
 
@@ -88,6 +95,35 @@ public class CmsNavigationProvider : INavigationProvider
             .Url("/admin/sitemap/xml-sitemap")
             .Icon("fas fa-map")
             .Permission(CmsConstants.Policies.SitemapRead));
+    }
+
+    private void BuildMessagingMenu(NavigationItemBuilder builder)
+    {
+        builder.Icon("fas fa-envelope");
+
+        builder.Add(T[InfernoCmsLocalizableStrings.Messaging.MessageTemplates].Value, "5", item => item
+            .Url("/admin/messaging/templates")
+            .Icon("fas fa-envelope")
+            .Permission(CmsConstants.Policies.MessagingRead));
+
+        builder.Add(T[InfernoCmsLocalizableStrings.Messaging.QueuedEmails].Value, "5", item => item
+            .Url("/admin/messaging/queued-emails")
+            .Icon("fas fa-inbox")
+            .Permission(CmsConstants.Policies.MessagingRead));
+    }
+
+    /// <summary>Kourier replaces the built-in templates and queue, so those menu items stay hidden while it is loaded.</summary>
+    private static bool KourierIsActive()
+    {
+        try
+        {
+            return DependoResolver.Instance.Resolve<IPluginRegistry>()
+                .IsActive("Inferno.Plugins.Messaging.Kourier");
+        }
+        catch (Exception)
+        {
+            return false;
+        }
     }
 
 }

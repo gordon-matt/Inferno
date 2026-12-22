@@ -1,10 +1,11 @@
 using Dependo;
+using Inferno.Plugins.Kourier;
 using Inferno.Web;
 using Inferno.Web.Navigation;
 using Kourier.Core;
 using Microsoft.Extensions.Localization;
 
-namespace InfernoCMS.Infrastructure.Kourier;
+namespace Inferno.Plugins.Kourier.Infrastructure;
 
 /// <summary>Adds Email to the shared admin menu. The link loads Kourier's own document.</summary>
 public sealed class KourierNavigationProvider : INavigationProvider
@@ -23,7 +24,7 @@ public sealed class KourierNavigationProvider : INavigationProvider
 
     /// <inheritdoc />
     public void GetNavigation(NavigationBuilder builder) =>
-        builder.Add(T["Email"].Value, "2", item => item
+        builder.Add(T[KourierPluginStrings.Title].Value, "2", item => item
             .Url("/admin/email")
             .Icon("mail")
             .Permission(KourierPolicies.View));

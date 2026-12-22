@@ -15,7 +15,7 @@ using Kourier.Data.Entities;
 using Kourier.Services.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
-namespace InfernoCMS.Infrastructure.Kourier;
+namespace Inferno.Plugins.Kourier.Infrastructure;
 
 /// <summary>
 /// One-time cutover: copies Inferno message templates and SMTP settings into Kourier, then drains any
