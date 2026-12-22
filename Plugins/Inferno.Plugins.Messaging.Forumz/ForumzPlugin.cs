@@ -1,5 +1,8 @@
 using Forumz;
+using Forumz.Data.MySql;
+using Forumz.Data.Npgsql;
 using Forumz.Data.Sql;
+using Forumz.Data.Sqlite;
 using Forumz.Services;
 using Inferno.Plugins.Messaging.Forumz;
 using Inferno.Web.Components;
@@ -41,7 +44,21 @@ public sealed class ForumzPlugin : PluginBase, IWebPlugin
 
         if (!string.IsNullOrWhiteSpace(installed.ConnectionString))
         {
-            services.AddForumzSqlServer(installed.ConnectionString);
+            switch (DatabaseProviders.Resolve(installed.ProviderName))
+            {
+                case DatabaseProviders.Sqlite:
+                    services.AddForumzSqlite(installed.ConnectionString);
+                    break;
+                case DatabaseProviders.Npgsql:
+                    services.AddForumzNpgsql(installed.ConnectionString);
+                    break;
+                case DatabaseProviders.MySql:
+                    services.AddForumzMySql(installed.ConnectionString);
+                    break;
+                default:
+                    services.AddForumzSqlServer(installed.ConnectionString);
+                    break;
+            }
         }
 
         // Registered after AddForumz so these replace the single-tenant defaults.

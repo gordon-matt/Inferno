@@ -55,26 +55,32 @@ public abstract class InfernoIdentityDbContext<TUser, TRole>
     /// User names, email addresses, and role names are unique inside one tenant, and unique among host accounts.
     /// The same name can exist on two tenants. A host role is not forced to be the only role of that name.
     /// </summary>
-    private static void ScopeIdentityNamesToTenant(ModelBuilder modelBuilder)
+    private void ScopeIdentityNamesToTenant(ModelBuilder modelBuilder)
     {
+        // Filter SQL is provider-specific. SQL Server keeps the brackets already stored in its migrations.
+        string tenantId = QuoteIdentifier("TenantId");
+        string userName = QuoteIdentifier("NormalizedUserName");
+        string email = QuoteIdentifier("NormalizedEmail");
+        string roleName = QuoteIdentifier("NormalizedName");
+
         modelBuilder.Entity<TUser>(user =>
         {
             user.HasIndex(entry => entry.NormalizedUserName)
                 .HasDatabaseName("UserNameHostIndex")
                 .IsUnique()
-                .HasFilter("[TenantId] IS NULL AND [NormalizedUserName] IS NOT NULL");
+                .HasFilter($"{tenantId} IS NULL AND {userName} IS NOT NULL");
             user.HasIndex(entry => new { entry.TenantId, entry.NormalizedUserName })
                 .HasDatabaseName("UserNameTenantIndex")
                 .IsUnique()
-                .HasFilter("[TenantId] IS NOT NULL AND [NormalizedUserName] IS NOT NULL");
+                .HasFilter($"{tenantId} IS NOT NULL AND {userName} IS NOT NULL");
             user.HasIndex(entry => entry.NormalizedEmail)
                 .HasDatabaseName("EmailHostIndex")
                 .IsUnique()
-                .HasFilter("[TenantId] IS NULL AND [NormalizedEmail] IS NOT NULL");
+                .HasFilter($"{tenantId} IS NULL AND {email} IS NOT NULL");
             user.HasIndex(entry => new { entry.TenantId, entry.NormalizedEmail })
                 .HasDatabaseName("EmailTenantIndex")
                 .IsUnique()
-                .HasFilter("[TenantId] IS NOT NULL AND [NormalizedEmail] IS NOT NULL");
+                .HasFilter($"{tenantId} IS NOT NULL AND {email} IS NOT NULL");
         });
 
         modelBuilder.Entity<TRole>(role =>
@@ -82,12 +88,29 @@ public abstract class InfernoIdentityDbContext<TUser, TRole>
             role.HasIndex(entry => entry.NormalizedName)
                 .HasDatabaseName("RoleNameHostIndex")
                 .IsUnique()
-                .HasFilter("[TenantId] IS NULL AND [NormalizedName] IS NOT NULL");
+                .HasFilter($"{tenantId} IS NULL AND {roleName} IS NOT NULL");
             role.HasIndex(entry => new { entry.TenantId, entry.NormalizedName })
                 .HasDatabaseName("RoleNameTenantIndex")
                 .IsUnique()
-                .HasFilter("[TenantId] IS NOT NULL AND [NormalizedName] IS NOT NULL");
+                .HasFilter($"{tenantId} IS NOT NULL AND {roleName} IS NOT NULL");
         });
+    }
+
+    /// <summary>Quotes a column name for the current provider's index filter.</summary>
+    private string QuoteIdentifier(string name)
+    {
+        string provider = Database.ProviderName ?? string.Empty;
+        if (provider.Contains("SqlServer", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"[{name}]";
+        }
+
+        if (provider.Contains("MySql", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"`{name}`";
+        }
+
+        return $"\"{name}\"";
     }
 
     /// <summary>Inserts a tenant named Default at my-domain.com and creates its media upload folder when that folder is missing.</summary>

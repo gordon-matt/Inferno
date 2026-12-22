@@ -5,7 +5,10 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Hangfire.AspNetCore" />
+    <PackageReference Include="Hangfire.PostgreSql" />
     <PackageReference Include="Hangfire.SqlServer" />
+    <PackageReference Include="Hangfire.Storage.MySql" />
+    <PackageReference Include="Hangfire.Storage.SQLite" />
     <PackageReference Include="Newtonsoft.Json" />
   </ItemGroup>
   <ItemGroup>

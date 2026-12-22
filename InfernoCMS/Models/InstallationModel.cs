@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Inferno.Web.Infrastructure;
 using Inferno.Web.Localization;
 using Localize;
 
@@ -26,6 +27,10 @@ public class InstallationModel
     [LocalizedDisplayName(LocalizableStrings.Installation.ConfirmPassword)]
     public string ConfirmPassword { get; set; }
 
+    /// <summary>One of <see cref="DatabaseProviders"/>. Defaults to SQL Server.</summary>
+    [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseProvider)]
+    public string DatabaseProvider { get; set; } = DatabaseProviders.SqlServer;
+
     /// <summary>Whether the user typed a full connection string instead of the server fields.</summary>
     [LocalizedDisplayName(LocalizableStrings.Installation.EnterConnectionString)]
     public bool EnterConnectionString { get; set; }
@@ -34,23 +39,31 @@ public class InstallationModel
     [LocalizedDisplayName(LocalizableStrings.Installation.ConnectionString)]
     public string ConnectionString { get; set; }
 
-    /// <summary>The SQL Server address. Defaults to the local server.</summary>
+    /// <summary>The database server address. Defaults to the local SQL Server.</summary>
     [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseServer)]
     public string DatabaseServer { get; set; } = ".";
+
+    /// <summary>The server port. Used by PostgreSQL and MySQL. Zero means the provider default.</summary>
+    [LocalizedDisplayName(LocalizableStrings.Installation.DatabasePort)]
+    public int DatabasePort { get; set; }
 
     /// <summary>The database name. Defaults to Inferno.</summary>
     [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseName)]
     public string DatabaseName { get; set; } = "Inferno";
 
-    /// <summary>Whether the connection uses integrated security. Defaults to <see langword="true"/>.</summary>
+    /// <summary>The SQLite file path. Defaults to App_Data/Inferno.db.</summary>
+    [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseFile)]
+    public string DatabaseFile { get; set; } = "App_Data/Inferno.db";
+
+    /// <summary>Whether the connection uses integrated security. SQL Server only. Defaults to <see langword="true"/>.</summary>
     [LocalizedDisplayName(LocalizableStrings.Installation.UseWindowsAuthentication)]
     public bool UseWindowsAuthentication { get; set; } = true;
 
-    /// <summary>The SQL login, used when <see cref="UseWindowsAuthentication"/> is <see langword="false"/>.</summary>
+    /// <summary>The database login, used when Windows authentication is off or the provider is not SQL Server.</summary>
     [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseUsername)]
     public string DatabaseUsername { get; set; }
 
-    /// <summary>The SQL login password, used when <see cref="UseWindowsAuthentication"/> is <see langword="false"/>.</summary>
+    /// <summary>The database login password.</summary>
     [LocalizedDisplayName(LocalizableStrings.Installation.DatabasePassword)]
     public string DatabasePassword { get; set; }
 
@@ -62,11 +75,11 @@ public class InstallationModel
     public string DefaultLanguage { get; set; } = "en-US";
 
     /// <summary>
-    /// Builds the SQL Server connection string from the posted fields.
+    /// Builds the connection string for <see cref="DatabaseProvider"/> from the posted fields.
     /// </summary>
     /// <returns>
     /// The trimmed <see cref="ConnectionString"/> when <see cref="EnterConnectionString"/> is <see langword="true"/>.
-    /// Otherwise a connection string for <see cref="DatabaseServer"/> and <see cref="DatabaseName"/>, using integrated security or the SQL login.
+    /// Otherwise a connection string for the chosen provider.
     /// </returns>
     public string BuildConnectionString()
     {
@@ -75,11 +88,35 @@ public class InstallationModel
             return ConnectionString?.Trim();
         }
 
+        return DatabaseProviders.Resolve(DatabaseProvider) switch
+        {
+            DatabaseProviders.Sqlite => $"Data Source={DatabaseFile?.Trim()};Foreign Keys=True",
+            DatabaseProviders.Npgsql => BuildNpgsqlConnectionString(),
+            DatabaseProviders.MySql => BuildMySqlConnectionString(),
+            _ => BuildSqlServerConnectionString(),
+        };
+    }
+
+    private string BuildSqlServerConnectionString()
+    {
         if (UseWindowsAuthentication)
         {
             return $"Server={DatabaseServer};Initial Catalog={DatabaseName};Integrated Security=True;Persist Security Info=True;TrustServerCertificate=True;MultipleActiveResultSets=True";
         }
 
         return $"Server={DatabaseServer};Initial Catalog={DatabaseName};User={DatabaseUsername};Password={DatabasePassword};Persist Security Info=True;TrustServerCertificate=True;MultipleActiveResultSets=True";
+    }
+
+    private string BuildNpgsqlConnectionString()
+    {
+        int port = DatabasePort > 0 ? DatabasePort : 5432;
+        return $"Host={DatabaseServer};Port={port};Database={DatabaseName};Username={DatabaseUsername};Password={DatabasePassword}";
+    }
+
+    private string BuildMySqlConnectionString()
+    {
+        int port = DatabasePort > 0 ? DatabasePort : 3306;
+        // Hangfire's MySQL storage needs user variables on the same connection string.
+        return $"Server={DatabaseServer};Port={port};Database={DatabaseName};User={DatabaseUsername};Password={DatabasePassword};Allow User Variables=True";
     }
 }

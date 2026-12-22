@@ -30,7 +30,10 @@
 			<IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 		<PackageReference Include="Forumz" />
+		<PackageReference Include="Forumz.Data.MySql" />
+		<PackageReference Include="Forumz.Data.Npgsql" />
 		<PackageReference Include="Forumz.Data.Sql" />
+		<PackageReference Include="Forumz.Data.Sqlite" />
 		<PackageReference Include="Heroicsoft.NetForge.Components">
 			<PrivateAssets>all</PrivateAssets>
 			<ExcludeAssets>runtime</ExcludeAssets>

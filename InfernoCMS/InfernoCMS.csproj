@@ -14,7 +14,10 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BlogKrafter" />
+    <PackageReference Include="BlogKrafter.Data.MySql" />
+    <PackageReference Include="BlogKrafter.Data.Npgsql" />
     <PackageReference Include="BlogKrafter.Data.Sql" />
+    <PackageReference Include="BlogKrafter.Data.Sqlite" />
     <PackageReference Include="Dependo.Autofac" />
     <PackageReference Include="IdentityNexus" />
     <PackageReference Include="Localize.Admin" />
@@ -23,9 +26,15 @@
     <PackageReference Include="Extenso.AspNetCore.Mvc" />
     <PackageReference Include="Flatmate" />
     <PackageReference Include="Kameleon" />
+    <PackageReference Include="Kameleon.Data.MySql" />
+    <PackageReference Include="Kameleon.Data.Npgsql" />
     <PackageReference Include="Kameleon.Data.Sql" />
+    <PackageReference Include="Kameleon.Data.Sqlite" />
     <PackageReference Include="LogVue" />
+    <PackageReference Include="LogVue.Data.MySql" />
+    <PackageReference Include="LogVue.Data.Npgsql" />
     <PackageReference Include="LogVue.Data.Sql" />
+    <PackageReference Include="LogVue.Data.Sqlite" />
     <PackageReference Include="LogVue.Providers.Serilog" />
     <PackageReference Include="Pickstack.FileManager.WebFilez" />
     <PackageReference Include="Pickstack.RichTextEditor.TinyMce8" />
@@ -35,6 +44,9 @@
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="MySql.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -62,6 +74,10 @@
     <ProjectReference Include="..\Inferno.Web.ContentManagement\Inferno.Web.ContentManagement.csproj" />
     <ProjectReference Include="..\Inferno.Web\Inferno.Web.csproj" />
     <ProjectReference Include="..\InfernoCMS.Data\InfernoCMS.Data.csproj" />
+    <ProjectReference Include="..\InfernoCMS.Data.Sql\InfernoCMS.Data.Sql.csproj" />
+    <ProjectReference Include="..\InfernoCMS.Data.Sqlite\InfernoCMS.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\InfernoCMS.Data.Npgsql\InfernoCMS.Data.Npgsql.csproj" />
+    <ProjectReference Include="..\InfernoCMS.Data.MySql\InfernoCMS.Data.MySql.csproj" />
     <ProjectReference Include="..\InfernoCMS.Identity\InfernoCMS.Identity.csproj" />
     <ProjectReference Include="..\InfernoCMS.Services\InfernoCMS.Services.csproj" />
     <ProjectReference Include="..\Inferno\Inferno.csproj" />

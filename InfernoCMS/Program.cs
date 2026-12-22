@@ -1,5 +1,8 @@
 using BlogKrafter;
+using BlogKrafter.Data.MySql;
+using BlogKrafter.Data.Npgsql;
 using BlogKrafter.Data.Sql;
+using BlogKrafter.Data.Sqlite;
 using BlogKrafter.Tenancy;
 using Dependo;
 using Dependo.Autofac;
@@ -35,12 +38,18 @@ using InfernoCMS.Infrastructure;
 using InfernoCMS.Shared;
 using Kameleon;
 using Kameleon.Components;
+using Kameleon.Data.MySql;
+using Kameleon.Data.Npgsql;
 using Kameleon.Data.Sql;
+using Kameleon.Data.Sqlite;
 using Kameleon.Tenancy;
 using Localize.Admin;
 using Localize.Admin.Pages;
 using LogVue;
+using LogVue.Data.MySql;
+using LogVue.Data.Npgsql;
 using LogVue.Data.Sql;
+using LogVue.Data.Sqlite;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -100,12 +109,19 @@ var configuration = builder.Configuration;
 var installedSettings = DataSettingsManager.LoadSettings();
 bool databaseInstalled = !string.IsNullOrWhiteSpace(installedSettings.ConnectionString);
 string connectionString = databaseInstalled ? installedSettings.ConnectionString : null;
+// Installation stores the provider. Design-time tools ignore that file and use INFERNO_EF_PROVIDER, or SQL Server.
+string databaseProvider = EF.IsDesignTime
+    ? DatabaseProviders.Resolve(Environment.GetEnvironmentVariable("INFERNO_EF_PROVIDER"))
+    : DatabaseProviders.Resolve(installedSettings.ProviderName);
 
 if (databaseInstalled || EF.IsDesignTime)
 {
-    // The migration tools need a SQL Server model even before installation has saved a connection.
-    services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(
-        connectionString ?? "Server=.;Database=Inferno;Trusted_Connection=True;TrustServerCertificate=True"));
+    // The migration tools need a model even before installation has saved a connection.
+    services.AddInfernoCmsDatabase(
+        databaseProvider,
+        EF.IsDesignTime || string.IsNullOrWhiteSpace(connectionString)
+            ? InfernoCmsDatabase.DesignTimeConnectionString(databaseProvider)
+            : connectionString);
 }
 else
 {
@@ -129,7 +145,21 @@ services.AddLogVue(options => options.Title = "Inferno CMS");
 // The connection string comes from installation. Until then LogVue starts without a store.
 if (!string.IsNullOrWhiteSpace(connectionString))
 {
-    services.AddLogVueSqlServer(connectionString);
+    switch (databaseProvider)
+    {
+        case DatabaseProviders.Sqlite:
+            services.AddLogVueSqlite(connectionString);
+            break;
+        case DatabaseProviders.Npgsql:
+            services.AddLogVueNpgsql(connectionString);
+            break;
+        case DatabaseProviders.MySql:
+            services.AddLogVueMySql(connectionString);
+            break;
+        default:
+            services.AddLogVueSqlServer(connectionString);
+            break;
+    }
 }
 services.Configure<ForgeShellOptions>(shell =>
 {
@@ -215,7 +245,21 @@ services.AddKameleon(theme =>
 // Until installation has saved a connection, theme settings are kept in memory.
 if (!string.IsNullOrWhiteSpace(connectionString))
 {
-    services.AddKameleonSqlServer(connectionString);
+    switch (databaseProvider)
+    {
+        case DatabaseProviders.Sqlite:
+            services.AddKameleonSqlite(connectionString);
+            break;
+        case DatabaseProviders.Npgsql:
+            services.AddKameleonNpgsql(connectionString);
+            break;
+        case DatabaseProviders.MySql:
+            services.AddKameleonMySql(connectionString);
+            break;
+        default:
+            services.AddKameleonSqlServer(connectionString);
+            break;
+    }
 
     // Registered after Kameleon so it starts after Kameleon has created its tables.
     services.AddHostedService<DemoThemeSeeder>();
@@ -223,7 +267,7 @@ if (!string.IsNullOrWhiteSpace(connectionString))
 
 #endregion Themes
 
-services.AddCmsLocalization(databaseInstalled ? connectionString : null);
+services.AddCmsLocalization(databaseProvider, databaseInstalled ? connectionString : null);
 
 // Plugins load here, before the container is built, because only now can they still add services.
 builder.AddPluginz<InfernoPluginScope>(options =>
@@ -290,7 +334,7 @@ services.ConfigureInferno(configuration, inferno => inferno.PublicLayout = typeo
 
 if (!string.IsNullOrWhiteSpace(connectionString))
 {
-    services.AddInfernoHangfire(connectionString);
+    services.AddInfernoHangfire(databaseProvider, connectionString);
 }
 services.ConfigureNetForgeToastSounds(sounds => sounds.EnableSounds = true);
 
@@ -310,7 +354,21 @@ if (!string.IsNullOrWhiteSpace(connectionString))
         blog.PublicLayout = typeof(InfernoCMS.Shared.InfernoPublicLayout);
         blog.AdminLayout = typeof(Inferno.Web.Areas.Admin.Home.Shared.AdminLayout);
     });
-    services.AddBlogKrafterSqlServer(connectionString);
+    switch (databaseProvider)
+    {
+        case DatabaseProviders.Sqlite:
+            services.AddBlogKrafterSqlite(connectionString);
+            break;
+        case DatabaseProviders.Npgsql:
+            services.AddBlogKrafterNpgsql(connectionString);
+            break;
+        case DatabaseProviders.MySql:
+            services.AddBlogKrafterMySql(connectionString);
+            break;
+        default:
+            services.AddBlogKrafterSqlServer(connectionString);
+            break;
+    }
 }
 
 #endregion Services

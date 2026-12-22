@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace InfernoCMS.Data.Migrations
+namespace InfernoCMS.Data.Sql.Migrations
 {
     /// <inheritdoc />
     public partial class RemoveMessageTemplateEditor : Migration

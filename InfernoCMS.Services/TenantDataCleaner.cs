@@ -135,12 +135,37 @@ public class TenantDataCleaner : ITenantDataCleaner
         try
         {
             string scope = tenantId.ToString();
-            await dbContext.Database.ExecuteSqlInterpolatedAsync(
-                $"DELETE FROM localize.LocalizableProperties WHERE ScopeId = {scope}");
-            await dbContext.Database.ExecuteSqlInterpolatedAsync(
-                $"DELETE FROM localize.LocalizableStrings WHERE ScopeId = {scope}");
-            await dbContext.Database.ExecuteSqlInterpolatedAsync(
-                $"DELETE FROM localize.Languages WHERE ScopeId = {scope}");
+            string provider = dbContext.Database.ProviderName ?? string.Empty;
+            // SQLite and MySQL cannot keep the localize schema, so Localize prefixes those table names.
+            // PostgreSQL folds unquoted names to lowercase, so the mixed-case tables have to be quoted.
+            if (provider.Contains("Sqlite", StringComparison.OrdinalIgnoreCase)
+                || provider.Contains("MySql", StringComparison.OrdinalIgnoreCase))
+            {
+                await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                    $"DELETE FROM Localize_LocalizableProperties WHERE ScopeId = {scope}");
+                await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                    $"DELETE FROM Localize_LocalizableStrings WHERE ScopeId = {scope}");
+                await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                    $"DELETE FROM Localize_Languages WHERE ScopeId = {scope}");
+            }
+            else if (provider.Contains("Npgsql", StringComparison.OrdinalIgnoreCase))
+            {
+                await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                    $"DELETE FROM localize.\"LocalizableProperties\" WHERE \"ScopeId\" = {scope}");
+                await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                    $"DELETE FROM localize.\"LocalizableStrings\" WHERE \"ScopeId\" = {scope}");
+                await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                    $"DELETE FROM localize.\"Languages\" WHERE \"ScopeId\" = {scope}");
+            }
+            else
+            {
+                await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                    $"DELETE FROM localize.LocalizableProperties WHERE ScopeId = {scope}");
+                await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                    $"DELETE FROM localize.LocalizableStrings WHERE ScopeId = {scope}");
+                await dbContext.Database.ExecuteSqlInterpolatedAsync(
+                    $"DELETE FROM localize.Languages WHERE ScopeId = {scope}");
+            }
         }
         catch (Exception)
         {

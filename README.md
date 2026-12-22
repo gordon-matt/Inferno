@@ -102,7 +102,7 @@ Almost everything in Inferno is a separate module, and the core knows very littl
 ### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- SQL Server (LocalDB, Express or full)
+- SQL Server (LocalDB, Express or full), PostgreSQL, SQLite, or MySQL
 
 ### Run it
 
@@ -115,10 +115,10 @@ Almost everything in Inferno is a separate module, and the core knows very littl
    dotnet run --project InfernoCMS --launch-profile http
    ```
 
-3. Open `http://localhost:5263`. The first run takes you to `/installation`. Choose the database
-   server and name (or paste a connection string), create the administrator account, and optionally
-   add sample data. The database and default tenant are created for you, and the connection settings
-   are saved to `App_Data/InfernoSettings.xml`.
+3. Open `http://localhost:5263`. The first run takes you to `/installation`. Choose SQL Server,
+   PostgreSQL, SQLite, or MySQL, then the server and name, a SQLite file, or a connection string.
+   Create the administrator account, and optionally add sample data. The database and default tenant
+   are created for you, and the connection settings are saved to `App_Data/InfernoSettings.xml`.
 4. Sign in and go to `/admin`.
 
 ### Next steps

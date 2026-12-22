@@ -153,8 +153,11 @@ public static class LocalizableStrings
         public const string Continue = "App/Installation.Continue";
         public const string CreateSampleData = "App/Installation.CreateSampleData";
         public const string Database = "App/Installation.Database";
+        public const string DatabaseFile = "App/Installation.DatabaseFile";
         public const string DatabaseName = "App/Installation.DatabaseName";
         public const string DatabasePassword = "App/Installation.DatabasePassword";
+        public const string DatabasePort = "App/Installation.DatabasePort";
+        public const string DatabaseProvider = "App/Installation.DatabaseProvider";
         public const string DatabaseServer = "App/Installation.DatabaseServer";
         public const string DatabaseUsername = "App/Installation.DatabaseUsername";
         public const string EnterConnectionString = "App/Installation.EnterConnectionString";

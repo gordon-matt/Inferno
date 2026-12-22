@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace InfernoCMS.Data.Migrations
+namespace InfernoCMS.Data.Sql.Migrations
 {
     /// <summary>
     /// Names are unique per tenant, and host roles stop being the role of every tenant.

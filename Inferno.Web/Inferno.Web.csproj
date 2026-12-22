@@ -16,7 +16,10 @@
     <PackageReference Include="GridKrafter.Components" />
     <PackageReference Include="Heroicsoft.NetForge.Components" />
     <PackageReference Include="Localize.Core" />
+    <PackageReference Include="Localize.Data.MySql" />
+    <PackageReference Include="Localize.Data.Npgsql" />
     <PackageReference Include="Localize.Data.Sql" />
+    <PackageReference Include="Localize.Data.Sqlite" />
     <PackageReference Include="Localize.Services" />
     <PackageReference Include="Microsoft.DotNet.UpgradeAssistant.Extensions.Default.Analyzers">
       <PrivateAssets>all</PrivateAssets>
