@@ -10,6 +10,7 @@ using Inferno.Web.Messaging.Configuration;
 using Inferno.Web.Messaging.Entities;
 using Inferno.Web.Messaging.Services;
 using Kourier.Core;
+using Kourier.PageKrafter;
 using Kourier.Data;
 using Kourier.Data.Entities;
 using Kourier.Services.Infrastructure;
@@ -190,9 +191,7 @@ public sealed partial class KourierMessagingImporter(
                 continue;
             }
 
-            string bodyFormat = contentVersions.Any(version => MessageTemplateDocuments.IsDocument(version.Data))
-                ? "pagekrafter"
-                : Constants.BodyFormats.Html;
+            string bodyFormat = "pagekrafter";
 
             var now = DateTime.UtcNow;
             var row = new Template
@@ -213,7 +212,7 @@ public sealed partial class KourierMessagingImporter(
             foreach (var version in contentVersions)
             {
                 string culture = version.CultureCode?.Trim() ?? string.Empty;
-                string body = ConvertTokens(version.Data ?? string.Empty);
+                string body = PageKrafterBodyFormat.ForEditor(ConvertTokens(version.Data ?? string.Empty));
                 string subject = ConvertTokens(version.Subject ?? string.Empty);
                 row.Contents.Add(new TemplateContent
                 {

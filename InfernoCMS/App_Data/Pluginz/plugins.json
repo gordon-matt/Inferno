@@ -14,7 +14,7 @@
     },
     "Inferno.Plugins.Messaging.Kourier": {
       "installed": true,
-      "enabled": false,
+      "enabled": true,
       "installedVersion": "1.0.0",
       "installedUtc": "2026-12-22T21:07:53.7044497Z"
     }

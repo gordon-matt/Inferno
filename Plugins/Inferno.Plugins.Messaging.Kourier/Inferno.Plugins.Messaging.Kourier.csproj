@@ -11,7 +11,9 @@
 		<IsPluginzPlugin>true</IsPluginzPlugin>
 		<PluginzSystemName>Inferno.Plugins.Messaging.Kourier</PluginzSystemName>
 		<PluginzGroup>Messaging</PluginzGroup>
-		<!-- Class libraries do not copy NuGet assemblies. The filter below keeps Kourier beside the plugin. -->
+		<!-- Host HtmlSanitizer brings AngleSharp 1.9. Kourier needs 1.11.3, and the host has no MailKit. -->
+		<PluginzPrivateAssemblies>AngleSharp;MailKit;MimeKit</PluginzPrivateAssemblies>
+		<!-- Class libraries do not copy NuGet assemblies. The filter below keeps Kourier and its private libraries beside the plugin. -->
 		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 	</PropertyGroup>
 
@@ -75,8 +77,8 @@
 
 	<Target Name="DropHostAssemblies" BeforeTargets="_CopyFilesMarkedCopyLocal">
 		<ItemGroup>
-			<!-- Kourier is not part of the host, so its assemblies stay beside the plugin. -->
-			<ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="'%(Filename)' != '$(AssemblyName)' AND !$([System.String]::Copy('%(Filename)').StartsWith('Kourier'))" />
+			<!-- Kourier is not part of the host, so its assemblies stay beside the plugin. AngleSharp, MailKit and MimeKit stay too: the host either lacks them or has an older copy. -->
+			<ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="'%(Filename)' != '$(AssemblyName)' AND !$([System.String]::Copy('%(Filename)').StartsWith('Kourier')) AND '%(Filename)' != 'AngleSharp' AND '%(Filename)' != 'MailKit' AND '%(Filename)' != 'MimeKit'" />
 		</ItemGroup>
 	</Target>
 
