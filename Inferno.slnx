@@ -4,6 +4,13 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Folder Name="/Data/">
+    <Project Path="InfernoCMS.Data.MySql/InfernoCMS.Data.MySql.csproj" />
+    <Project Path="InfernoCMS.Data.Npgsql/InfernoCMS.Data.Npgsql.csproj" />
+    <Project Path="InfernoCMS.Data.Sql/InfernoCMS.Data.Sql.csproj" />
+    <Project Path="InfernoCMS.Data.Sqlite/InfernoCMS.Data.Sqlite.csproj" />
+    <Project Path="InfernoCMS.Data/InfernoCMS.Data.csproj" />
+  </Folder>
   <Folder Name="/Framework/">
     <Project Path="Inferno.Caching.Abstractions/Inferno.Caching.Abstractions.csproj" />
     <Project Path="Inferno.Caching/Inferno.Caching.csproj" />
@@ -36,11 +43,6 @@
     <File Path="README.md" />
     <File Path="SECURITY.md" />
   </Folder>
-  <Project Path="InfernoCMS.Data/InfernoCMS.Data.csproj" />
-  <Project Path="InfernoCMS.Data.Sql/InfernoCMS.Data.Sql.csproj" />
-  <Project Path="InfernoCMS.Data.Sqlite/InfernoCMS.Data.Sqlite.csproj" />
-  <Project Path="InfernoCMS.Data.Npgsql/InfernoCMS.Data.Npgsql.csproj" />
-  <Project Path="InfernoCMS.Data.MySql/InfernoCMS.Data.MySql.csproj" />
   <Project Path="InfernoCMS.Identity/InfernoCMS.Identity.csproj" />
   <Project Path="InfernoCMS.Services/InfernoCMS.Services.csproj" />
   <Project Path="InfernoCMS/InfernoCMS.csproj" />
