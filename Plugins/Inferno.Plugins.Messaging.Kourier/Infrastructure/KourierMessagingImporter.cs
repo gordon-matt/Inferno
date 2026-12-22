@@ -79,6 +79,7 @@ public sealed partial class KourierMessagingImporter(
         string kourierTenant = tenantId?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
         await ImportSmtpAsync(factory, protector, settings, tenantId, kourierTenant, cancellationToken);
         await ImportTemplatesAsync(factory, templates, versions, tenantId, kourierTenant, cancellationToken);
+        await CleanUnusedTemplatesAsync(factory, kourierTenant, cancellationToken);
         await DrainQueueAsync(queued, email, tenantId, kourierTenant, cancellationToken);
     }
 
@@ -176,6 +177,7 @@ public sealed partial class KourierMessagingImporter(
             string key = ClipKey(template.Name);
             if (existing.Contains(key))
             {
+                await RecategorizeAsync(context, kourierTenant, key, cancellationToken);
                 continue;
             }
 
@@ -199,11 +201,11 @@ public sealed partial class KourierMessagingImporter(
                 TenantId = kourierTenant,
                 Key = key,
                 Name = string.IsNullOrWhiteSpace(template.Name) ? key : template.Name.Trim(),
-                Category = "Imported",
+                Category = CategoryFor(key),
                 BodyFormat = bodyFormat,
                 MessageCategory = Constants.Categories.Transactional,
                 IsEnabled = template.Enabled,
-                IsSystem = false,
+                IsSystem = IsInfernoSystemTemplate(key),
                 Revision = 1,
                 CreatedUtc = now,
                 UpdatedUtc = now,
@@ -229,6 +231,70 @@ public sealed partial class KourierMessagingImporter(
 
         await context.SaveChangesAsync(cancellationToken);
     }
+
+    private async Task CleanUnusedTemplatesAsync(
+        IKourierDbContextFactory factory,
+        string kourierTenant,
+        CancellationToken cancellationToken)
+    {
+        await using var context = (KourierDbContextBase)factory.GetContext();
+        var unused = await context.Templates
+            .Where(template => template.TenantId == kourierTenant && template.Key.StartsWith("Identity."))
+            .ToListAsync(cancellationToken);
+        if (unused.Count == 0)
+        {
+            return;
+        }
+
+        var ids = unused.Select(template => template.Id).ToList();
+        await context.TemplateRevisions.Where(revision => ids.Contains(revision.TemplateId)).ExecuteDeleteAsync(cancellationToken);
+        context.Templates.RemoveRange(unused);
+        await context.SaveChangesAsync(cancellationToken);
+        logger.LogInformation("Removed {Count} unused Identity templates for tenant {TenantId}", unused.Count, kourierTenant);
+    }
+
+    private static async Task RecategorizeAsync(
+        KourierDbContextBase context,
+        string kourierTenant,
+        string key,
+        CancellationToken cancellationToken)
+    {
+        var existing = await context.Templates
+            .FirstOrDefaultAsync(template => template.TenantId == kourierTenant && template.Key == key, cancellationToken);
+        if (existing is null)
+        {
+            return;
+        }
+
+        string category = CategoryFor(key);
+        bool isSystem = IsInfernoSystemTemplate(key);
+        if (existing.Category == category && existing.IsSystem == isSystem)
+        {
+            return;
+        }
+
+        existing.Category = category;
+        existing.IsSystem = isSystem;
+        existing.UpdatedUtc = DateTime.UtcNow;
+    }
+
+    private static string CategoryFor(string key)
+    {
+        if (key.StartsWith("Account:", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Account";
+        }
+
+        if (key.StartsWith("Newsletter:", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Newsletters";
+        }
+
+        return "General";
+    }
+
+    private static bool IsInfernoSystemTemplate(string key) =>
+        key is "Account: Confirm email" or "Account: Reset password" or "Newsletter: Subscribed" or "Newsletter: Unsubscribed";
 
     private async Task DrainQueueAsync(
         IRepository<QueuedEmail> queued,

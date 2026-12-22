@@ -154,8 +154,8 @@ if (!sent.IsSuccess)
 }
 ```
 
-Account confirmation and password-reset mail use the same templates and are sent
-immediately through `IEmailSender`. Form-block mail also goes through `IEmailSender`.
+Account confirmation, password-reset, and newsletter mail use the same templates
+and go through `IMessageService`. Form-block mail goes through `IEmailSender`.
 A mail plugin that replaces `IMessageService` and `IEmailSender` receives newsletter,
 account, form, and custom mail.
 

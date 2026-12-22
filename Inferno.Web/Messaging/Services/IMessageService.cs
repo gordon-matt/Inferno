@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Inferno.Web.Messaging.Services;
 
-/// <summary>Queues mail. Nothing is sent until <see cref="Inferno.Web.Messaging.ProcessQueuedMailTask"/> runs.</summary>
+/// <summary>Sends mail. Subject-and-body messages wait in the queue until <see cref="Inferno.Web.Messaging.ProcessQueuedMailTask"/> runs. Template messages are delivered immediately.</summary>
 public interface IMessageService : IGenericDataService<QueuedEmail>
 {
     /// <summary>Queues an HTML message. The body is not encoded again.</summary>
@@ -29,9 +29,10 @@ public interface IMessageService : IGenericDataService<QueuedEmail>
     Guid SendEmailMessage(int tenantId, MailMessage mailMessage);
 
     /// <summary>
-    /// Queues a message from an enabled template. The requested culture is used, then a version with no culture.
+    /// Sends a message from an enabled template. The requested culture is used, then a version with no culture.
     /// The subject is filled without HTML encoding. The body is passed to the first <see cref="IMessageTemplateRenderer"/>
-    /// that returns HTML, then filled with HTML encoding.
+    /// that returns HTML, then filled with HTML encoding. The default sender delivers the message immediately
+    /// and records it in the queue as already sent. A mail plugin may send it through its own templates instead.
     /// </summary>
     /// <param name="tenantId">The tenant whose template is loaded.</param>
     /// <param name="templateName">The template name.</param>
@@ -53,21 +54,25 @@ public interface IMessageService : IGenericDataService<QueuedEmail>
 public class MessageService : GenericDataService<QueuedEmail>, IMessageService, IQueuedMessageProvider
 {
     private readonly IMessageTemplateRendererService templateRenderer;
+    private readonly IEmailSender emailSender;
     private readonly ILogger<MessageService> logger;
 
     /// <summary>Creates the service.</summary>
     /// <param name="cacheManager">Passed to the data service.</param>
     /// <param name="queuedEmailRepository">The queue table.</param>
     /// <param name="templateRenderer">Loads the template, checks its tokens, and fills the subject and body.</param>
+    /// <param name="emailSender">Sends template mail immediately. Account confirmation cannot wait for the queue task.</param>
     /// <param name="logger">Records a template that could not be queued.</param>
     public MessageService(
         ICacheManager cacheManager,
         IRepository<QueuedEmail> queuedEmailRepository,
         IMessageTemplateRendererService templateRenderer,
+        IEmailSender emailSender,
         ILogger<MessageService> logger)
         : base(cacheManager, queuedEmailRepository)
     {
         this.templateRenderer = templateRenderer;
+        this.emailSender = emailSender;
         this.logger = logger;
     }
 
@@ -129,7 +134,45 @@ public class MessageService : GenericDataService<QueuedEmail>, IMessageService, 
                 : Result<Guid>.Invalid(rendered.ValidationErrors);
         }
 
-        return Result.Success(SendEmailMessage(tenantId, rendered.Value.Subject, rendered.Value.Body, toEmailAddress, toName));
+        try
+        {
+            emailSender.Send(rendered.Value.Subject, rendered.Value.Body, toEmailAddress);
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Message template {TemplateName} could not be sent for tenant {TenantId}", templateName, tenantId);
+            return Result<Guid>.Error("The message could not be sent.");
+        }
+
+        using var mailMessage = CreateHtmlMessage(rendered.Value.Subject, rendered.Value.Body, toEmailAddress, toName);
+        var queuedEmail = new QueuedEmail
+        {
+            Id = Guid.NewGuid(),
+            TenantId = tenantId,
+            Priority = 5,
+            ToAddress = toEmailAddress,
+            ToName = toName ?? string.Empty,
+            Subject = rendered.Value.Subject,
+            MailMessage = MailMessageWrapper.FromMailMessage(mailMessage).ToString(),
+            CreatedOnUtc = DateTime.UtcNow,
+            SentOnUtc = DateTime.UtcNow,
+        };
+        Insert(queuedEmail);
+        return Result.Success(queuedEmail.Id);
+    }
+
+    private static MailMessage CreateHtmlMessage(string subject, string body, string toEmailAddress, string toName)
+    {
+        var mailMessage = new MailMessage
+        {
+            Subject = subject,
+            Body = body,
+            IsBodyHtml = true,
+            SubjectEncoding = Encoding.UTF8,
+            BodyEncoding = Encoding.UTF8,
+        };
+        mailMessage.To.Add(new MailAddress(toEmailAddress, toName ?? string.Empty));
+        return mailMessage;
     }
 
     /// <inheritdoc />

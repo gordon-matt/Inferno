@@ -18,7 +18,7 @@ public interface IAccountMailer
 
 /// <inheritdoc cref="IAccountMailer" />
 public sealed class AccountMailer(
-    ITemplateEmailSender templates,
+    IMessageService messages,
     IWorkContext workContext,
     ILogger<AccountMailer> logger) : IAccountMailer
 {
@@ -39,7 +39,7 @@ public sealed class AccountMailer(
             return Result.Error("The current tenant could not be resolved.");
         }
 
-        var result = templates.Send(
+        var sent = messages.SendEmailMessage(
             tenant.Id,
             templateName,
             workContext.CurrentCultureCode,
@@ -49,15 +49,20 @@ public sealed class AccountMailer(
             ],
             email);
 
-        if (!result.IsSuccess)
+        if (!sent.IsSuccess)
         {
             logger.LogWarning(
                 "Account mail {TemplateName} was not sent to {Email}: {Reason}",
                 templateName,
                 email,
-                result.GetDisplayMessage());
+                sent.GetDisplayMessage());
+            return sent.Status == ResultStatus.NotFound
+                ? Result.NotFound(sent.Errors.FirstOrDefault() ?? "The account email could not be sent.")
+                : sent.ValidationErrors.Any()
+                    ? Result.Invalid(sent.ValidationErrors)
+                    : Result.Error(sent.Errors.FirstOrDefault() ?? "The account email could not be sent.");
         }
 
-        return result;
+        return Result.Success();
     }
 }

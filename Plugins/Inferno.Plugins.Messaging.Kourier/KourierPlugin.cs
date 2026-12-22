@@ -1,6 +1,5 @@
 using Inferno.Plugins.Kourier.Infrastructure;
 using Inferno.Web.Areas.Admin;
-using Inferno.Web.ContentManagement.Areas.Admin.Newsletters;
 using Inferno.Web.Infrastructure;
 using Inferno.Web.Navigation;
 using Inferno.Web.Security.Permissions;
@@ -74,27 +73,13 @@ public sealed class KourierPlugin : PluginBase, IWebPlugin
         }
 
         services.AddKourierPageKrafter(addPageKrafter: false);
-        // Identity mail goes through Inferno templates and IEmailSender, which this plugin already replaces.
-        services.AddKourierIdentity<ApplicationUser>(options => options.ReplaceEmailSender = false);
+        // Inferno sends account mail from its own templates. Keep the user directory, and leave Identity's sender alone.
+        services.AddKourierIdentity<ApplicationUser>(options =>
+        {
+            options.ReplaceEmailSender = false;
+            options.RegisterTemplates = false;
+        });
         services.Replace(ServiceDescriptor.Scoped<IKourierUserDirectory, InfernoKourierUserDirectory>());
-        services.AddKourierTemplate<NewsletterEmailModel>(NewsletterEmailConsumer.SubscribedTemplate, definition =>
-        {
-            definition.DisplayName = "Newsletter subscribed";
-            definition.Category = "Newsletters";
-            definition.Description = "Sent when someone joins the newsletter.";
-            definition.DefaultSubject = "Thank you for subscribing";
-            definition.DefaultBody = "<p>Thank you, {{ user_name }}. You are signed up at {{ email }}.</p>";
-            definition.IsSystem = true;
-        });
-        services.AddKourierTemplate<NewsletterEmailModel>(NewsletterEmailConsumer.UnsubscribedTemplate, definition =>
-        {
-            definition.DisplayName = "Newsletter unsubscribed";
-            definition.Category = "Newsletters";
-            definition.Description = "Sent when someone leaves the newsletter.";
-            definition.DefaultSubject = "You have unsubscribed";
-            definition.DefaultBody = "<p>{{ user_name }}, you have been removed from the mailing list.</p>";
-            definition.IsSystem = true;
-        });
         services.AddHostedService<KourierMessagingImporter>();
         services.AddSingleton<IPermissionProvider, KourierPermissionProvider>();
         services.AddSingleton<INavigationProvider, KourierNavigationProvider>();
