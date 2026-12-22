@@ -1,5 +1,6 @@
 using System.Globalization;
 using Localize;
+using Microsoft.Extensions.Localization;
 using Localize.Languages;
 using Localize.Models;
 using Microsoft.AspNetCore.Components;
@@ -13,6 +14,9 @@ namespace Inferno.Web.Components;
 public partial class LanguageMenu
 {
     private IReadOnlyList<LanguageModel> languages = [];
+
+    [Inject]
+    private IStringLocalizer T { get; set; } = default!;
 
     [Inject]
     private ILanguageService Languages { get; set; } = default!;

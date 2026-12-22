@@ -1,3 +1,7 @@
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
+
 ﻿using System.ComponentModel.DataAnnotations;
 
 namespace Inferno.Identity.Models.AccountViewModels;
@@ -8,6 +12,6 @@ public class LoginWithRecoveryCodeViewModel
     /// <summary>The recovery code. Spaces are removed before it is checked.</summary>
     [Required]
     [DataType(DataType.Text)]
-    [Display(Name = "Recovery Code")]
+    [LocalizedDisplayName(InfernoIdentityLocalizableStrings.RecoveryCode)]
     public string RecoveryCode { get; set; }
 }

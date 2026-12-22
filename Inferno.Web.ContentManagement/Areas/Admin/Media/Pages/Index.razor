@@ -4,7 +4,10 @@
 @inject IWorkContext WorkContext
 
 <div class="inferno-media-browser">
-    <iframe title="Media" src="/pickstack/webfilez?root=Tenant_@WorkContext.CurrentTenant.Id&editors=true"></iframe>
+    @if (browserReady)
+    {
+        <iframe title="Media" src="/pickstack/webfilez?root=Tenant_@WorkContext.CurrentTenant.Id&editors=true"></iframe>
+    }
 </div>
 
 <style>

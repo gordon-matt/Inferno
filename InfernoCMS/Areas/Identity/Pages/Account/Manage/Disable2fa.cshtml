@@ -1,19 +1,19 @@
 @page
 @model Disable2faModel
 @{
-    ViewData["Title"] = "Disable two-factor authentication (2FA)";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageDisable2fa];
     ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
 }
 
 <partial name="_StatusMessage" for="StatusMessage" />
 <h3>@ViewData["Title"]</h3>
 <div class="nf-callout" role="alert">
-    <p><strong>This action only disables 2FA.</strong></p>
+    <p><strong>@T[LocalizableStrings.Account.Disable2faOnly]</strong></p>
     <p>
         Disabling 2FA does not change the keys used in authenticator apps. If you wish to change the key
-        used in an authenticator app you should <a asp-page="./ResetAuthenticator">reset your authenticator keys.</a>
+        used in an authenticator app you should <a asp-page="./ResetAuthenticator">@T[LocalizableStrings.Account.ResetKeysHint]</a>
     </p>
 </div>
 <form method="post">
-    <button class="nf-button nf-button-danger" type="submit">Disable 2FA</button>
+    <button class="nf-button nf-button-danger" type="submit">@T[LocalizableStrings.Account.Disable2fa]</button>
 </form>

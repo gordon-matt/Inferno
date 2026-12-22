@@ -5,6 +5,7 @@ using Inferno.Web.ContentManagement.Areas.Admin.Menus.Entities;
 using Inferno.Web.ContentManagement.Infrastructure;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 
 namespace Inferno.Plugins.Messaging.Forumz;
 
@@ -25,7 +26,7 @@ public sealed class ForumzAutoMenuProvider : IAutoMenuProvider
             new MenuItem
             {
                 Id = new Guid("8f4c2a1b-6d3e-4f90-9c1a-2b7e5d0a4c18"),
-                Text = "Forums",
+                Text = DependoResolver.Instance.Resolve<IStringLocalizer>()[ForumzLocalizableStrings.Title].Value,
                 Url = "/forums",
                 Enabled = true,
                 Position = 1,

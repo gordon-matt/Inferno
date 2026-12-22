@@ -1,13 +1,13 @@
 using Inferno.Web;
 using Inferno.Web.Infrastructure;
-using InfernoCMS.Data;
+using InfernoCMS.Infrastructure;
 using InfernoCMS.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace InfernoCMS.Controllers;
 
-/// <summary>Collects a connection string, migrates the database, and saves the first administrator.</summary>
+/// <summary>Collects a database provider and connection, migrates the database, and saves the first administrator.</summary>
 public class InstallationController : Controller
 {
     private readonly IWebHelper webHelper;
@@ -51,11 +51,31 @@ public class InstallationController : Controller
             return Redirect("/");
         }
 
+        string provider;
+        try
+        {
+            provider = DatabaseProviders.Resolve(model.DatabaseProvider);
+        }
+        catch (InvalidOperationException ex)
+        {
+            ModelState.AddModelError(nameof(model.DatabaseProvider), ex.Message);
+            return View(model);
+        }
+
+        model.DatabaseProvider = provider;
+
         if (model.EnterConnectionString)
         {
             if (string.IsNullOrWhiteSpace(model.ConnectionString))
             {
                 ModelState.AddModelError(nameof(model.ConnectionString), "A connection string is required.");
+            }
+        }
+        else if (provider == DatabaseProviders.Sqlite)
+        {
+            if (string.IsNullOrWhiteSpace(model.DatabaseFile))
+            {
+                ModelState.AddModelError(nameof(model.DatabaseFile), "The database file is required.");
             }
         }
         else
@@ -70,7 +90,8 @@ public class InstallationController : Controller
                 ModelState.AddModelError(nameof(model.DatabaseName), "The database name is required.");
             }
 
-            if (!model.UseWindowsAuthentication && string.IsNullOrWhiteSpace(model.DatabaseUsername))
+            bool needsLogin = provider != DatabaseProviders.SqlServer || !model.UseWindowsAuthentication;
+            if (needsLogin && string.IsNullOrWhiteSpace(model.DatabaseUsername))
             {
                 ModelState.AddModelError(nameof(model.DatabaseUsername), "The database username is required.");
             }
@@ -100,15 +121,12 @@ public class InstallationController : Controller
 
         try
         {
-            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseSqlServer(connectionString)
-                .Options;
-            await using var context = new ApplicationDbContext(options);
+            await using var context = InfernoCmsDatabase.CreateContext(provider, connectionString);
             await context.Database.MigrateAsync();
 
             var settings = new DataSettings
             {
-                ProviderName = "SqlServer",
+                ProviderName = provider,
                 ConnectionString = connectionString,
                 AdminEmail = model.AdminEmail,
                 AdminPassword = model.AdminPassword,

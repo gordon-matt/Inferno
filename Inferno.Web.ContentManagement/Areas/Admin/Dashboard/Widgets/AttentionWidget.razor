@@ -2,7 +2,7 @@
 
 @if (Snapshot is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (!string.IsNullOrEmpty(Snapshot.Error))
 {
@@ -10,7 +10,7 @@ else if (!string.IsNullOrEmpty(Snapshot.Error))
 }
 else if (Snapshot.AttentionCount == 0)
 {
-    <p class="nf-muted">Nothing needs attention.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.NothingNeedsAttention]</p>
 }
 else
 {
@@ -25,6 +25,6 @@ else
     </ul>
     @if (Snapshot.AttentionCount > Snapshot.Attention.Count)
     {
-        <p class="nf-muted">And @(Snapshot.AttentionCount - Snapshot.Attention.Count) more.</p>
+        <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.AndMoreFormat, Snapshot.AttentionCount - Snapshot.Attention.Count]</p>
     }
 }

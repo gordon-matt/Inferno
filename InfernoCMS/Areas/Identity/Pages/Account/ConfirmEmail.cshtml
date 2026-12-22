@@ -1,9 +1,9 @@
 ﻿@page
 @model ConfirmEmailModel
 @{
-    ViewData["Title"] = "Confirm email";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageConfirmEmailShort];
 }
 
 <h1>@ViewData["Title"]</h1>
 <partial name="_StatusMessage" model="Model.StatusMessage" />
-<p class="nf-hint"><a asp-page="./Login">Sign in</a></p>
+<p class="nf-hint"><a asp-page="./Login">@T[LocalizableStrings.Account.SignIn]</a></p>

@@ -44,7 +44,7 @@ public sealed class ServiceAccountKey
         error = null;
         if (string.IsNullOrWhiteSpace(json))
         {
-            error = "Add the service account key.";
+            error = Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.AddKey);
             return false;
         }
 
@@ -53,7 +53,7 @@ public sealed class ServiceAccountKey
             var document = JsonSerializer.Deserialize<ServiceAccountDocument>(json);
             if (document is null || string.IsNullOrWhiteSpace(document.ClientEmail) || string.IsNullOrWhiteSpace(document.PrivateKey))
             {
-                error = "The key needs a client email and a private key.";
+                error = Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.KeyNeedsFields);
                 return false;
             }
 
@@ -67,7 +67,7 @@ public sealed class ServiceAccountKey
         }
         catch (JsonException)
         {
-            error = "The service account key is not valid JSON.";
+            error = Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.InvalidJson);
             return false;
         }
     }

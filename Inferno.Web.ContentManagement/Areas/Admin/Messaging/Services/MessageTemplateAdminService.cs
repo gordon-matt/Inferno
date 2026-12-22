@@ -175,7 +175,7 @@ public class MessageTemplateAdminService(
         string name = details.Name?.Trim();
         if (string.IsNullOrEmpty(name))
         {
-            return Result<MessageTemplateDetails>.Invalid(new ValidationError { Identifier = nameof(MessageTemplateDetails.Name), ErrorMessage = "Enter a name." });
+            return Result<MessageTemplateDetails>.Invalid(new ValidationError { Identifier = nameof(MessageTemplateDetails.Name), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.EnterName) });
         }
 
         bool nameTaken;
@@ -188,7 +188,7 @@ public class MessageTemplateAdminService(
 
         if (nameTaken)
         {
-            return Result<MessageTemplateDetails>.Invalid(new ValidationError { Identifier = nameof(MessageTemplateDetails.Name), ErrorMessage = "Another template already uses this name." });
+            return Result<MessageTemplateDetails>.Invalid(new ValidationError { Identifier = nameof(MessageTemplateDetails.Name), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.TemplateNameInUse) });
         }
 
         var tokens = MessageTemplateTokens.Normalize(details.Tokens);

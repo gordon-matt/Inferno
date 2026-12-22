@@ -5,6 +5,7 @@
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.JSInterop
 @inherits ContentBlockDisplay<LanguageSwitchBlock>
+@inject Microsoft.Extensions.Localization.IStringLocalizer T
 @inject ILanguageService LanguageService
 @inject IWorkContext WorkContext
 @inject IJSRuntime Js
@@ -12,7 +13,7 @@
 @if (Model.Style == LanguageSwitchBlock.LanguageSwitchStyle.BootstrapNavbarDropdown)
 {
     <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Language</a>
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">@T[InfernoWebLocalizableStrings.Localization.Language]</a>
         <ul class="dropdown-menu">
             @foreach (var language in languages)
             {

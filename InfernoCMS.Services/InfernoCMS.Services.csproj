@@ -8,6 +8,10 @@
     <ProjectReference Include="..\Inferno.Web\Inferno.Web.csproj" />
     <ProjectReference Include="..\Inferno.Web.ContentManagement\Inferno.Web.ContentManagement.csproj" />
     <ProjectReference Include="..\InfernoCMS.Data\InfernoCMS.Data.csproj" />
+    <ProjectReference Include="..\InfernoCMS.Data.Sql\InfernoCMS.Data.Sql.csproj" />
+    <ProjectReference Include="..\InfernoCMS.Data.Sqlite\InfernoCMS.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\InfernoCMS.Data.Npgsql\InfernoCMS.Data.Npgsql.csproj" />
+    <ProjectReference Include="..\InfernoCMS.Data.MySql\InfernoCMS.Data.MySql.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BlogKrafter.Data" />

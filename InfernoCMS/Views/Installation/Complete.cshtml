@@ -1,12 +1,15 @@
+@using InfernoCMS
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer T
 @{
     Layout = "_Layout";
-    ViewBag.Title = "Installation complete";
+    ViewBag.Title = T[LocalizableStrings.Installation.Complete].Value;
 }
 
 <div class="card">
-    <div class="card-header">Installation complete</div>
+    <div class="card-header">@T[LocalizableStrings.Installation.Complete]</div>
     <div class="card-body">
-        <p>The database has been created. The site is restarting so the administrator account can be created. Demo data, if you asked for it, is added during that restart.</p>
-        <a class="btn btn-secondary" href="/">Continue</a>
+        <p>@T[LocalizableStrings.Installation.CompleteMessage]</p>
+        <a class="btn btn-secondary" href="/">@T[LocalizableStrings.Installation.Continue]</a>
     </div>
 </div>

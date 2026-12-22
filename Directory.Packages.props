@@ -3,62 +3,86 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="BlogKrafter" Version="1.0.6" />
-    <PackageVersion Include="BlogKrafter.Data" Version="1.0.6" />
-    <PackageVersion Include="BlogKrafter.Data.Sql" Version="1.0.6" />
-    <PackageVersion Include="BlogKrafter.Services" Version="1.0.6" />
+    <PackageVersion Include="BlogKrafter" Version="1.0.9" />
+    <PackageVersion Include="BlogKrafter.Data" Version="1.0.9" />
+    <PackageVersion Include="BlogKrafter.Data.MySql" Version="1.0.9" />
+    <PackageVersion Include="BlogKrafter.Data.Npgsql" Version="1.0.9" />
+    <PackageVersion Include="BlogKrafter.Data.Sql" Version="1.0.9" />
+    <PackageVersion Include="BlogKrafter.Data.Sqlite" Version="1.0.9" />
+    <PackageVersion Include="BlogKrafter.Services" Version="1.0.9" />
     <PackageVersion Include="Dependo.Autofac" Version="1.3.0" />
-    <PackageVersion Include="EPPlus" Version="8.7.2" />
-    <PackageVersion Include="AngleSharp" Version="1.11.0" />
+    <PackageVersion Include="AngleSharp" Version="1.11.3" />
     <PackageVersion Include="Ardalis.Result" Version="10.1.0" />
+    <PackageVersion Include="EPPlus" Version="8.7.4" />
     <PackageVersion Include="Extenso.AspNetCore.Mvc" Version="10.2.2" />
     <PackageVersion Include="Extenso.Core" Version="10.2.2" />
     <PackageVersion Include="Extenso.Data.Entity" Version="10.2.2" />
     <PackageVersion Include="Flatmate" Version="1.0.2" />
     <PackageVersion Include="Fluid.Core" Version="2.41.1" />
+    <PackageVersion Include="Forumz" Version="1.0.3" />
+    <PackageVersion Include="Forumz.Data.MySql" Version="1.0.3" />
+    <PackageVersion Include="Forumz.Data.Npgsql" Version="1.0.3" />
+    <PackageVersion Include="Forumz.Data.Sql" Version="1.0.3" />
+    <PackageVersion Include="Forumz.Data.Sqlite" Version="1.0.3" />
+    <PackageVersion Include="GridKrafter.Components" Version="1.0.4" />
     <PackageVersion Include="MailKit" Version="4.18.2" />
-    <PackageVersion Include="Forumz" Version="1.0.0" />
-    <PackageVersion Include="Forumz.Data.Sql" Version="1.0.0" />
-    <PackageVersion Include="GridKrafter.Components" Version="1.0.2" />
     <PackageVersion Include="Hangfire.AspNetCore" Version="1.8.25" />
+    <PackageVersion Include="Hangfire.PostgreSql" Version="1.21.1" />
     <PackageVersion Include="Hangfire.SqlServer" Version="1.8.25" />
-    <PackageVersion Include="Heroicsoft.NetForge.Components" Version="1.2.9" />
-    <PackageVersion Include="IdentityNexus" Version="1.2.0" />
-    <PackageVersion Include="Kameleon" Version="1.0.4" />
-    <PackageVersion Include="Kameleon.Data.Sql" Version="1.0.4" />
-    <PackageVersion Include="Localize.Components" Version="1.0.4" />
-    <PackageVersion Include="Localize.Core" Version="1.0.4" />
-    <PackageVersion Include="Localize.Data" Version="1.0.4" />
-    <PackageVersion Include="Localize.Data.Sql" Version="1.0.4" />
-    <PackageVersion Include="Localize.Services" Version="1.0.4" />
-    <PackageVersion Include="LogVue" Version="1.1.7" />
-    <PackageVersion Include="LogVue.Data.Sql" Version="1.1.7" />
-    <PackageVersion Include="LogVue.Providers.Serilog" Version="1.1.7" />
+    <PackageVersion Include="Hangfire.Storage.MySql" Version="2.1.0-beta" />
+    <PackageVersion Include="Hangfire.Storage.SQLite" Version="0.4.3" />
+    <PackageVersion Include="Heroicsoft.NetForge.Components" Version="1.3.3" />
+    <PackageVersion Include="IdentityNexus" Version="1.2.5" />
+    <PackageVersion Include="Kameleon" Version="1.0.7" />
+    <PackageVersion Include="Kameleon.Data.MySql" Version="1.0.7" />
+    <PackageVersion Include="Kameleon.Data.Npgsql" Version="1.0.7" />
+    <PackageVersion Include="Kameleon.Data.Sql" Version="1.0.7" />
+    <PackageVersion Include="Kameleon.Data.Sqlite" Version="1.0.7" />
+    <PackageVersion Include="Localize.Admin" Version="1.3.1" />
+    <PackageVersion Include="Localize.Core" Version="1.3.1.1" />
+    <PackageVersion Include="Localize.Data" Version="1.3.1" />
+    <PackageVersion Include="Localize.Data.MySql" Version="1.3.1" />
+    <PackageVersion Include="Localize.Data.Npgsql" Version="1.3.1" />
+    <PackageVersion Include="Localize.Data.Sql" Version="1.3.1" />
+    <PackageVersion Include="Localize.Data.Sqlite" Version="1.3.1" />
+    <PackageVersion Include="Localize.Services" Version="1.3.1" />
+    <PackageVersion Include="LogVue" Version="1.1.11" />
+    <PackageVersion Include="LogVue.Data.MySql" Version="1.1.11" />
+    <PackageVersion Include="LogVue.Data.Npgsql" Version="1.1.11" />
+    <PackageVersion Include="LogVue.Data.Sql" Version="1.1.11" />
+    <PackageVersion Include="LogVue.Data.Sqlite" Version="1.1.11" />
+    <PackageVersion Include="LogVue.Providers.Serilog" Version="1.1.11" />
     <PackageVersion Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.14" />
     <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.14" />
     <PackageVersion Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.14" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.14" />
     <PackageVersion Include="Microsoft.DotNet.UpgradeAssistant.Extensions.Default.Analyzers" Version="0.4.421302" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.14" />
     <PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.14" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageVersion Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
+    <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.12" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageVersion Include="PageKrafter.Components" Version="1.0.7" />
-    <PackageVersion Include="PageKrafter.Core" Version="1.0.7" />
-    <PackageVersion Include="Pickstack" Version="1.0.10" />
-    <PackageVersion Include="Pickstack.FileManager.WebFilez" Version="1.0.10" />
-    <PackageVersion Include="Pickstack.RichTextEditor.TinyMce8" Version="1.0.10" />
-    <PackageVersion Include="Pluginz.Components" Version="1.0.3" />
-    <PackageVersion Include="Pluginz.Core" Version="1.0.3" />
-    <PackageVersion Include="Pluginz.NuGet" Version="1.0.3" />
-    <PackageVersion Include="Pluginz.Services" Version="1.0.3" />
-    <PackageVersion Include="Pluginz.Web" Version="1.0.3" />
-    <PackageVersion Include="WebFilez.Plugins.Video" Version="1.1.2" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <PackageVersion Include="PageKrafter.Components" Version="1.0.10" />
+    <PackageVersion Include="PageKrafter.Core" Version="1.0.10" />
+    <PackageVersion Include="Pickstack" Version="1.0.13" />
+    <PackageVersion Include="Pickstack.FileManager.WebFilez" Version="1.0.13.1" />
+    <PackageVersion Include="Pickstack.RichTextEditor.TinyMce8" Version="1.0.13" />
+    <PackageVersion Include="Pluginz.Components" Version="1.0.5" />
+    <PackageVersion Include="Pluginz.Core" Version="1.0.5" />
+    <PackageVersion Include="Pluginz.NuGet" Version="1.0.5" />
+    <PackageVersion Include="Pluginz.Services" Version="1.0.5" />
+    <PackageVersion Include="Pluginz.Web" Version="1.0.5" />
+    <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+    <PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
+    <PackageVersion Include="WebFilez.Plugins.Video" Version="1.1.5" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.4" />
   </ItemGroup>

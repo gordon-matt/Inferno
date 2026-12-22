@@ -1,3 +1,7 @@
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
+
 ﻿using System.ComponentModel.DataAnnotations;
 
 namespace Inferno.Identity.Models.ManageViewModels;
@@ -18,7 +22,7 @@ public class IndexViewModel
 
     /// <summary>The account phone number. A changed value is saved.</summary>
     [Phone]
-    [Display(Name = "Phone number")]
+    [LocalizedDisplayName(InfernoIdentityLocalizableStrings.PhoneNumber)]
     public string PhoneNumber { get; set; }
 
     /// <summary>A message from the previous manage action.</summary>

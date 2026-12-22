@@ -1,4 +1,5 @@
 using Inferno.Security.Membership;
+using Localize;
 using Inferno.Web.ContentManagement.Areas.Admin.ContentBlocks;
 
 namespace Inferno.Web.ContentManagement.Areas.Admin.Newsletters.ContentBlocks;
@@ -7,7 +8,7 @@ namespace Inferno.Web.ContentManagement.Areas.Admin.Newsletters.ContentBlocks;
 public class NewsletterSubscriptionBlock : ContentBlockBase
 {
     /// <inheritdoc />
-    public override string Name => "Newsletter Subscription Block";
+    public override string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.ContentBlocks.NewsletterBlockName);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(Components.NewsletterSubscriptionBlockEditor);

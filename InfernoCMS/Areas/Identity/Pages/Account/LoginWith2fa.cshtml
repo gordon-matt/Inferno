@@ -1,11 +1,11 @@
 ﻿@page
 @model LoginWith2faModel
 @{
-    ViewData["Title"] = "Two-factor authentication";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageTwoFactorShort];
 }
 
 <h1>@ViewData["Title"]</h1>
-<p class="nf-hint">Enter the code from your authenticator app.</p>
+<p class="nf-hint">@T[LocalizableStrings.Account.EnterAuthenticatorCode]</p>
 
 <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
     <input asp-for="RememberMe" type="hidden" />
@@ -19,11 +19,11 @@
         <input asp-for="Input.RememberMachine" />
         <span>@Html.DisplayNameFor(m => m.Input.RememberMachine)</span>
     </label>
-    <button type="submit" class="nf-button nf-button-primary nf-button-block">Sign in</button>
+    <button type="submit" class="nf-button nf-button-primary nf-button-block">@T[LocalizableStrings.Account.SignIn]</button>
 </form>
 <p class="nf-hint">
     No authenticator device?
-    <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">Use a recovery code</a>.
+    <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">@T[LocalizableStrings.Account.UseRecoveryCode]</a>.
 </p>
 
 @section Scripts {

@@ -204,17 +204,17 @@ public class ContentBlockAdminService(
         string trimmed = name?.Trim();
         if (string.IsNullOrEmpty(trimmed))
         {
-            return Result<ZoneOption>.Invalid(new ValidationError { Identifier = nameof(Zone.Name), ErrorMessage = "Enter a name." });
+            return Result<ZoneOption>.Invalid(new ValidationError { Identifier = nameof(Zone.Name), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.EnterName) });
         }
 
         if (trimmed.Length > ZONE_NAME_MAX_LENGTH)
         {
-            return Result<ZoneOption>.Invalid(new ValidationError { Identifier = nameof(Zone.Name), ErrorMessage = $"Use {ZONE_NAME_MAX_LENGTH} characters or fewer." });
+            return Result<ZoneOption>.Invalid(new ValidationError { Identifier = nameof(Zone.Name), ErrorMessage = Inferno.Web.Localization.LocalText.Format(InfernoCmsLocalizableStrings.Validation.ZoneNameTooLongFormat, ZONE_NAME_MAX_LENGTH) });
         }
 
         if (TenantZones(tenantId).Any(zone => zone.Id != id && string.Equals(zone.Name, trimmed, StringComparison.OrdinalIgnoreCase)))
         {
-            return Result<ZoneOption>.Invalid(new ValidationError { Identifier = nameof(Zone.Name), ErrorMessage = "A zone with that name already exists." });
+            return Result<ZoneOption>.Invalid(new ValidationError { Identifier = nameof(Zone.Name), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.ZoneNameInUse) });
         }
 
         try
@@ -256,7 +256,7 @@ public class ContentBlockAdminService(
         var summary = summaries.Value.FirstOrDefault(candidate => candidate.Id == id);
         if (summary is { BlockCount: > 0 })
         {
-            return Result.Conflict($"The zone \"{zone.Name}\" still has {summary.BlockCount} block(s). Delete or move them first.");
+            return Result.Conflict(Inferno.Web.Localization.LocalText.Format(InfernoCmsLocalizableStrings.ContentBlocks.ZoneInUseFormat, zone.Name, summary.BlockCount));
         }
 
         try
@@ -268,7 +268,7 @@ public class ContentBlockAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not delete zone {ZoneId} for tenant {TenantId}", id, tenantId);
-            return Result.Error("The zone could not be deleted.");
+            return Result.Error(Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.ZoneDeleteFailed));
         }
     }
 
@@ -378,7 +378,7 @@ public class ContentBlockAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not delete content block {ContentBlockId}", id);
-            return Result.Error("The content block could not be deleted.");
+            return Result.Error(Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.BlockDeleteFailed));
         }
     }
 
@@ -437,7 +437,7 @@ public class ContentBlockAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not save the {CultureCode} translation of content block {ContentBlockId}", culture, blockId);
-            return Result.Error("The translation could not be saved.");
+            return Result.Error(Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.TranslationSaveFailed));
         }
     }
 
@@ -465,7 +465,7 @@ public class ContentBlockAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not delete the {CultureCode} translation of content block {ContentBlockId}", culture, blockId);
-            return Result.Error("The translation could not be deleted.");
+            return Result.Error(Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.TranslationDeleteFailed));
         }
     }
 
@@ -488,18 +488,18 @@ public class ContentBlockAdminService(
         var errors = new List<ValidationError>();
         if (string.IsNullOrWhiteSpace(title))
         {
-            errors.Add(new ValidationError { Identifier = nameof(ContentBlock.Title), ErrorMessage = "Enter a title." });
+            errors.Add(new ValidationError { Identifier = nameof(ContentBlock.Title), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.EnterTitle) });
         }
 
         blockType = GetBlockTypes().FirstOrDefault(option => option.TypeName == typeName);
         if (blockType is null)
         {
-            errors.Add(new ValidationError { Identifier = nameof(ContentBlock.BlockType), ErrorMessage = "Choose a block type." });
+            errors.Add(new ValidationError { Identifier = nameof(ContentBlock.BlockType), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.ChooseBlockType) });
         }
 
         if (zoneId == Guid.Empty || !IsTenantZone(tenantId, zoneId))
         {
-            errors.Add(new ValidationError { Identifier = nameof(ContentBlock.ZoneId), ErrorMessage = "Choose a zone." });
+            errors.Add(new ValidationError { Identifier = nameof(ContentBlock.ZoneId), ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.ChooseZone) });
         }
 
         return errors;
@@ -526,7 +526,7 @@ public class ContentBlockAdminService(
     {
         culture = CultureCodes.Normalize(cultureCode);
         return culture.Length == 0 || !CultureCodes.IsKnown(culture)
-            ? new ValidationError { Identifier = "CultureCode", ErrorMessage = "Choose a language." }
+            ? new ValidationError { Identifier = "CultureCode", ErrorMessage = Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Validation.ChooseLanguage) }
             : null;
     }
 

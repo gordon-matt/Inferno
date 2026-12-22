@@ -36,7 +36,7 @@ public sealed class ForumzNavigationProvider : INavigationProvider
     {
         builder.Add(Localizer[InfernoCmsLocalizableStrings.Messaging.Title].Value, "2", menu =>
         {
-            menu.Add("Forums", "6", item =>
+            menu.Add(Localizer[ForumzLocalizableStrings.Title].Value, "6", item =>
             {
                 item.Url("/forums").Icon("chat");
                 if (OwnTopBar())

@@ -3,6 +3,9 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
 
 namespace InfernoCMS.Areas.Identity.Pages.Account.Manage;
 
@@ -39,7 +42,7 @@ public class IndexModel : PageModel
     {
         /// <summary>The account phone number.</summary>
         [Phone]
-        [Display(Name = "Phone number")]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.PhoneNumber)]
         public string PhoneNumber { get; set; }
     }
 

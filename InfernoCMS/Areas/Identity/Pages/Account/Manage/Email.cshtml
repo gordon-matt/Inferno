@@ -1,7 +1,7 @@
 @page
 @model EmailModel
 @{
-    ViewData["Title"] = "Manage Email";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageManageEmail];
     ViewData["ActivePage"] = ManageNavPages.Email;
 }
 
@@ -14,11 +14,11 @@
         <input asp-for="Email" class="nf-input" disabled />
         @if (Model.IsEmailConfirmed)
         {
-            <span class="nf-hint">Confirmed</span>
+            <span class="nf-hint">@T[LocalizableStrings.Account.Confirmed]</span>
         }
         else
         {
-            <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail" class="nf-link-button">Send verification email</button>
+            <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail" class="nf-link-button">@T[LocalizableStrings.Account.SendVerification]</button>
         }
     </div>
     <div class="nf-field">
@@ -26,7 +26,7 @@
         <input asp-for="Input.NewEmail" class="nf-input" autocomplete="email" aria-required="true" />
         <span asp-validation-for="Input.NewEmail" class="nf-validation"></span>
     </div>
-    <button id="change-email-button" type="submit" asp-page-handler="ChangeEmail" class="nf-button nf-button-primary nf-button-block">Change email</button>
+    <button id="change-email-button" type="submit" asp-page-handler="ChangeEmail" class="nf-button nf-button-primary nf-button-block">@T[LocalizableStrings.Account.ChangeEmail]</button>
 </form>
 
 @section Scripts {

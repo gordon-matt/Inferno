@@ -37,7 +37,7 @@ public class FormBlock : ContentBlockBase
     #region ContentBlockBase Overrides
 
     /// <inheritdoc />
-    public override string Name => "Form Content Block";
+    public override string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.ContentBlocks.FormBlockName);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(FormBlockEditor);

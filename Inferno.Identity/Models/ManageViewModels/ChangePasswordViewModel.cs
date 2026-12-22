@@ -1,3 +1,7 @@
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
+
 ﻿using System.ComponentModel.DataAnnotations;
 
 namespace Inferno.Identity.Models.ManageViewModels;
@@ -8,20 +12,20 @@ public class ChangePasswordViewModel
     /// <summary>The current password.</summary>
     [Required]
     [DataType(DataType.Password)]
-    [Display(Name = "Current password")]
+    [LocalizedDisplayName(InfernoIdentityLocalizableStrings.OldPassword)]
     public string OldPassword { get; set; }
 
     /// <summary>The replacement password.</summary>
     [Required]
-    [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+    [LocalizedStringLength(100, InfernoIdentityLocalizableStrings.Validation.StringLength, MinimumLength = 6)]
     [DataType(DataType.Password)]
-    [Display(Name = "New password")]
+    [LocalizedDisplayName(InfernoIdentityLocalizableStrings.NewPassword)]
     public string NewPassword { get; set; }
 
     /// <summary>The replacement password typed a second time. It must match <see cref="NewPassword"/>.</summary>
     [DataType(DataType.Password)]
-    [Display(Name = "Confirm new password")]
-    [Compare("NewPassword", ErrorMessage = "The new password and confirmation password do not match.")]
+    [LocalizedDisplayName(InfernoIdentityLocalizableStrings.ConfirmNewPassword)]
+    [LocalizedCompare("NewPassword", InfernoIdentityLocalizableStrings.Validation.NewPasswordMismatch)]
     public string ConfirmPassword { get; set; }
 
     /// <summary>A message from the previous manage action.</summary>

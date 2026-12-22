@@ -9,7 +9,7 @@ public class HtmlBlock : ContentBlockBase
     #region IContentBlock Members
 
     /// <inheritdoc />
-    public override string Name => "Html Content Block";
+    public override string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.ContentBlocks.HtmlBlockName);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(HtmlBlockEditor);

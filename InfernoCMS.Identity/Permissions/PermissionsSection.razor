@@ -2,31 +2,31 @@
 
 @if (!loaded)
 {
-    <p class="nf-muted">Loading permissions…</p>
+    <p class="nf-muted">@T[InfernoCmsIdentityLocalizableStrings.Permissions.Loading]</p>
 }
 else if (IsAdministratorsRole)
 {
-    <p>Members of the Administrators role hold every permission, so there is nothing to choose here.</p>
+    <p>@T[InfernoCmsIdentityLocalizableStrings.Permissions.AdministratorsChooseNothing]</p>
 }
 else
 {
     <p class="nf-muted nf-small">
         @(IsUser
-            ? "Granted to this user directly, on top of what their roles give them."
-            : "Every member of this role holds these permissions.")
+            ? T[InfernoCmsIdentityLocalizableStrings.Permissions.GrantedDirectly]
+            : T[InfernoCmsIdentityLocalizableStrings.Permissions.HeldByRole])
     </p>
     @if (IsInAdministratorsRole)
     {
-        <p class="nf-small">This user is in the Administrators role, so they hold every permission whatever is ticked here.</p>
+        <p class="nf-small">@T[InfernoCmsIdentityLocalizableStrings.Permissions.UserHoldsAll]</p>
     }
     @if (!canEdit)
     {
-        <p class="nf-muted nf-small">You can see these permissions but not change them.</p>
+        <p class="nf-muted nf-small">@T[InfernoCmsIdentityLocalizableStrings.Permissions.ReadOnly]</p>
     }
 
     @foreach (var group in Groups)
     {
-        <h3>@group.Key</h3>
+        <h3>@T[group.Key]</h3>
         @foreach (var permission in group)
         {
             string note = Note(permission);
@@ -36,7 +36,7 @@ else
                        disabled="@(!canEdit)"
                        @onchange="e => Toggle(permission.Name, e.Value is true)" />
                 <span>
-                    @permission.DisplayName
+                    @T[permission.DisplayName]
                     @if (note is not null)
                     {
                         <span class="nf-muted nf-small"> · @note</span>
@@ -44,7 +44,7 @@ else
                     @if (!string.IsNullOrEmpty(permission.Description))
                     {
                         <br />
-                        <span class="nf-muted nf-small">@permission.Description</span>
+                        <span class="nf-muted nf-small">@T[permission.Description]</span>
                     }
                 </span>
             </label>

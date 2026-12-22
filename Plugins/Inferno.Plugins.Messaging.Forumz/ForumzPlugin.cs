@@ -1,5 +1,8 @@
 using Forumz;
+using Forumz.Data.MySql;
+using Forumz.Data.Npgsql;
 using Forumz.Data.Sql;
+using Forumz.Data.Sqlite;
 using Forumz.Services;
 using Inferno.Plugins.Messaging.Forumz;
 using Inferno.Web.Components;
@@ -8,6 +11,7 @@ using Inferno.Web.ContentManagement.Infrastructure;
 using Inferno.Web.Infrastructure;
 using Inferno.Web.Navigation;
 using Inferno.Web.Security.Permissions;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Pluginz;
@@ -40,7 +44,21 @@ public sealed class ForumzPlugin : PluginBase, IWebPlugin
 
         if (!string.IsNullOrWhiteSpace(installed.ConnectionString))
         {
-            services.AddForumzSqlServer(installed.ConnectionString);
+            switch (DatabaseProviders.Resolve(installed.ProviderName))
+            {
+                case DatabaseProviders.Sqlite:
+                    services.AddForumzSqlite(installed.ConnectionString);
+                    break;
+                case DatabaseProviders.Npgsql:
+                    services.AddForumzNpgsql(installed.ConnectionString);
+                    break;
+                case DatabaseProviders.MySql:
+                    services.AddForumzMySql(installed.ConnectionString);
+                    break;
+                default:
+                    services.AddForumzSqlServer(installed.ConnectionString);
+                    break;
+            }
         }
 
         // Registered after AddForumz so these replace the single-tenant defaults.
@@ -50,8 +68,15 @@ public sealed class ForumzPlugin : PluginBase, IWebPlugin
         services.AddScoped<ISettings, ForumSettings>();
         services.AddSingleton<IPermissionProvider, ForumzPermissionProvider>();
         services.AddSingleton<INavigationProvider, ForumzNavigationProvider>();
+        Inferno.Web.Localization.LanguagePackRegistration.Register(services, typeof(ForumzPlugin).Assembly);
         services.AddSingleton<IAutoMenuProvider, ForumzAutoMenuProvider>();
     }
+
+    /// <inheritdoc />
+    public void Configure(IApplicationBuilder app, PluginRuntimeContext context) =>
+        // Selects the request culture before the forum pages run. A host that already called
+        // UseLocalize, including Inferno, ignores this second call.
+        app.UseForumz();
 
     /// <inheritdoc />
     public void MapEndpoints(IEndpointRouteBuilder endpoints, PluginRuntimeContext context) =>

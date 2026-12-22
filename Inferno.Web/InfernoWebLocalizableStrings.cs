@@ -49,6 +49,8 @@ public static class InfernoWebLocalizableStrings
 
     public static class General
     {
+        public const string NotFound = "Inferno.Web/General.NotFound";
+        public const string NotFoundMessage = "Inferno.Web/General.NotFoundMessage";
         public const string Actions = "Inferno.Web/General.Actions";
         public const string Add = "Inferno.Web/General.Add";
         public const string Back = "Inferno.Web/General.Back";
@@ -80,6 +82,7 @@ public static class InfernoWebLocalizableStrings
         public const string Install = "Inferno.Web/General.Install";
         public const string Installed = "Inferno.Web/General.Installed";
         public const string Loading = "Inferno.Web/General.Loading";
+        public const string ProductName = "Inferno.Web/General.ProductName";
         public const string Localize = "Inferno.Web/General.Localize";
         public const string Miscellaneous = "Inferno.Web/General.Miscellaneous";
         public const string Move = "Inferno.Web/General.Move";
@@ -130,6 +133,7 @@ public static class InfernoWebLocalizableStrings
     public static class Localization
     {
         public const string IsRTL = "Inferno.Web/Localization.IsRTL";
+        public const string Language = "Inferno.Web/Localization.Language";
         public const string Languages = "Inferno.Web/Localization.Languages";
         public const string LocalizableStrings = "Inferno.Web/Localization.LocalizableStrings";
         public const string Localize = "Inferno.Web/Localization.Localize";
@@ -265,12 +269,14 @@ public static class InfernoWebLocalizableStrings
 
         public static class DateTime
         {
+            public const string GroupName = "Inferno.Web/Settings.DateTime.GroupName";
             public const string DefaultTimeZoneId = "Inferno.Web/Settings.DateTime.DefaultTimeZoneId";
             public const string AllowUsersToSetTimeZone = "Inferno.Web/Settings.DateTime.AllowUsersToSetTimeZone";
         }
 
         public static class Membership
         {
+            public const string GroupName = "Inferno.Web/Settings.Membership.GroupName";
             public const string DisallowUnconfirmedUserLogin = "Inferno.Web/Settings.Membership.DisallowUnconfirmedUserLogin";
             public const string GeneratedPasswordLength = "Inferno.Web/Settings.Membership.GeneratedPasswordLength";
             public const string GeneratedPasswordNumberOfNonAlphanumericChars = "Inferno.Web/Settings.Membership.GeneratedPasswordNumberOfNonAlphanumericChars";
@@ -290,6 +296,7 @@ public static class InfernoWebLocalizableStrings
                 public const string Server = "Inferno.Web/Settings.Smtp.Tabs.Server";
             }
 
+            public const string GroupName = "Inferno.Web/Settings.Smtp.GroupName";
             public const string DisplayName = "Inferno.Web/Settings.Smtp.DisplayName";
             public const string Host = "Inferno.Web/Settings.Smtp.Host";
             public const string Port = "Inferno.Web/Settings.Smtp.Port";
@@ -310,6 +317,7 @@ public static class InfernoWebLocalizableStrings
                 public const string SEO = "Inferno.Web/Settings.Site.Tabs.SEO";
             }
 
+            public const string GroupName = "Inferno.Web/Settings.Site.GroupName";
             public const string AdminLayoutPath = "Inferno.Web/Settings.Site.AdminLayoutPath";
             public const string DefaultGridPageSize = "Inferno.Web/Settings.Site.DefaultGridPageSize";
             public const string DefaultLanguage = "Inferno.Web/Settings.Site.DefaultLanguage";
@@ -355,7 +363,8 @@ public static class InfernoWebLocalizableStrings
     {
         public static class Account
         {
-            public const string FamilyName = "Inferno.Web/UserProfile.Account.FamilyName";
+            public const string GroupName = "Inferno.Web/UserProfile.Account.GroupName";
+        public const string FamilyName = "Inferno.Web/UserProfile.Account.FamilyName";
             public const string GivenNames = "Inferno.Web/UserProfile.Account.GivenNames";
             public const string ShowFamilyNameFirst = "Inferno.Web/UserProfile.Account.ShowFamilyNameFirst";
         }
@@ -369,5 +378,72 @@ public static class InfernoWebLocalizableStrings
         {
             public const string DontUseMobileVersion = "Inferno.Web/UserProfile.Mobile.DontUseMobileVersion";
         }
+    }
+
+    public static class Account
+    {
+        public const string HelloFormat = "Inferno.Web/Account.HelloFormat";
+        public const string LogIn = "Inferno.Web/Account.LogIn";
+        public const string LogOut = "Inferno.Web/Account.LogOut";
+        public const string Register = "Inferno.Web/Account.Register";
+    }
+
+    public static class Export
+    {
+        public const string Comma = "Inferno.Web/Export.Comma";
+        public const string Semicolon = "Inferno.Web/Export.Semicolon";
+        public const string Tab = "Inferno.Web/Export.Tab";
+        public const string VerticalBar = "Inferno.Web/Export.VerticalBar";
+    }
+
+    public static class Host
+    {
+        public const string HostView = "Inferno.Web/Host.HostView";
+        public const string ShowingFormat = "Inferno.Web/Host.ShowingFormat";
+        public const string Site = "Inferno.Web/Host.Site";
+        public const string TenantAdminView = "Inferno.Web/Host.TenantAdminView";
+        public const string ThisHost = "Inferno.Web/Host.ThisHost";
+    }
+
+    public static class Permissions
+    {
+        public const string AdminArea = "Inferno.Web/Permissions.AdminArea";
+        public const string AdminAreaDescription = "Inferno.Web/Permissions.AdminAreaDescription";
+        public const string AssignPermissions = "Inferno.Web/Permissions.AssignPermissions";
+        public const string AssignPermissionsDescription = "Inferno.Web/Permissions.AssignPermissionsDescription";
+        public const string CategoryConfiguration = "Inferno.Web/Permissions.CategoryConfiguration";
+        public const string CategoryGeneral = "Inferno.Web/Permissions.CategoryGeneral";
+        public const string CategoryLocalization = "Inferno.Web/Permissions.CategoryLocalization";
+        public const string CategoryMembership = "Inferno.Web/Permissions.CategoryMembership";
+        public const string ChangeTheme = "Inferno.Web/Permissions.ChangeTheme";
+        public const string EditSettings = "Inferno.Web/Permissions.EditSettings";
+        public const string EditTranslations = "Inferno.Web/Permissions.EditTranslations";
+        public const string FullAccess = "Inferno.Web/Permissions.FullAccess";
+        public const string FullAccessDescription = "Inferno.Web/Permissions.FullAccessDescription";
+        public const string ManageLanguages = "Inferno.Web/Permissions.ManageLanguages";
+        public const string ManageUsers = "Inferno.Web/Permissions.ManageUsers";
+        public const string ManageUsersDescription = "Inferno.Web/Permissions.ManageUsersDescription";
+        public const string ViewLanguages = "Inferno.Web/Permissions.ViewLanguages";
+        public const string ViewSettings = "Inferno.Web/Permissions.ViewSettings";
+        public const string ViewThemes = "Inferno.Web/Permissions.ViewThemes";
+        public const string ViewTranslations = "Inferno.Web/Permissions.ViewTranslations";
+    }
+
+    public static class Tasks
+    {
+        public const string CouldNotStart = "Inferno.Web/Tasks.CouldNotStart";
+        public const string ProcessQueuedMail = "Inferno.Web/Tasks.ProcessQueuedMail";
+    }
+
+    public static class Validation
+    {
+        public const string EnterName = "Inferno.Web/Validation.EnterName";
+        public const string EnterSiteUrl = "Inferno.Web/Validation.EnterSiteUrl";
+        public const string SettingsSaveFailed = "Inferno.Web/Validation.SettingsSaveFailed";
+        public const string TenantDeleteFailed = "Inferno.Web/Validation.TenantDeleteFailed";
+        public const string TenantSaveFailed = "Inferno.Web/Validation.TenantSaveFailed";
+        public const string TokenAlreadyListed = "Inferno.Web/Validation.TokenAlreadyListed";
+        public const string TokenNotLiquid = "Inferno.Web/Validation.TokenNotLiquid";
+        public const string TokenTooLong = "Inferno.Web/Validation.TokenTooLong";
     }
 }

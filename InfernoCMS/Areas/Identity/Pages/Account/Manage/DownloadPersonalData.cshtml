@@ -1,9 +1,9 @@
 @page
 @model DownloadPersonalDataModel
 @{
-    ViewData["Title"] = "Download Your Data";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageDownloadData];
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
 <h3>@ViewData["Title"]</h3>
-<p class="nf-hint">Your download should begin shortly.</p>
+<p class="nf-hint">@T[LocalizableStrings.Account.DownloadStarting]</p>

@@ -1,3 +1,4 @@
+using Inferno.Web.ContentManagement;
 using Inferno.Web.ContentManagement.Areas.Admin.Dashboard;
 using Inferno.Web.ContentManagement.Areas.Admin.Pages.Entities;
 using Xunit;
@@ -31,7 +32,7 @@ public class DashboardSnapshotBuilderTests
             versions: [Version(pageId, VersionStatus.Published, Now.AddDays(-1), "Old", """{"metaDescription":"Kept"}""")]));
 
         Assert.Equal(0, snapshot.PublishedPages);
-        Assert.Contains(snapshot.Attention, item => item.Reason == "Switched off");
+        Assert.Contains(snapshot.Attention, item => item.Reason == InfernoCmsLocalizableStrings.Dashboard.SwitchedOff);
     }
 
     [Fact]
@@ -43,7 +44,7 @@ public class DashboardSnapshotBuilderTests
             versions: [Version(pageId, VersionStatus.Published, Now.AddDays(-1), "About", "{}")]));
 
         Assert.Equal(1, snapshot.PublishedPages);
-        Assert.Contains(snapshot.Attention, item => item.Reason == "Missing meta description" && item.Href.Contains("/admin/pages/design/"));
+        Assert.Contains(snapshot.Attention, item => item.Reason == InfernoCmsLocalizableStrings.Dashboard.MissingMetaDescription && item.Href.Contains("/admin/pages/design/"));
     }
 
     [Fact]
@@ -60,7 +61,7 @@ public class DashboardSnapshotBuilderTests
 
         Assert.Equal(1, snapshot.PublishedPages);
         Assert.Equal(0, snapshot.DraftPages);
-        Assert.Contains(snapshot.Attention, item => item.Reason == "Has unpublished changes");
+        Assert.Contains(snapshot.Attention, item => item.Reason == InfernoCmsLocalizableStrings.Dashboard.HasUnpublishedChanges);
     }
 
     [Fact]
@@ -73,7 +74,7 @@ public class DashboardSnapshotBuilderTests
 
         Assert.Equal(1, snapshot.DraftPages);
         Assert.Equal(0, snapshot.PublishedPages);
-        Assert.Contains(snapshot.Attention, item => item.Reason.StartsWith("Draft not updated", StringComparison.Ordinal));
+        Assert.Contains(snapshot.Attention, item => item.Reason == InfernoCmsLocalizableStrings.Dashboard.DraftStaleFormat);
     }
 
     [Fact]
@@ -115,9 +116,9 @@ public class DashboardSnapshotBuilderTests
         var snapshot = DashboardSnapshotBuilder.Build(Input(
             posts: [Post(4, "Thin", isDraft: false, publishedAt: Now.AddDays(-1), updatedAt: Now, metaTitle: "", metaDescription: "", coverUrl: "/cover.jpg", coverAlt: "")]));
 
-        Assert.Contains(snapshot.Attention, item => item.Reason == "Missing meta description");
-        Assert.Contains(snapshot.Attention, item => item.Reason == "Missing SEO title");
-        Assert.Contains(snapshot.Attention, item => item.Reason == "Cover image has no alt text");
+        Assert.Contains(snapshot.Attention, item => item.Reason == InfernoCmsLocalizableStrings.Dashboard.MissingMetaDescription);
+        Assert.Contains(snapshot.Attention, item => item.Reason == InfernoCmsLocalizableStrings.Dashboard.MissingSeoTitle);
+        Assert.Contains(snapshot.Attention, item => item.Reason == InfernoCmsLocalizableStrings.Dashboard.CoverImageAlt);
     }
 
     [Fact]

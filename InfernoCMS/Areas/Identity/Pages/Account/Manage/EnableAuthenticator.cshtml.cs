@@ -6,6 +6,9 @@ using System.Text;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
 
 namespace InfernoCMS.Areas.Identity.Pages.Account.Manage;
 
@@ -55,9 +58,9 @@ public class EnableAuthenticatorModel : PageModel
     {
         /// <summary>The verification code. Spaces and hyphens are removed before it is checked.</summary>
         [Required]
-        [StringLength(7, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+        [LocalizedStringLength(7, InfernoIdentityLocalizableStrings.Validation.StringLength, MinimumLength = 6)]
         [DataType(DataType.Text)]
-        [Display(Name = "Verification Code")]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.VerificationCode)]
         public string Code { get; set; }
     }
 

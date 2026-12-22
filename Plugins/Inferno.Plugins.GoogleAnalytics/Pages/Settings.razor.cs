@@ -42,14 +42,14 @@ public partial class Settings : AdminPage
         string measurementId = GoogleAnalyticsIds.NormalizeMeasurementId(form.MeasurementId);
         if (measurementId.Length > 0 && !GoogleAnalyticsIds.IsMeasurementId(measurementId))
         {
-            Toasts.Error("The measurement ID should look like G-AB12CD34.");
+            Toasts.Error(Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.MeasurementInvalid));
             return;
         }
 
         string propertyId = form.PropertyId?.Trim() ?? string.Empty;
         if (propertyId.Length > 0 && GoogleAnalyticsIds.PropertyId(propertyId).Length == 0)
         {
-            Toasts.Error("The property ID should be the number from the GA4 property, or properties/ followed by that number.");
+            Toasts.Error(Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.PropertyInvalid));
             return;
         }
 
@@ -57,7 +57,7 @@ public partial class Settings : AdminPage
         string keyJson = string.IsNullOrWhiteSpace(form.ServiceAccountJson) ? existing.ServiceAccountJson : form.ServiceAccountJson;
         if (!string.IsNullOrWhiteSpace(keyJson) && !ServiceAccountKey.TryParse(keyJson, out _, out string? error))
         {
-            Toasts.Error(error ?? "The service account key could not be read.");
+            Toasts.Error(error ?? Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.KeyUnreadable));
             return;
         }
 
@@ -72,7 +72,7 @@ public partial class Settings : AdminPage
             });
             form.ServiceAccountJson = string.Empty;
             hasKey = ServiceAccountKey.TryParse(keyJson, out _, out _);
-            Toasts.Success("Google Analytics settings saved.");
+            Toasts.Success(Inferno.Web.Localization.LocalText.Get(GoogleAnalyticsLocalizableStrings.Saved));
         }
         finally
         {

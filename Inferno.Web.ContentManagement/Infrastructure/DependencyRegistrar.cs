@@ -67,7 +67,7 @@ public class DependencyRegistrar : IDependencyRegistrar
 
         #region Localization
 
-        builder.Register<ILanguagePack, LanguagePackInvariant>(ServiceLifetime.Singleton);
+        Inferno.Web.Localization.LanguagePackRegistration.Register(builder, typeof(DependencyRegistrar).Assembly);
         builder.RegisterSelf<ContentLocalization>(ServiceLifetime.Scoped);
 
         #endregion Localization

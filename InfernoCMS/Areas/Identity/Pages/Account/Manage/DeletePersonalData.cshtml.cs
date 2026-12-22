@@ -3,6 +3,9 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Inferno.Identity;
+using Inferno.Web.Localization;
+using Localize;
 
 namespace InfernoCMS.Areas.Identity.Pages.Account.Manage;
 
@@ -37,6 +40,7 @@ public class DeletePersonalDataModel : PageModel
         /// <summary>The current password.</summary>
         [Required]
         [DataType(DataType.Password)]
+        [LocalizedDisplayName(InfernoIdentityLocalizableStrings.Password)]
         public string Password { get; set; }
     }
 

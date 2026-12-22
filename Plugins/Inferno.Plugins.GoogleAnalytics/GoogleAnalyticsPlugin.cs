@@ -28,5 +28,6 @@ public sealed class GoogleAnalyticsPlugin : PluginBase
         services.AddScoped<IAnalyticsQueryService, AnalyticsQueryService>();
         services.AddHttpClient(GoogleAnalyticsClient.HttpClientName);
         services.AddSingleton<IGoogleAnalyticsClient, GoogleAnalyticsClient>();
+        Inferno.Web.Localization.LanguagePackRegistration.Register(services, typeof(GoogleAnalyticsPlugin).Assembly);
     }
 }

@@ -102,7 +102,7 @@ public class ScheduledJobService(
             return Task.FromResult(Result.Invalid(new ValidationError
             {
                 Identifier = "Minutes",
-                ErrorMessage = "Enter at least 1 minute."
+                ErrorMessage = Localization.LocalText.Get(InfernoWebLocalizableStrings.ScheduledTasks.AtLeastOne)
             }));
         }
 
@@ -133,7 +133,7 @@ public class ScheduledJobService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Scheduled task {TaskName} could not be started.", definition.Name);
-            return Task.FromResult(Result.Error("The task could not be started."));
+            return Task.FromResult(Result.Error(Localization.LocalText.Get(InfernoWebLocalizableStrings.Tasks.CouldNotStart)));
         }
 
         logger.LogInformation(

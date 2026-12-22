@@ -1,7 +1,7 @@
 ﻿@page
 @model ExternalLoginModel
 @{
-    ViewData["Title"] = "Create account";
+    ViewData["Title"] = T[LocalizableStrings.Account.CreateAccount];
 }
 
 <h1>@ViewData["Title"]</h1>
@@ -17,7 +17,7 @@
         <input asp-for="Input.Email" class="nf-input" autocomplete="email" autofocus />
         <span asp-validation-for="Input.Email" class="nf-validation"></span>
     </div>
-    <button type="submit" class="nf-button nf-button-primary nf-button-block">Create account</button>
+    <button type="submit" class="nf-button nf-button-primary nf-button-block">@T[LocalizableStrings.Account.CreateAccount]</button>
 </form>
 
 @section Scripts {

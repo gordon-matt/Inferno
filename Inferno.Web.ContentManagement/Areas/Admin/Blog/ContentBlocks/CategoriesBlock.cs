@@ -14,7 +14,7 @@ public class CategoriesBlock : ContentBlockBase
     #region ContentBlockBase Overrides
 
     /// <inheritdoc />
-    public override string Name => "Blog: Categories";
+    public override string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.ContentBlocks.CategoriesBlockName);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(CategoriesBlockEditor);

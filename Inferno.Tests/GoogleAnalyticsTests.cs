@@ -138,6 +138,6 @@ public class ServiceAccountKeyTests
 
         Assert.False(parsed);
         Assert.Null(key);
-        Assert.Equal("The service account key is not valid JSON.", error);
+        Assert.Equal(GoogleAnalyticsLocalizableStrings.InvalidJson, error);
     }
 }

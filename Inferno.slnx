@@ -4,6 +4,13 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Folder Name="/Data/">
+    <Project Path="InfernoCMS.Data.MySql/InfernoCMS.Data.MySql.csproj" />
+    <Project Path="InfernoCMS.Data.Npgsql/InfernoCMS.Data.Npgsql.csproj" />
+    <Project Path="InfernoCMS.Data.Sql/InfernoCMS.Data.Sql.csproj" />
+    <Project Path="InfernoCMS.Data.Sqlite/InfernoCMS.Data.Sqlite.csproj" />
+    <Project Path="InfernoCMS.Data/InfernoCMS.Data.csproj" />
+  </Folder>
   <Folder Name="/Framework/">
     <Project Path="Inferno.Caching.Abstractions/Inferno.Caching.Abstractions.csproj" />
     <Project Path="Inferno.Caching/Inferno.Caching.csproj" />
@@ -24,7 +31,18 @@
     <Project Path="Plugins/Inferno.Plugins.Messaging.Forumz/Inferno.Plugins.Messaging.Forumz.csproj" />
   </Folder>
   <Folder Name="/Tests/" />
-  <Project Path="InfernoCMS.Data/InfernoCMS.Data.csproj" />
+  <Folder Name="/_Solution Items/">
+    <File Path=".cursorignore" />
+    <File Path=".dockerignore" />
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="NuGet-Push.ps1" />
+    <File Path="README.md" />
+    <File Path="SECURITY.md" />
+  </Folder>
   <Project Path="InfernoCMS.Identity/InfernoCMS.Identity.csproj" />
   <Project Path="InfernoCMS.Services/InfernoCMS.Services.csproj" />
   <Project Path="InfernoCMS/InfernoCMS.csproj" />

@@ -124,7 +124,7 @@ public class TagCloudBlock : ContentBlockBase
     #region ContentBlockBase Overrides
 
     /// <inheritdoc />
-    public override string Name => "Blog: Tag Cloud";
+    public override string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.ContentBlocks.TagCloudBlockName);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(TagCloudBlockEditor);

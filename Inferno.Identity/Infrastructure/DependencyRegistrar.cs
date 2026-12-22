@@ -12,8 +12,7 @@ public class DependencyRegistrar : IDependencyRegistrar
 
     /// <inheritdoc />
     public void Register(IContainerBuilder builder, ITypeFinder typeFinder, IConfiguration configuration) =>
-        // localization
-        builder.Register<ILanguagePack, LanguagePackInvariant>(ServiceLifetime.Singleton);
+        Inferno.Web.Localization.LanguagePackRegistration.Register(builder, typeof(DependencyRegistrar).Assembly);
 
     /// <inheritdoc />
     public int Order => 0;

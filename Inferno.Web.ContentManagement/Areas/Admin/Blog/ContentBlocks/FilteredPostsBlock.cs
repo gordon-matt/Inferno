@@ -22,7 +22,7 @@ public class FilteredPostsBlock : ContentBlockBase
     #region ContentBlockBase Overrides
 
     /// <inheritdoc />
-    public override string Name => "Blog: Filtered Posts";
+    public override string Name => LocalizeRuntime.GetString(InfernoCmsLocalizableStrings.ContentBlocks.FilteredPostsBlockName);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(FilteredPostsBlockEditor);

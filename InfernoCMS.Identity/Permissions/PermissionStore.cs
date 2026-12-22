@@ -128,7 +128,7 @@ public sealed class PermissionStore(
         await using var context = contextFactory.GetContext();
         if (!await UserInScopeAsync(context, userId, cancellationToken))
         {
-            return Result.NotFound("That user no longer exists.");
+            return Result.NotFound(Localize.LocalizeRuntime.GetString(Localization.InfernoCmsIdentityLocalizableStrings.Permissions.UserMissing));
         }
 
         var claims = context.Set<IdentityUserClaim<string>>();
@@ -154,7 +154,7 @@ public sealed class PermissionStore(
         await using var context = contextFactory.GetContext();
         if (!await RoleInScopeAsync(context, roleId, cancellationToken))
         {
-            return Result.NotFound("That role no longer exists.");
+            return Result.NotFound(Localize.LocalizeRuntime.GetString(Localization.InfernoCmsIdentityLocalizableStrings.Permissions.RoleMissing));
         }
 
         var claims = context.Set<IdentityRoleClaim<string>>();

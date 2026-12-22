@@ -2,7 +2,7 @@
 
 @if (Snapshot is null)
 {
-    <p class="nf-muted">Loading…</p>
+    <p class="nf-muted">@T[InfernoWebLocalizableStrings.General.Loading]</p>
 }
 else if (!string.IsNullOrEmpty(Snapshot.Error))
 {
@@ -10,11 +10,11 @@ else if (!string.IsNullOrEmpty(Snapshot.Error))
 }
 else if (!Snapshot.CanReadUsers)
 {
-    <p class="nf-muted">You can't view accounts.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.CannotViewAccounts]</p>
 }
 else if (Snapshot.Roles.Count == 0)
 {
-    <p class="nf-muted">No roles yet.</p>
+    <p class="nf-muted">@T[InfernoCmsLocalizableStrings.Dashboard.NoRoles]</p>
 }
 else
 {

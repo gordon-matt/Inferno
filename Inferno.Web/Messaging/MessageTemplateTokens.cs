@@ -67,7 +67,7 @@ public static class MessageTemplateTokens
                 return Result<IReadOnlyList<string>>.Invalid(new ValidationError
                 {
                     Identifier = "Tokens",
-                    ErrorMessage = "\"" + text + "\" is not a Liquid token. Use a name such as {{ FirstName }}.",
+                    ErrorMessage = Localization.LocalText.Format(InfernoWebLocalizableStrings.Validation.TokenNotLiquid, text),
                 });
             }
 
@@ -76,7 +76,7 @@ public static class MessageTemplateTokens
                 return Result<IReadOnlyList<string>>.Invalid(new ValidationError
                 {
                     Identifier = "Tokens",
-                    ErrorMessage = "\"" + text + "\" is too long.",
+                    ErrorMessage = Localization.LocalText.Format(InfernoWebLocalizableStrings.Validation.TokenTooLong, text),
                 });
             }
 
@@ -85,7 +85,7 @@ public static class MessageTemplateTokens
                 return Result<IReadOnlyList<string>>.Invalid(new ValidationError
                 {
                     Identifier = "Tokens",
-                    ErrorMessage = canonical + " is already in the list.",
+                    ErrorMessage = Localization.LocalText.Format(InfernoWebLocalizableStrings.Validation.TokenAlreadyListed, canonical),
                 });
             }
 

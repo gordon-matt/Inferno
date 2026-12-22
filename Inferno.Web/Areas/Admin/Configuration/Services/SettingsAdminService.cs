@@ -119,7 +119,7 @@ public class SettingsAdminService(
         catch (Exception exception)
         {
             logger.LogError(exception, "Could not save settings {SettingsType} for tenant {TenantId}", type, tenantId);
-            return Task.FromResult(Result.Error("The settings could not be saved."));
+            return Task.FromResult(Result.Error(Localization.LocalText.Get(InfernoWebLocalizableStrings.Validation.SettingsSaveFailed)));
         }
     }
 }

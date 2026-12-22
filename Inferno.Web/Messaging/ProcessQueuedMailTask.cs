@@ -15,7 +15,7 @@ namespace Inferno.Web.Messaging;
 public class ProcessQueuedMailTask : ITask
 {
     /// <inheritdoc />
-    public string Name => "Process Queued Mail Task";
+    public string Name => Localize.LocalizeRuntime.GetString(InfernoWebLocalizableStrings.Tasks.ProcessQueuedMail);
 
     /// <inheritdoc />
     public int DefaultInterval => 600;

@@ -20,7 +20,7 @@ public class SiteSettings : ISettings
     #region ISettings Members
 
     /// <inheritdoc />
-    public string Name => "Site Settings";
+    public string Name => LocalizeRuntime.GetString(InfernoWebLocalizableStrings.Settings.Site.GroupName);
 
     /// <inheritdoc />
     public bool IsTenantRestricted => false;

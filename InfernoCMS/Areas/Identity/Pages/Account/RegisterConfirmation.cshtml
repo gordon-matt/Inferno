@@ -1,7 +1,7 @@
 ﻿@page
 @model RegisterConfirmationModel
 @{
-    ViewData["Title"] = "Confirm your email";
+    ViewData["Title"] = T[LocalizableStrings.Account.PageConfirmEmail];
 }
 
 <h1>@ViewData["Title"]</h1>
@@ -9,10 +9,10 @@
 {
     <p class="nf-hint">
         No email sender is configured, so the confirmation link is shown here.
-        <a id="confirm-link" href="@Model.EmailConfirmationUrl">Confirm this account</a>
+        <a id="confirm-link" href="@Model.EmailConfirmationUrl">@T[LocalizableStrings.Account.ConfirmAccount]</a>
     </p>
 }
 else
 {
-    <p class="nf-hint">Check your email to confirm the account.</p>
+    <p class="nf-hint">@T[LocalizableStrings.Account.CheckEmail]</p>
 }

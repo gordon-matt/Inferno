@@ -1,4 +1,5 @@
 using Inferno.Web.ContentManagement.Areas.Admin.ContentBlocks;
+using Localize;
 
 namespace Inferno.Plugins.GoogleAnalytics.ContentBlocks;
 
@@ -6,7 +7,7 @@ namespace Inferno.Plugins.GoogleAnalytics.ContentBlocks;
 public class GoogleAnalyticsBlock : ContentBlockBase
 {
     /// <inheritdoc />
-    public override string Name => "Google Analytics";
+    public override string Name => LocalizeRuntime.GetString(GoogleAnalyticsLocalizableStrings.Title);
 
     /// <inheritdoc />
     public override Type EditorType => typeof(GoogleAnalyticsBlockEditor);

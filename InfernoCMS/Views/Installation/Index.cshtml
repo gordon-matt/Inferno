@@ -1,7 +1,16 @@
 @model InfernoCMS.Models.InstallationModel
+@using InfernoCMS
+@using Inferno.Web.Infrastructure
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer T
 @{
     Layout = "_Layout";
-    ViewBag.Title = "Installation Page";
+    ViewBag.Title = T[LocalizableStrings.Installation.PageTitle].Value;
+    string provider = DatabaseProviders.Resolve(Model.DatabaseProvider);
+    bool sqlite = provider == DatabaseProviders.Sqlite;
+    bool sqlServer = provider == DatabaseProviders.SqlServer;
+    bool serverDatabase = !sqlite;
 }
 
 <form method="post" action="/installation">
@@ -9,7 +18,7 @@
     @Html.ValidationSummary(false, string.Empty, new { @class = "text-danger mb-3" })
 
     <div class="card mb-3">
-        <div class="card-header">Admin Login Details</div>
+        <div class="card-header">@T[LocalizableStrings.Installation.AdminLogin]</div>
         <div class="card-body">
             <div class="mb-3">
                 @Html.LabelFor(m => m.AdminEmail, new { @class = "form-label" })
@@ -24,7 +33,7 @@
                     <span class="input-group-text"><i class="fa fa-key"></i></span>
                     @Html.PasswordFor(m => m.AdminPassword, new { @class = "form-control" })
                 </div>
-                <div class="form-text">At least 8 characters, with an uppercase letter, a lowercase letter and a number.</div>
+                <div class="form-text">@T[LocalizableStrings.Installation.PasswordHint]</div>
             </div>
             <div class="mb-0">
                 @Html.LabelFor(m => m.ConfirmPassword, new { @class = "form-label" })
@@ -37,8 +46,18 @@
     </div>
 
     <div class="card mb-3">
-        <div class="card-header">Database</div>
+        <div class="card-header">@T[LocalizableStrings.Installation.Database]</div>
         <div class="card-body">
+            <div class="mb-3">
+                @Html.LabelFor(m => m.DatabaseProvider, new { @class = "form-label" })
+                @Html.DropDownListFor(m => m.DatabaseProvider, new[]
+                {
+                    new SelectListItem("SQL Server", DatabaseProviders.SqlServer, provider == DatabaseProviders.SqlServer),
+                    new SelectListItem("PostgreSQL", DatabaseProviders.Npgsql, provider == DatabaseProviders.Npgsql),
+                    new SelectListItem("SQLite", DatabaseProviders.Sqlite, provider == DatabaseProviders.Sqlite),
+                    new SelectListItem("MySQL", DatabaseProviders.MySql, provider == DatabaseProviders.MySql),
+                }, new { @class = "form-select", id = "database-provider", onchange = "onDatabaseProviderChange();" })
+            </div>
             <div class="mb-3">
                 <div class="form-check">
                     @Html.CheckBoxFor(m => m.EnterConnectionString, new { @class = "form-check-input", onclick = "onEnterConnectionStringClick(this);" })
@@ -52,34 +71,48 @@
                     @Html.TextBoxFor(m => m.ConnectionString, new { @class = "form-control" })
                 </div>
             </div>
-            <div id="database-server-group" class="mb-3" style="display:@(Model.EnterConnectionString ? "none" : "block")">
+            <div id="database-file-group" class="mb-3" style="display:@(!Model.EnterConnectionString && sqlite ? "block" : "none")">
+                @Html.LabelFor(m => m.DatabaseFile, new { @class = "form-label" })
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fa fa-file"></i></span>
+                    @Html.TextBoxFor(m => m.DatabaseFile, new { @class = "form-control" })
+                </div>
+            </div>
+            <div id="database-server-group" class="mb-3" style="display:@(!Model.EnterConnectionString && serverDatabase ? "block" : "none")">
                 @Html.LabelFor(m => m.DatabaseServer, new { @class = "form-label" })
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa fa-database"></i></span>
                     @Html.TextBoxFor(m => m.DatabaseServer, new { @class = "form-control" })
                 </div>
             </div>
-            <div id="database-name-group" class="mb-3" style="display:@(Model.EnterConnectionString ? "none" : "block")">
+            <div id="database-port-group" class="mb-3" style="display:@(!Model.EnterConnectionString && serverDatabase && !sqlServer ? "block" : "none")">
+                @Html.LabelFor(m => m.DatabasePort, new { @class = "form-label" })
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fa fa-plug"></i></span>
+                    @Html.TextBoxFor(m => m.DatabasePort, new { @class = "form-control" })
+                </div>
+            </div>
+            <div id="database-name-group" class="mb-3" style="display:@(!Model.EnterConnectionString && serverDatabase ? "block" : "none")">
                 @Html.LabelFor(m => m.DatabaseName, new { @class = "form-label" })
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa fa-database"></i></span>
                     @Html.TextBoxFor(m => m.DatabaseName, new { @class = "form-control" })
                 </div>
             </div>
-            <div class="mb-3">
+            <div id="windows-authentication-group" class="mb-3" style="display:@(!Model.EnterConnectionString && sqlServer ? "block" : "none")">
                 <div class="form-check">
                     @Html.CheckBoxFor(m => m.UseWindowsAuthentication, new { @class = "form-check-input", onclick = "onUseWindowsAuthenticationClick(this);" })
                     @Html.LabelFor(m => m.UseWindowsAuthentication, new { @class = "form-check-label" })
                 </div>
             </div>
-            <div id="database-username-group" class="mb-3" style="display:@(Model.UseWindowsAuthentication ? "none" : "block")">
+            <div id="database-username-group" class="mb-3" style="display:@(!Model.EnterConnectionString && serverDatabase && (!sqlServer || !Model.UseWindowsAuthentication) ? "block" : "none")">
                 @Html.LabelFor(m => m.DatabaseUsername, new { @class = "form-label" })
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa fa-user"></i></span>
                     @Html.TextBoxFor(m => m.DatabaseUsername, new { @class = "form-control" })
                 </div>
             </div>
-            <div id="database-password-group" class="mb-3" style="display:@(Model.UseWindowsAuthentication ? "none" : "block")">
+            <div id="database-password-group" class="mb-3" style="display:@(!Model.EnterConnectionString && serverDatabase && (!sqlServer || !Model.UseWindowsAuthentication) ? "block" : "none")">
                 @Html.LabelFor(m => m.DatabasePassword, new { @class = "form-label" })
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa fa-key"></i></span>
@@ -91,24 +124,62 @@
                     @Html.CheckBoxFor(m => m.CreateSampleData, new { @class = "form-check-input" })
                     @Html.LabelFor(m => m.CreateSampleData, new { @class = "form-check-label" })
                 </div>
-                <div class="form-text">Creates three fake sites (tenants) with their own host names and themes, each with pages, menus and content blocks, and a blog for two of them. Demo accounts such as owner@brewhouse.test and hello@pixelpine.test use the password Demo@12345. Leave this off for a real site.</div>
+                <div class="form-text">@T[LocalizableStrings.Installation.SampleDataHint]</div>
             </div>
-            <input type="submit" class="btn btn-secondary" value="Install Now" />
+            <input type="submit" class="btn btn-secondary" value="@T[LocalizableStrings.Installation.InstallNow]" />
         </div>
     </div>
 </form>
 
 @section Scripts {
     <script>
+        function currentProvider() {
+            return document.getElementById("database-provider").value;
+        }
+
+        function onDatabaseProviderChange() {
+            var provider = currentProvider();
+            if (provider === "Sqlite") {
+                document.getElementById("DatabaseServer").value = "";
+            } else if (provider === "SqlServer" && !document.getElementById("DatabaseServer").value) {
+                document.getElementById("DatabaseServer").value = ".";
+            } else if ((provider === "Npgsql" || provider === "MySql") && (!document.getElementById("DatabaseServer").value || document.getElementById("DatabaseServer").value === ".")) {
+                document.getElementById("DatabaseServer").value = "localhost";
+            }
+
+            var port = document.getElementById("DatabasePort");
+            if (provider === "Npgsql" && (!port.value || port.value === "0" || port.value === "3306")) {
+                port.value = "5432";
+            } else if (provider === "MySql" && (!port.value || port.value === "0" || port.value === "5432")) {
+                port.value = "3306";
+            }
+
+            refreshDatabaseFields();
+        }
+
         function onEnterConnectionStringClick(cb) {
-            document.getElementById("connection-string-group").style.display = cb.checked ? "block" : "none";
-            document.getElementById("database-server-group").style.display = cb.checked ? "none" : "block";
-            document.getElementById("database-name-group").style.display = cb.checked ? "none" : "block";
+            refreshDatabaseFields();
         }
 
         function onUseWindowsAuthenticationClick(cb) {
-            document.getElementById("database-username-group").style.display = cb.checked ? "none" : "block";
-            document.getElementById("database-password-group").style.display = cb.checked ? "none" : "block";
+            refreshDatabaseFields();
+        }
+
+        function refreshDatabaseFields() {
+            var entered = document.getElementById("EnterConnectionString").checked;
+            var provider = currentProvider();
+            var sqlite = provider === "Sqlite";
+            var sqlServer = provider === "SqlServer";
+            var windows = document.getElementById("UseWindowsAuthentication").checked;
+
+            document.getElementById("connection-string-group").style.display = entered ? "block" : "none";
+            document.getElementById("database-file-group").style.display = !entered && sqlite ? "block" : "none";
+            document.getElementById("database-server-group").style.display = !entered && !sqlite ? "block" : "none";
+            document.getElementById("database-port-group").style.display = !entered && !sqlite && !sqlServer ? "block" : "none";
+            document.getElementById("database-name-group").style.display = !entered && !sqlite ? "block" : "none";
+            document.getElementById("windows-authentication-group").style.display = !entered && sqlServer ? "block" : "none";
+            document.getElementById("database-username-group").style.display = !entered && !sqlite && (!sqlServer || !windows) ? "block" : "none";
+            document.getElementById("database-password-group").style.display = !entered && !sqlite && (!sqlServer || !windows) ? "block" : "none";
         }
     </script>
 }

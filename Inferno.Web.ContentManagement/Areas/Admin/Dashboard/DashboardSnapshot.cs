@@ -311,7 +311,7 @@ public static class DashboardSnapshotBuilder
             pageEdits.Add(latest.DateModifiedUtc);
             recent.Add(new RecentItem(
                 TitleOf(latest, page.Name),
-                "Page",
+                Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.PageKind),
                 DashboardLinks.Page(latest.Id),
                 latest.DateModifiedUtc,
                 null));
@@ -327,17 +327,17 @@ public static class DashboardSnapshotBuilder
             }
             else
             {
-                attention.Add((4, new AttentionItem(title, "Switched off", href)));
+                attention.Add((4, new AttentionItem(title, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.SwitchedOff), href)));
             }
 
             if (string.IsNullOrWhiteSpace(StandardPageContent.Parse(published.Fields).MetaDescription))
             {
-                attention.Add((1, new AttentionItem(title, "Missing meta description", href)));
+                attention.Add((1, new AttentionItem(title, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.MissingMetaDescription), href)));
             }
 
             if (draft is not null && draft.DateModifiedUtc > published.DateModifiedUtc)
             {
-                attention.Add((0, new AttentionItem(title, "Has unpublished changes", DashboardLinks.Page(draft.Id))));
+                attention.Add((0, new AttentionItem(title, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.HasUnpublishedChanges), DashboardLinks.Page(draft.Id))));
             }
 
             return;
@@ -349,7 +349,7 @@ public static class DashboardSnapshotBuilder
             if (draft.DateModifiedUtc < now.AddDays(-StaleDraftDays))
             {
                 int days = (int)(now - draft.DateModifiedUtc).TotalDays;
-                attention.Add((0, new AttentionItem(TitleOf(draft, page.Name), $"Draft not updated for {days} days", DashboardLinks.Page(draft.Id))));
+                attention.Add((0, new AttentionItem(TitleOf(draft, page.Name), Inferno.Web.Localization.LocalText.Format(InfernoCmsLocalizableStrings.Dashboard.DraftStaleFormat, days), DashboardLinks.Page(draft.Id))));
             }
 
             return;
@@ -374,7 +374,7 @@ public static class DashboardSnapshotBuilder
     {
         string href = DashboardLinks.Post(post.Id);
         postEdits.Add(post.UpdatedAt);
-        recent.Add(new RecentItem(post.Title, "Post", href, post.UpdatedAt, post.AuthorName));
+        recent.Add(new RecentItem(post.Title, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.PostKind), href, post.UpdatedAt, post.AuthorName));
 
         if (post.IsDraft)
         {
@@ -382,7 +382,7 @@ public static class DashboardSnapshotBuilder
             if (post.UpdatedAt < now.AddDays(-StaleDraftDays))
             {
                 int days = (int)(now - post.UpdatedAt).TotalDays;
-                attention.Add((0, new AttentionItem(post.Title, $"Draft not updated for {days} days", href)));
+                attention.Add((0, new AttentionItem(post.Title, Inferno.Web.Localization.LocalText.Format(InfernoCmsLocalizableStrings.Dashboard.DraftStaleFormat, days), href)));
             }
 
             return;
@@ -400,17 +400,17 @@ public static class DashboardSnapshotBuilder
 
         if (string.IsNullOrWhiteSpace(post.MetaDescription))
         {
-            attention.Add((1, new AttentionItem(post.Title, "Missing meta description", href)));
+            attention.Add((1, new AttentionItem(post.Title, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.MissingMetaDescription), href)));
         }
 
         if (string.IsNullOrWhiteSpace(post.MetaTitle))
         {
-            attention.Add((2, new AttentionItem(post.Title, "Missing SEO title", href)));
+            attention.Add((2, new AttentionItem(post.Title, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.MissingSeoTitle), href)));
         }
 
         if (!string.IsNullOrWhiteSpace(post.CoverImageUrl) && string.IsNullOrWhiteSpace(post.CoverImageAlt))
         {
-            attention.Add((3, new AttentionItem(post.Title, "Cover image has no alt text", href)));
+            attention.Add((3, new AttentionItem(post.Title, Inferno.Web.Localization.LocalText.Get(InfernoCmsLocalizableStrings.Dashboard.CoverImageAlt), href)));
         }
     }
 
