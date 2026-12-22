@@ -143,6 +143,7 @@ services.ConfigureApplicationCookie(options =>
 });
 
 services.AddInfernoIdentity().AddDefaultUI();
+services.AddTransient<IAccountMailer, AccountMailer>();
 services.Replace(ServiceDescriptor.Transient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, SmtpIdentityEmailSender>());
 services.AddTransient<Inferno.Identity.Services.IEmailSender, SmtpInfernoIdentityEmailSender>();
 services.AddSingleton<IAuthProviderService>(new AuthProviderService(AuthProvider.Identity, null));

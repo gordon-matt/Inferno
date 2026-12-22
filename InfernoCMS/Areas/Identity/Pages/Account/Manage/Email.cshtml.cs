@@ -2,9 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
+using InfernoCMS.Infrastructure;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Inferno.Identity;
@@ -18,7 +17,7 @@ public class EmailModel : PageModel
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
-    private readonly IEmailSender _emailSender;
+    private readonly IAccountMailer _accountMailer;
 
     /// <summary>Creates the page with the account services.</summary>
     /// <param name="userManager">Loads the email and creates change and confirmation tokens.</param>
@@ -27,11 +26,11 @@ public class EmailModel : PageModel
     public EmailModel(
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager,
-        IEmailSender emailSender)
+        IAccountMailer accountMailer)
     {
         _userManager = userManager;
         _signInManager = signInManager;
-        _emailSender = emailSender;
+        _accountMailer = accountMailer;
     }
 
     /// <summary>The email address currently stored on the account.</summary>
@@ -112,10 +111,7 @@ public class EmailModel : PageModel
                 pageHandler: null,
                 values: new { area = "Identity", userId, email = Input.NewEmail, code },
                 protocol: Request.Scheme);
-            await _emailSender.SendEmailAsync(
-                Input.NewEmail,
-                "Confirm your email",
-                $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+            await _accountMailer.SendConfirmEmailAsync(Input.NewEmail, callbackUrl);
 
             StatusMessage = "Confirmation link to change email sent. Please check your email.";
             return RedirectToPage();
@@ -150,10 +146,7 @@ public class EmailModel : PageModel
             pageHandler: null,
             values: new { area = "Identity", userId, code },
             protocol: Request.Scheme);
-        await _emailSender.SendEmailAsync(
-            email,
-            "Confirm your email",
-            $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+        await _accountMailer.SendConfirmEmailAsync(email, callbackUrl);
 
         StatusMessage = "Verification email sent. Please check your email.";
         return RedirectToPage();

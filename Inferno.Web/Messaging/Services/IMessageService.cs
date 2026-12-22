@@ -1,9 +1,12 @@
 using System.Net.Mail;
 using System.Text;
+using Ardalis.Result;
 using Extenso.Data.Entity;
 using Inferno.Caching;
 using Inferno.Data.Services;
 using Inferno.Web.Messaging.Entities;
+using Heroicsoft.NetForge.Results;
+using Microsoft.Extensions.Logging;
 
 namespace Inferno.Web.Messaging.Services;
 
@@ -36,8 +39,8 @@ public interface IMessageService : IGenericDataService<QueuedEmail>
     /// <param name="tokens">Values substituted into the subject and body.</param>
     /// <param name="toEmailAddress">The recipient address.</param>
     /// <param name="toName">The recipient display name. <see langword="null"/> is stored as empty.</param>
-    /// <returns>The queued row id, or <see cref="Guid.Empty"/> when the template is missing, disabled, or has no matching version.</returns>
-    Guid SendEmailMessage(
+    /// <returns>The queued row id, or a failed result when the template cannot be sent.</returns>
+    Result<Guid> SendEmailMessage(
         int tenantId,
         string templateName,
         string cultureCode,
@@ -49,31 +52,23 @@ public interface IMessageService : IGenericDataService<QueuedEmail>
 /// <inheritdoc cref="IMessageService" />
 public class MessageService : GenericDataService<QueuedEmail>, IMessageService, IQueuedMessageProvider
 {
-    private readonly IMessageTemplateService messageTemplateService;
-    private readonly IMessageTemplateVersionService messageTemplateVersionService;
-    private readonly ITokenizer tokenizer;
-    private readonly IEnumerable<IMessageTemplateRenderer> templateRenderers;
+    private readonly IMessageTemplateRendererService templateRenderer;
+    private readonly ILogger<MessageService> logger;
 
     /// <summary>Creates the service.</summary>
     /// <param name="cacheManager">Passed to the data service.</param>
     /// <param name="queuedEmailRepository">The queue table.</param>
-    /// <param name="messageTemplateService">Finds the template by tenant and name.</param>
-    /// <param name="messageTemplateVersionService">Finds the culture version.</param>
-    /// <param name="tokenizer">Fills Liquid tokens.</param>
-    /// <param name="templateRenderers">Asked, in order, to turn the stored body into HTML.</param>
+    /// <param name="templateRenderer">Loads the template, checks its tokens, and fills the subject and body.</param>
+    /// <param name="logger">Records a template that could not be queued.</param>
     public MessageService(
         ICacheManager cacheManager,
         IRepository<QueuedEmail> queuedEmailRepository,
-        IMessageTemplateService messageTemplateService,
-        IMessageTemplateVersionService messageTemplateVersionService,
-        ITokenizer tokenizer,
-        IEnumerable<IMessageTemplateRenderer> templateRenderers)
+        IMessageTemplateRendererService templateRenderer,
+        ILogger<MessageService> logger)
         : base(cacheManager, queuedEmailRepository)
     {
-        this.messageTemplateService = messageTemplateService;
-        this.messageTemplateVersionService = messageTemplateVersionService;
-        this.tokenizer = tokenizer;
-        this.templateRenderers = templateRenderers;
+        this.templateRenderer = templateRenderer;
+        this.logger = logger;
     }
 
     /// <inheritdoc />
@@ -113,7 +108,7 @@ public class MessageService : GenericDataService<QueuedEmail>, IMessageService, 
     }
 
     /// <inheritdoc />
-    public Guid SendEmailMessage(
+    public Result<Guid> SendEmailMessage(
         int tenantId,
         string templateName,
         string cultureCode,
@@ -121,32 +116,20 @@ public class MessageService : GenericDataService<QueuedEmail>, IMessageService, 
         string toEmailAddress,
         string toName = null)
     {
-        var template = messageTemplateService.Find(tenantId, templateName);
-        if (template == null || !template.Enabled)
+        var rendered = templateRenderer.Render(tenantId, templateName, cultureCode, tokens);
+        if (!rendered.IsSuccess)
         {
-            return Guid.Empty;
+            logger.LogWarning(
+                "Message template {TemplateName} was not queued for tenant {TenantId}: {Reason}",
+                templateName,
+                tenantId,
+                rendered.GetDisplayMessage());
+            return rendered.Status == ResultStatus.NotFound
+                ? Result<Guid>.NotFound(rendered.Errors.ToArray())
+                : Result<Guid>.Invalid(rendered.ValidationErrors);
         }
 
-        var version = messageTemplateVersionService.FindOne(template.Id, cultureCode);
-        if (version == null)
-        {
-            return Guid.Empty;
-        }
-
-        string subject = tokenizer.Replace(version.Subject, tokens, htmlEncode: false);
-        string bodySource = version.Data ?? string.Empty;
-        foreach (var renderer in templateRenderers)
-        {
-            string rendered = renderer.ToHtml(bodySource, version.Subject);
-            if (rendered != null)
-            {
-                bodySource = rendered;
-                break;
-            }
-        }
-
-        string body = tokenizer.Replace(bodySource, tokens, htmlEncode: true);
-        return SendEmailMessage(tenantId, subject, body, toEmailAddress, toName);
+        return Result.Success(SendEmailMessage(tenantId, rendered.Value.Subject, rendered.Value.Body, toEmailAddress, toName));
     }
 
     /// <inheritdoc />

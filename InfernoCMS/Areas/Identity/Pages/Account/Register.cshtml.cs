@@ -2,10 +2,9 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
+using InfernoCMS.Infrastructure;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Inferno.Identity;
@@ -22,7 +21,7 @@ public class RegisterModel : PageModel
     private readonly IUserStore<ApplicationUser> _userStore;
     private readonly IUserEmailStore<ApplicationUser> _emailStore;
     private readonly ILogger<RegisterModel> _logger;
-    private readonly IEmailSender _emailSender;
+    private readonly IAccountMailer _accountMailer;
     private readonly Inferno.Web.Configuration.SiteSettings _siteSettings;
 
     /// <summary>Creates the page with the account services.</summary>
@@ -38,7 +37,7 @@ public class RegisterModel : PageModel
         IUserStore<ApplicationUser> userStore,
         SignInManager<ApplicationUser> signInManager,
         ILogger<RegisterModel> logger,
-        IEmailSender emailSender,
+        IAccountMailer accountMailer,
         Inferno.Web.Configuration.SiteSettings siteSettings)
     {
         _siteSettings = siteSettings;
@@ -47,7 +46,7 @@ public class RegisterModel : PageModel
         _emailStore = GetEmailStore();
         _signInManager = signInManager;
         _logger = logger;
-        _emailSender = emailSender;
+        _accountMailer = accountMailer;
     }
 
     /// <summary>The email and password posted by the form.</summary>
@@ -135,8 +134,7 @@ public class RegisterModel : PageModel
                     values: new { area = "Identity", userId, code, returnUrl },
                     protocol: Request.Scheme);
 
-                await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
-                    $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                await _accountMailer.SendConfirmEmailAsync(Input.Email, callbackUrl);
 
                 if (_userManager.Options.SignIn.RequireConfirmedAccount)
                 {

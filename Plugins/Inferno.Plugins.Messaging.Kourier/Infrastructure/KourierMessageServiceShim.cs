@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Net.Mail;
 using System.Text;
+using Ardalis.Result;
+using Heroicsoft.NetForge.Results;
 using Inferno.Caching;
 using Inferno.Data.Services;
 using Inferno.Web.Messaging;
@@ -64,7 +66,7 @@ public sealed class KourierMessageServiceShim(
     }
 
     /// <inheritdoc />
-    public Guid SendEmailMessage(
+    public Result<Guid> SendEmailMessage(
         int tenantId,
         string templateName,
         string cultureCode,
@@ -74,7 +76,7 @@ public sealed class KourierMessageServiceShim(
     {
         var model = tokens?
             .Where(token => !string.IsNullOrWhiteSpace(token.Key))
-            .ToDictionary(token => ToSnakeCase(token.Key), token => (object?)token.Value, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(token => ToSnakeCase(MessageTemplateTokens.VariableName(token.Key) ?? token.Key), token => (object?)token.Value, StringComparer.OrdinalIgnoreCase)
             ?? new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
 
         var result = email.SendTemplateAsync(
@@ -87,7 +89,9 @@ public sealed class KourierMessageServiceShim(
                 Culture = string.IsNullOrWhiteSpace(cultureCode) ? null : cultureCode,
             }).GetAwaiter().GetResult();
 
-        return result.IsSuccess ? result.Value : Guid.Empty;
+        return result.IsSuccess
+            ? Result.Success(result.Value)
+            : Result<Guid>.Error(result.GetDisplayMessage() ?? $"The message template '{templateName}' could not be sent.");
     }
 
     /// <inheritdoc />

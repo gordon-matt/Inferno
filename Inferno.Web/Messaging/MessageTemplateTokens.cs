@@ -43,6 +43,67 @@ public static class MessageTemplateTokens
     public static string Write(IReadOnlyList<string> tokens) =>
         JsonSerializer.Serialize(tokens ?? [], JsonOptions);
 
+    /// <summary>The Liquid variable names declared on a template, such as <c>FirstName</c> for <c>{{ FirstName }}</c>.</summary>
+    /// <param name="json">The stored token JSON.</param>
+    /// <returns>The distinct variable names, in the stored order.</returns>
+    public static IReadOnlyList<string> Names(string json)
+    {
+        var names = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (string token in Read(json))
+        {
+            string name = VariableName(token);
+            if (name is not null && seen.Add(name))
+            {
+                names.Add(name);
+            }
+        }
+
+        return names;
+    }
+
+    /// <summary>
+    /// The declared token names that <paramref name="supplied"/> does not include.
+    /// An empty declared list requires nothing. A supplied token with an empty value still counts as supplied.
+    /// </summary>
+    /// <param name="declaredJson">The template's stored token JSON.</param>
+    /// <param name="supplied">The values the sender passed.</param>
+    /// <returns>The missing names.</returns>
+    public static IReadOnlyList<string> Missing(string declaredJson, IEnumerable<Token> supplied)
+    {
+        var provided = new HashSet<string>(StringComparer.Ordinal);
+        foreach (Token token in supplied ?? [])
+        {
+            string name = VariableName(token?.Key);
+            if (name is not null)
+            {
+                provided.Add(name);
+            }
+        }
+
+        return Names(declaredJson).Where(name => !provided.Contains(name)).ToList();
+    }
+
+    /// <summary>The Liquid variable a token fills. <c>{{ FirstName }}</c> and <c>FirstName</c> both mean <c>FirstName</c>.</summary>
+    /// <param name="key">The token key or tag.</param>
+    /// <returns>The variable name, or <see langword="null"/> when <paramref name="key"/> is not a Liquid identifier.</returns>
+    public static string VariableName(string key)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            return null;
+        }
+
+        string trimmed = key.Trim();
+        if (trimmed.StartsWith("{{", StringComparison.Ordinal) && trimmed.EndsWith("}}", StringComparison.Ordinal))
+        {
+            trimmed = trimmed[2..^2].Trim();
+        }
+
+        int length = IdentifierLength(trimmed);
+        return length == 0 ? null : trimmed[..length];
+    }
+
     /// <summary>
     /// Trims each token, drops blanks, and stores a bare name or a <c>{{ }}</c> tag as <c>{{ name }}</c>.
     /// A filter after the name, such as <c>{{ FirstName | upcase }}</c>, is kept inside the tag.

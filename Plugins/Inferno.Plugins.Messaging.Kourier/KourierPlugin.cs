@@ -74,7 +74,8 @@ public sealed class KourierPlugin : PluginBase, IWebPlugin
         }
 
         services.AddKourierPageKrafter(addPageKrafter: false);
-        services.AddKourierIdentity<ApplicationUser>();
+        // Identity mail goes through Inferno templates and IEmailSender, which this plugin already replaces.
+        services.AddKourierIdentity<ApplicationUser>(options => options.ReplaceEmailSender = false);
         services.Replace(ServiceDescriptor.Scoped<IKourierUserDirectory, InfernoKourierUserDirectory>());
         services.AddKourierTemplate<NewsletterEmailModel>(NewsletterEmailConsumer.SubscribedTemplate, definition =>
         {

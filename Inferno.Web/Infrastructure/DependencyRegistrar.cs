@@ -45,6 +45,8 @@ public class DependencyRegistrar : IDependencyRegistrar, IAutofacDependencyRegis
         builder.Register<Messaging.ITokenizer, Messaging.Tokenizer>(ServiceLifetime.Singleton);
         builder.Register<Messaging.Services.IMessageTemplateService, Messaging.Services.MessageTemplateService>(ServiceLifetime.Transient);
         builder.Register<Messaging.Services.IMessageTemplateVersionService, Messaging.Services.MessageTemplateVersionService>(ServiceLifetime.Transient);
+        builder.Register<Messaging.Services.IMessageTemplateRendererService, Messaging.Services.MessageTemplateRenderer>(ServiceLifetime.Transient);
+        builder.Register<Messaging.Services.ITemplateEmailSender, Messaging.Services.TemplateEmailSender>(ServiceLifetime.Transient);
         builder.Register<Messaging.Services.IMessageService, Messaging.Services.MessageService>(ServiceLifetime.Transient);
         builder.Register<Messaging.IQueuedMessageProvider, Messaging.Services.MessageService>(ServiceLifetime.Transient);
         builder.Register<ITask, Messaging.ProcessQueuedMailTask>(ServiceLifetime.Singleton);

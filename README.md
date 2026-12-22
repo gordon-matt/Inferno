@@ -128,6 +128,37 @@ Almost everything in Inferno is a separate module, and the core knows very littl
 - Add another tenant under **Configuration > Tenants**, with the host names it should answer to.
 - Install plugins under **Configuration > Plugins**.
 
+## Sending template mail
+
+Create a template under **Messaging > Message templates**, list the tokens it uses, and enable it.
+Queue mail from code with `IMessageService`. The template name must match the admin list exactly.
+Token keys must match the names on that template, such as `FirstName` for `{{ FirstName }}`.
+A missing, disabled, or incomplete template returns a failed result and is written to the log.
+The message stays in the queue until the queued-mail task sends it.
+
+```csharp
+var sent = messages.SendEmailMessage(
+    tenantId,
+    "Welcome",
+    cultureCode,
+    [
+        new Token("FirstName", firstName),
+        new Token("SiteName", siteName),
+    ],
+    email,
+    firstName);
+
+if (!sent.IsSuccess)
+{
+    // sent.GetDisplayMessage() explains why nothing was queued.
+}
+```
+
+Account confirmation and password-reset mail use the same templates and are sent
+immediately through `IEmailSender`. Form-block mail also goes through `IEmailSender`.
+A mail plugin that replaces `IMessageService` and `IEmailSender` receives newsletter,
+account, form, and custom mail.
+
 ## Support
 
 If you find this project useful, consider supporting its development.

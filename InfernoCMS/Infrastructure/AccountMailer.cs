@@ -1,0 +1,63 @@
+using Ardalis.Result;
+using Heroicsoft.NetForge.Results;
+using Inferno.Web;
+using Inferno.Web.Messaging;
+using Inferno.Web.Messaging.Services;
+
+namespace InfernoCMS.Infrastructure;
+
+/// <summary>Sends Identity confirmation and password-reset mail from the site's message templates.</summary>
+public interface IAccountMailer
+{
+    /// <summary>Sends <see cref="SystemMessageTemplates.ConfirmEmail"/>.</summary>
+    Task<Result> SendConfirmEmailAsync(string email, string link);
+
+    /// <summary>Sends <see cref="SystemMessageTemplates.ResetPassword"/>.</summary>
+    Task<Result> SendResetPasswordAsync(string email, string link);
+}
+
+/// <inheritdoc cref="IAccountMailer" />
+public sealed class AccountMailer(
+    ITemplateEmailSender templates,
+    IWorkContext workContext,
+    ILogger<AccountMailer> logger) : IAccountMailer
+{
+    /// <inheritdoc />
+    public Task<Result> SendConfirmEmailAsync(string email, string link) =>
+        Task.FromResult(Send(SystemMessageTemplates.ConfirmEmail, email, link));
+
+    /// <inheritdoc />
+    public Task<Result> SendResetPasswordAsync(string email, string link) =>
+        Task.FromResult(Send(SystemMessageTemplates.ResetPassword, email, link));
+
+    private Result Send(string templateName, string email, string link)
+    {
+        var tenant = workContext.CurrentTenant;
+        if (tenant is null)
+        {
+            logger.LogWarning("Account mail {TemplateName} was not sent because no tenant is current", templateName);
+            return Result.Error("The current tenant could not be resolved.");
+        }
+
+        var result = templates.Send(
+            tenant.Id,
+            templateName,
+            workContext.CurrentCultureCode,
+            [
+                new Token("Email", email),
+                new Token("Link", link, htmlEncoded: false),
+            ],
+            email);
+
+        if (!result.IsSuccess)
+        {
+            logger.LogWarning(
+                "Account mail {TemplateName} was not sent to {Email}: {Reason}",
+                templateName,
+                email,
+                result.GetDisplayMessage());
+        }
+
+        return result;
+    }
+}

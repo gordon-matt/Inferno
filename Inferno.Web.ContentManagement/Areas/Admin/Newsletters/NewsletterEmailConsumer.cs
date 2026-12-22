@@ -1,10 +1,12 @@
 using Dependo;
+using Heroicsoft.NetForge.Results;
 using Inferno.Web.ContentManagement.Areas.Admin.Messaging;
 using Inferno.Web.ContentManagement.Areas.Admin.Newsletters.Events;
 using Inferno.Web.Events;
 using Inferno.Web.Messaging;
 using Inferno.Web.Messaging.Entities;
 using Inferno.Web.Messaging.Services;
+using Microsoft.Extensions.Logging;
 
 namespace Inferno.Web.ContentManagement.Areas.Admin.Newsletters;
 
@@ -24,14 +26,17 @@ public class NewsletterEmailConsumer :
 
     private readonly IMessageService messageService;
     private readonly IWorkContext workContext;
+    private readonly ILogger<NewsletterEmailConsumer> logger;
 
     /// <summary>Stores the message service and the work context.</summary>
     /// <param name="messageService">Sends the email.</param>
     /// <param name="workContext">Supplies the current tenant and culture. A missing tenant skips the send.</param>
-    public NewsletterEmailConsumer(IMessageService messageService, IWorkContext workContext)
+    /// <param name="logger">Records a template that could not be queued.</param>
+    public NewsletterEmailConsumer(IMessageService messageService, IWorkContext workContext, ILogger<NewsletterEmailConsumer> logger)
     {
         this.messageService = messageService;
         this.workContext = workContext;
+        this.logger = logger;
     }
 
     /// <summary>Sends <see cref="SubscribedTemplate"/>, including <see cref="NewsletterSubscribedEvent.Password"/> as a token.</summary>
@@ -68,13 +73,21 @@ public class NewsletterEmailConsumer :
             EnsureTemplate(tenantId, UnsubscribedTemplate, "You have unsubscribed", MessageTemplateDocuments.Email("<p>{{ UserName }}, you have been removed from the mailing list.</p>"));
         }
 
-        messageService.SendEmailMessage(
+        var sent = messageService.SendEmailMessage(
             workContext.CurrentTenant.Id,
             templateName,
             workContext.CurrentCultureCode,
             tokens,
             user.Email,
             user.UserName);
+        if (!sent.IsSuccess)
+        {
+            logger.LogWarning(
+                "Newsletter template {TemplateName} was not queued for {Email}: {Reason}",
+                templateName,
+                user.Email,
+                sent.GetDisplayMessage());
+        }
     }
 
     private static readonly string[] NewsletterTokenList = ["{{ UserName }}", "{{ Email }}", "{{ Password }}"];
