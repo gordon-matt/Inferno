@@ -1,4 +1,4 @@
-﻿using Localize;
+using Localize;
 
 namespace InfernoCMS.Infrastructure;
 
@@ -156,6 +156,8 @@ public class LanguagePackInvariant : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "Port" },
         { LocalizableStrings.Installation.DatabaseProvider, "Database Provider" },
         { LocalizableStrings.Installation.DatabaseServer, "Database Server" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "Database Username" },
         { LocalizableStrings.Installation.EnterConnectionString, "Enter Connection String" },
         { LocalizableStrings.Installation.InstallNow, "Install Now" },

@@ -121,13 +121,14 @@ public class InstallationController : Controller
 
         try
         {
-            await using var context = InfernoCmsDatabase.CreateContext(provider, connectionString);
+            await using var context = InfernoCmsDatabase.CreateContext(provider, connectionString, model.DatabaseServerVersion);
             await context.Database.MigrateAsync();
 
             var settings = new DataSettings
             {
                 ProviderName = provider,
                 ConnectionString = connectionString,
+                MySqlServerVersion = provider == DatabaseProviders.MySql ? model.DatabaseServerVersion?.Trim() : null,
                 AdminEmail = model.AdminEmail,
                 AdminPassword = model.AdminPassword,
                 DefaultLanguage = string.IsNullOrWhiteSpace(model.DefaultLanguage) ? "en-US" : model.DefaultLanguage,

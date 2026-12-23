@@ -47,6 +47,13 @@ public class InstallationModel
     [LocalizedDisplayName(LocalizableStrings.Installation.DatabasePort)]
     public int DatabasePort { get; set; }
 
+    /// <summary>
+    /// Optional MySQL or MariaDB version. Blank uses the latest supported MySQL version.
+    /// <c>mariadb</c> selects the latest supported MariaDB version.
+    /// </summary>
+    [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseServerVersion)]
+    public string DatabaseServerVersion { get; set; }
+
     /// <summary>The database name. Defaults to Inferno.</summary>
     [LocalizedDisplayName(LocalizableStrings.Installation.DatabaseName)]
     public string DatabaseName { get; set; } = "Inferno";

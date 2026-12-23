@@ -152,6 +152,8 @@ public sealed class LanguagePackRu : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "Порт" },
         { LocalizableStrings.Installation.DatabaseProvider, "Поставщик базы данных" },
         { LocalizableStrings.Installation.DatabaseServer, "Сервер базы данных" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "Имя пользователя базы данных" },
         { LocalizableStrings.Installation.EnterConnectionString, "Введите строку подключения" },
         { LocalizableStrings.Installation.InstallNow, "Установить сейчас" },

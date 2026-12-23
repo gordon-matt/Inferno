@@ -19,6 +19,7 @@ Shared coding conventions live in Blueprint/.cursor/rules/conventions.mdc (absol
 | Extenso.Core | NuGet PackageReference | Extenso.Core 10.0.1 | `D:\Source\GitHub\Libraries\Extenso` (`..\..\Libraries\Extenso`) |
 | Extenso.Data.Entity | NuGet PackageReference | Extenso.Data.Entity 10.1.1 | `D:\Source\GitHub\Libraries\Extenso` (`..\..\Libraries\Extenso`) |
 | Heroicsoft.NetForge.Components | ProjectReference (from Inferno.Web; also brings in Heroicsoft.NetForge.Results) | n/a | `D:\Source\GitHub\Libraries\Heroicsoft.NetForge` (`..\..\Libraries\Heroicsoft.NetForge`) |
+| Heroicsoft.NetForge.Data.MySql | ProjectReference (from InfernoCMS.Data.MySql; package not published yet) | n/a | `D:\Source\GitHub\Libraries\Heroicsoft.NetForge` (`..\..\Libraries\Heroicsoft.NetForge`) |
 | Flatmate | ProjectReference | n/a | `D:\Source\GitHub\Libraries\Flatmate` (`..\..\Libraries\Flatmate`) |
 | IdentityNexus | ProjectReference | n/a | `D:\Source\GitHub\Libraries\IdentityNexus` (`..\..\Libraries\IdentityNexus`) |
 | Kameleon | ProjectReference (not published to NuGet yet) | n/a | `D:\Source\GitHub\Libraries\Kameleon` (`..\..\Libraries\Kameleon`) |

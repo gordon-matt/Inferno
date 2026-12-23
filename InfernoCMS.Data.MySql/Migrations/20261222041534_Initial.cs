@@ -1,6 +1,6 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
-using MySql.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
@@ -16,7 +16,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 name: "inferno");
 
             migrationBuilder.AlterDatabase()
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "AspNetRoles",
@@ -32,7 +32,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_AspNetRoles", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "ContentBlocks",
@@ -54,7 +54,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_ContentBlocks", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "MenuItems",
@@ -77,7 +77,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_MenuItems", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Menus",
@@ -93,7 +93,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_Menus", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "MessageTemplates",
@@ -101,7 +101,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     Name = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false),
                     Tokens = table.Column<string>(type: "longtext", nullable: true),
                     OwnerId = table.Column<Guid>(type: "char(36)", nullable: true),
@@ -112,7 +112,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_MessageTemplates", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Pages",
@@ -132,7 +132,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_Pages", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "QueuedEmails",
@@ -156,7 +156,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_QueuedEmails", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Settings",
@@ -173,7 +173,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_Settings", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "SitemapConfig",
@@ -181,7 +181,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     PageId = table.Column<Guid>(type: "char(36)", nullable: false),
                     ChangeFrequency = table.Column<byte>(type: "tinyint unsigned", nullable: false),
                     Priority = table.Column<float>(type: "float", nullable: false),
@@ -191,7 +191,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_SitemapConfig", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Tenants",
@@ -199,7 +199,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     Name = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false),
                     Url = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false),
                     SslEnabled = table.Column<bool>(type: "tinyint(1)", nullable: false),
@@ -210,14 +210,14 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_Tenants", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "UserProfiles",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     UserId = table.Column<string>(type: "varchar(128)", unicode: false, maxLength: 128, nullable: false),
                     Key = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false),
                     Value = table.Column<string>(type: "longtext", nullable: false),
@@ -227,7 +227,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_UserProfiles", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "Zones",
@@ -242,14 +242,14 @@ namespace InfernoCMS.Data.MySql.Migrations
                 {
                     table.PrimaryKey("PK_Zones", x => x.Id);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "AspNetRoleClaims",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     RoleId = table.Column<string>(type: "varchar(255)", nullable: false),
                     ClaimType = table.Column<string>(type: "longtext", nullable: true),
                     ClaimValue = table.Column<string>(type: "longtext", nullable: true)
@@ -264,7 +264,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "AspNetUsers",
@@ -297,7 +297,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                         principalTable: "AspNetRoles",
                         principalColumn: "Id");
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "MessageTemplateVersions",
@@ -305,7 +305,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     MessageTemplateId = table.Column<int>(type: "int", nullable: false),
                     CultureCode = table.Column<string>(type: "varchar(10)", unicode: false, maxLength: 10, nullable: true),
                     Subject = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false),
@@ -324,7 +324,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "PageVersions",
@@ -353,14 +353,14 @@ namespace InfernoCMS.Data.MySql.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "AspNetUserClaims",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     UserId = table.Column<string>(type: "varchar(255)", nullable: false),
                     ClaimType = table.Column<string>(type: "longtext", nullable: true),
                     ClaimValue = table.Column<string>(type: "longtext", nullable: true)
@@ -375,7 +375,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "AspNetUserLogins",
@@ -396,7 +396,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "AspNetUserRoles",
@@ -421,7 +421,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "AspNetUserTokens",
@@ -442,7 +442,7 @@ namespace InfernoCMS.Data.MySql.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
-                .Annotation("MySQL:Charset", "utf8mb4");
+                .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",

@@ -12,6 +12,12 @@ public class DataSettings
     /// <summary>The database connection string. Empty means the site is not installed.</summary>
     public string ConnectionString { get; set; }
 
+    /// <summary>
+    /// Optional MySQL or MariaDB version. Blank uses the latest supported MySQL version.
+    /// <c>mariadb</c> selects the latest supported MariaDB version. A value such as <c>10.11.6-mariadb</c> pins that server.
+    /// </summary>
+    public string MySqlServerVersion { get; set; }
+
     /// <summary>The email used to create the first administrator when membership is empty.</summary>
     public string AdminEmail { get; set; }
 

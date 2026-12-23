@@ -152,6 +152,8 @@ public sealed class LanguagePackVi : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "Cổng" },
         { LocalizableStrings.Installation.DatabaseProvider, "Nhà cung cấp cơ sở dữ liệu" },
         { LocalizableStrings.Installation.DatabaseServer, "Máy chủ cơ sở dữ liệu" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "Tên người dùng cơ sở dữ liệu" },
         { LocalizableStrings.Installation.EnterConnectionString, "Nhập chuỗi kết nối" },
         { LocalizableStrings.Installation.InstallNow, "Cài đặt ngay" },

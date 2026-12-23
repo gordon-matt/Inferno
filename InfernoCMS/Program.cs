@@ -118,6 +118,16 @@ string connectionString = databaseInstalled ? installedSettings.ConnectionString
 string databaseProvider = EF.IsDesignTime
     ? DatabaseProviders.Resolve(Environment.GetEnvironmentVariable("INFERNO_EF_PROVIDER"))
     : DatabaseProviders.Resolve(installedSettings.ProviderName);
+// Installation stores the MySQL/MariaDB version. Design-time tools read Database__ServerVersion.
+string mySqlServerVersion = EF.IsDesignTime
+    ? Environment.GetEnvironmentVariable("Database__ServerVersion")
+    : installedSettings.MySqlServerVersion;
+if (!string.IsNullOrWhiteSpace(mySqlServerVersion)
+    && string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("Database__ServerVersion")))
+{
+    // Published library packages still take only a connection string. They read this variable once updated.
+    Environment.SetEnvironmentVariable("Database__ServerVersion", mySqlServerVersion.Trim());
+}
 
 if (databaseInstalled || EF.IsDesignTime)
 {
@@ -126,7 +136,8 @@ if (databaseInstalled || EF.IsDesignTime)
         databaseProvider,
         EF.IsDesignTime || string.IsNullOrWhiteSpace(connectionString)
             ? InfernoCmsDatabase.DesignTimeConnectionString(databaseProvider)
-            : connectionString);
+            : connectionString,
+        mySqlServerVersion);
 }
 else
 {

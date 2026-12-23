@@ -159,6 +159,8 @@ public static class LocalizableStrings
         public const string DatabasePort = "App/Installation.DatabasePort";
         public const string DatabaseProvider = "App/Installation.DatabaseProvider";
         public const string DatabaseServer = "App/Installation.DatabaseServer";
+        public const string DatabaseServerVersion = "App/Installation.DatabaseServerVersion";
+        public const string DatabaseServerVersionHint = "App/Installation.DatabaseServerVersionHint";
         public const string DatabaseUsername = "App/Installation.DatabaseUsername";
         public const string EnterConnectionString = "App/Installation.EnterConnectionString";
         public const string InstallNow = "App/Installation.InstallNow";

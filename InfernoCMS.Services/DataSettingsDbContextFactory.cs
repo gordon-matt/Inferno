@@ -24,7 +24,7 @@ public class DataSettingsDbContextFactory : IDbContextFactory
         var settings = DataSettingsManager.LoadSettings();
         if (!string.IsNullOrWhiteSpace(settings.ConnectionString))
         {
-            return GetContext(settings.ProviderName, settings.ConnectionString);
+            return GetContext(settings.ProviderName, settings.ConnectionString, settings.MySqlServerVersion);
         }
 
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()
@@ -38,15 +38,15 @@ public class DataSettingsDbContextFactory : IDbContextFactory
     public DbContext GetContext(string connectionString)
     {
         var settings = DataSettingsManager.LoadSettings();
-        return GetContext(settings.ProviderName, connectionString);
+        return GetContext(settings.ProviderName, connectionString, settings.MySqlServerVersion);
     }
 
-    private static DbContext GetContext(string provider, string connectionString) =>
+    private static DbContext GetContext(string provider, string connectionString, string mySqlServerVersion) =>
         DatabaseProviders.Resolve(provider) switch
         {
             DatabaseProviders.Sqlite => new InfernoCMS.Data.Sqlite.ApplicationDbContextFactory(connectionString).GetContext(),
             DatabaseProviders.Npgsql => new InfernoCMS.Data.Npgsql.ApplicationDbContextFactory(connectionString).GetContext(),
-            DatabaseProviders.MySql => new InfernoCMS.Data.MySql.ApplicationDbContextFactory(connectionString).GetContext(),
+            DatabaseProviders.MySql => new InfernoCMS.Data.MySql.ApplicationDbContextFactory(connectionString, mySqlServerVersion).GetContext(),
             _ => new InfernoCMS.Data.Sql.ApplicationDbContextFactory(connectionString).GetContext(),
         };
 }

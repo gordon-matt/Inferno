@@ -152,6 +152,8 @@ public sealed class LanguagePackEsMX : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "Puerto" },
         { LocalizableStrings.Installation.DatabaseProvider, "Proveedor de base de datos" },
         { LocalizableStrings.Installation.DatabaseServer, "Servidor de la base de datos" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "Nombre de usuario de la base de datos" },
         { LocalizableStrings.Installation.EnterConnectionString, "Ingrese la cadena de conexión" },
         { LocalizableStrings.Installation.InstallNow, "Instalar ahora" },

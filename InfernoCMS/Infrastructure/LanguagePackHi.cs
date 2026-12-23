@@ -152,6 +152,8 @@ public sealed class LanguagePackHi : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "पोर्ट" },
         { LocalizableStrings.Installation.DatabaseProvider, "डेटाबेस प्रदाता" },
         { LocalizableStrings.Installation.DatabaseServer, "डेटाबेस सर्वर" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "डेटाबेस उपयोगकर्ता नाम" },
         { LocalizableStrings.Installation.EnterConnectionString, "कनेक्शन स्ट्रिंग दर्ज करें" },
         { LocalizableStrings.Installation.InstallNow, "अभी स्थापित करें" },

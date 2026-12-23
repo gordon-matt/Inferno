@@ -152,6 +152,8 @@ public sealed class LanguagePackAr : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "المنفذ" },
         { LocalizableStrings.Installation.DatabaseProvider, "موفر قاعدة البيانات" },
         { LocalizableStrings.Installation.DatabaseServer, "خادم قاعدة البيانات" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "اسم مستخدم قاعدة البيانات" },
         { LocalizableStrings.Installation.EnterConnectionString, "أدخل سلسلة الاتصال" },
         { LocalizableStrings.Installation.InstallNow, "التثبيت الآن" },

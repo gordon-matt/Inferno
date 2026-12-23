@@ -152,6 +152,8 @@ public sealed class LanguagePackSv : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "Port" },
         { LocalizableStrings.Installation.DatabaseProvider, "Databasprovider" },
         { LocalizableStrings.Installation.DatabaseServer, "Databasserver" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "Databasanvändarnamn" },
         { LocalizableStrings.Installation.EnterConnectionString, "Ange anslutningssträngen" },
         { LocalizableStrings.Installation.InstallNow, "Installera nu" },

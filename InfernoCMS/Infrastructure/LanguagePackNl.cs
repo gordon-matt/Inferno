@@ -152,6 +152,8 @@ public sealed class LanguagePackNl : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "Poort" },
         { LocalizableStrings.Installation.DatabaseProvider, "Databaseprovider" },
         { LocalizableStrings.Installation.DatabaseServer, "Server van de gegevensbank" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "Gebruikersnaam van de gegevensbank" },
         { LocalizableStrings.Installation.EnterConnectionString, "Voer de verbindingsreeks in" },
         { LocalizableStrings.Installation.InstallNow, "Nu installeren" },

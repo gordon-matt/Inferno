@@ -152,6 +152,8 @@ public sealed class LanguagePackHe : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "פורט" },
         { LocalizableStrings.Installation.DatabaseProvider, "ספק מסד הנתונים" },
         { LocalizableStrings.Installation.DatabaseServer, "שרת מסד הנתונים" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "שם משתמש של מסד הנתונים" },
         { LocalizableStrings.Installation.EnterConnectionString, "הזן מחרוזת חיבור" },
         { LocalizableStrings.Installation.InstallNow, "התקן עכשיו" },

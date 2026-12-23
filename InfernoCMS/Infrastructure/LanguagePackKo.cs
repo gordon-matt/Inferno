@@ -152,6 +152,8 @@ public sealed class LanguagePackKo : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "포트" },
         { LocalizableStrings.Installation.DatabaseProvider, "데이터베이스 공급자" },
         { LocalizableStrings.Installation.DatabaseServer, "데이터베이스 서버" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "데이터베이스 사용자 이름" },
         { LocalizableStrings.Installation.EnterConnectionString, "연결 문자열을 입력하세요" },
         { LocalizableStrings.Installation.InstallNow, "지금 설치" },

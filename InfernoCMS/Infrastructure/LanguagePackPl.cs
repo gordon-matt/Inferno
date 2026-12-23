@@ -152,6 +152,8 @@ public sealed class LanguagePackPl : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "Port" },
         { LocalizableStrings.Installation.DatabaseProvider, "Dostawca bazy danych" },
         { LocalizableStrings.Installation.DatabaseServer, "Serwer bazy danych" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "Nazwa użytkownika bazy danych" },
         { LocalizableStrings.Installation.EnterConnectionString, "Wprowadź ciąg połączenia" },
         { LocalizableStrings.Installation.InstallNow, "Zainstaluj teraz" },

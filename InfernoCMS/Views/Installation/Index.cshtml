@@ -10,6 +10,7 @@
     string provider = DatabaseProviders.Resolve(Model.DatabaseProvider);
     bool sqlite = provider == DatabaseProviders.Sqlite;
     bool sqlServer = provider == DatabaseProviders.SqlServer;
+    bool mySql = provider == DatabaseProviders.MySql;
     bool serverDatabase = !sqlite;
 }
 
@@ -119,6 +120,14 @@
                     @Html.TextBoxFor(m => m.DatabasePassword, new { @class = "form-control" })
                 </div>
             </div>
+            <div id="database-server-version-group" class="mb-3" style="display:@(mySql ? "block" : "none")">
+                @Html.LabelFor(m => m.DatabaseServerVersion, new { @class = "form-label" })
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fa fa-code-branch"></i></span>
+                    @Html.TextBoxFor(m => m.DatabaseServerVersion, new { @class = "form-control" })
+                </div>
+                <div class="form-text">@T[LocalizableStrings.Installation.DatabaseServerVersionHint]</div>
+            </div>
             <div class="mb-3">
                 <div class="form-check">
                     @Html.CheckBoxFor(m => m.CreateSampleData, new { @class = "form-check-input" })
@@ -170,6 +179,7 @@
             var provider = currentProvider();
             var sqlite = provider === "Sqlite";
             var sqlServer = provider === "SqlServer";
+            var mySql = provider === "MySql";
             var windows = document.getElementById("UseWindowsAuthentication").checked;
 
             document.getElementById("connection-string-group").style.display = entered ? "block" : "none";
@@ -180,6 +190,7 @@
             document.getElementById("windows-authentication-group").style.display = !entered && sqlServer ? "block" : "none";
             document.getElementById("database-username-group").style.display = !entered && !sqlite && (!sqlServer || !windows) ? "block" : "none";
             document.getElementById("database-password-group").style.display = !entered && !sqlite && (!sqlServer || !windows) ? "block" : "none";
+            document.getElementById("database-server-version-group").style.display = mySql ? "block" : "none";
         }
     </script>
 }

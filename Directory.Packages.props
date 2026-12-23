@@ -5,7 +5,7 @@
   <ItemGroup>
     <PackageVersion Include="BlogKrafter" Version="1.0.9" />
     <PackageVersion Include="BlogKrafter.Data" Version="1.0.9" />
-    <PackageVersion Include="BlogKrafter.Data.MySql" Version="1.0.9" />
+    <PackageVersion Include="BlogKrafter.Data.MySql" Version="1.0.9.1" />
     <PackageVersion Include="BlogKrafter.Data.Npgsql" Version="1.0.9" />
     <PackageVersion Include="BlogKrafter.Data.Sql" Version="1.0.9" />
     <PackageVersion Include="BlogKrafter.Data.Sqlite" Version="1.0.9" />
@@ -20,11 +20,12 @@
     <PackageVersion Include="Flatmate" Version="1.0.2" />
     <PackageVersion Include="Fluid.Core" Version="2.41.1" />
     <PackageVersion Include="Forumz" Version="1.0.3" />
-    <PackageVersion Include="Forumz.Data.MySql" Version="1.0.3" />
+    <PackageVersion Include="Forumz.Data.MySql" Version="1.0.3.1" />
     <PackageVersion Include="Forumz.Data.Npgsql" Version="1.0.3" />
     <PackageVersion Include="Forumz.Data.Sql" Version="1.0.3" />
     <PackageVersion Include="Forumz.Data.Sqlite" Version="1.0.3" />
     <PackageVersion Include="GridKrafter.Components" Version="1.0.4" />
+    <PackageVersion Include="Heroicsoft.NetForge.Data.MySql" Version="1.3.3" />
     <PackageVersion Include="MailKit" Version="4.18.2" />
     <PackageVersion Include="Hangfire.AspNetCore" Version="1.8.25" />
     <PackageVersion Include="Hangfire.PostgreSql" Version="1.21.1" />
@@ -34,24 +35,24 @@
     <PackageVersion Include="Heroicsoft.NetForge.Components" Version="1.3.3" />
     <PackageVersion Include="IdentityNexus" Version="1.2.5" />
     <PackageVersion Include="Kameleon" Version="1.0.7" />
-    <PackageVersion Include="Kameleon.Data.MySql" Version="1.0.7" />
+    <PackageVersion Include="Kameleon.Data.MySql" Version="1.0.7.1" />
     <PackageVersion Include="Kameleon.Data.Npgsql" Version="1.0.7" />
     <PackageVersion Include="Kameleon.Data.Sql" Version="1.0.7" />
     <PackageVersion Include="Kameleon.Data.Sqlite" Version="1.0.7" />
     <PackageVersion Include="Localize.Admin" Version="1.3.1" />
     <PackageVersion Include="Localize.Core" Version="1.3.1.1" />
     <PackageVersion Include="Localize.Data" Version="1.3.1" />
-    <PackageVersion Include="Localize.Data.MySql" Version="1.3.1" />
+    <PackageVersion Include="Localize.Data.MySql" Version="1.3.1.1" />
     <PackageVersion Include="Localize.Data.Npgsql" Version="1.3.1" />
     <PackageVersion Include="Localize.Data.Sql" Version="1.3.1" />
     <PackageVersion Include="Localize.Data.Sqlite" Version="1.3.1" />
     <PackageVersion Include="Localize.Services" Version="1.3.1" />
-    <PackageVersion Include="LogVue" Version="1.1.11" />
-    <PackageVersion Include="LogVue.Data.MySql" Version="1.1.11" />
-    <PackageVersion Include="LogVue.Data.Npgsql" Version="1.1.11" />
-    <PackageVersion Include="LogVue.Data.Sql" Version="1.1.11" />
-    <PackageVersion Include="LogVue.Data.Sqlite" Version="1.1.11" />
-    <PackageVersion Include="LogVue.Providers.Serilog" Version="1.1.11" />
+    <PackageVersion Include="LogVue" Version="1.1.12" />
+    <PackageVersion Include="LogVue.Data.MySql" Version="1.1.12" />
+    <PackageVersion Include="LogVue.Data.Npgsql" Version="1.1.12" />
+    <PackageVersion Include="LogVue.Data.Sql" Version="1.1.12" />
+    <PackageVersion Include="LogVue.Data.Sqlite" Version="1.1.12" />
+    <PackageVersion Include="LogVue.Providers.Serilog" Version="1.1.12" />
     <PackageVersion Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.14" />
     <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.14" />
     <PackageVersion Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.14" />
@@ -67,7 +68,7 @@
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageVersion Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
-    <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.12" />
+    <PackageVersion Include="Microting.EntityFrameworkCore.MySql" Version="10.0.14" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
     <PackageVersion Include="PageKrafter.Components" Version="1.0.10" />

@@ -152,6 +152,8 @@ public sealed class LanguagePackId : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "Port" },
         { LocalizableStrings.Installation.DatabaseProvider, "Penyedia basis data" },
         { LocalizableStrings.Installation.DatabaseServer, "Server basis data" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "Nama pengguna basis data" },
         { LocalizableStrings.Installation.EnterConnectionString, "Masukkan untai koneksi" },
         { LocalizableStrings.Installation.InstallNow, "Pasang sekarang" },

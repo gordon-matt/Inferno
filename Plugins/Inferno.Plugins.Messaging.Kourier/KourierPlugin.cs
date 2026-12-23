@@ -65,7 +65,7 @@ public sealed class KourierPlugin : PluginBase, IWebPlugin
                 services.AddKourierNpgsql(installed.ConnectionString);
                 break;
             case DatabaseProviders.MySql:
-                services.AddKourierMySql(installed.ConnectionString);
+                services.AddKourierMySql(installed.ConnectionString, installed.MySqlServerVersion);
                 break;
             default:
                 services.AddKourierSqlServer(installed.ConnectionString);

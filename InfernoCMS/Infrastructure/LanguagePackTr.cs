@@ -152,6 +152,8 @@ public sealed class LanguagePackTr : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "Bağlantı noktası" },
         { LocalizableStrings.Installation.DatabaseProvider, "Veritabanı sağlayıcısı" },
         { LocalizableStrings.Installation.DatabaseServer, "Veritabanı sunucusu" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "Veritabanı kullanıcı adı" },
         { LocalizableStrings.Installation.EnterConnectionString, "Bağlantı dizesini girin" },
         { LocalizableStrings.Installation.InstallNow, "Şimdi yükle" },

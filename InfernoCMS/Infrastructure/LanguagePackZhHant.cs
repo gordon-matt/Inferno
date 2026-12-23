@@ -152,6 +152,8 @@ public sealed class LanguagePackZhHant : ILanguagePack
         { LocalizableStrings.Installation.DatabasePort, "連接埠" },
         { LocalizableStrings.Installation.DatabaseProvider, "資料庫提供者" },
         { LocalizableStrings.Installation.DatabaseServer, "数據庫伺服器" },
+        { LocalizableStrings.Installation.DatabaseServerVersion, "Server Version" },
+        { LocalizableStrings.Installation.DatabaseServerVersionHint, "Leave blank for the latest supported MySQL version. Enter mariadb for the latest supported MariaDB version, or a value such as 10.11.6-mariadb." },
         { LocalizableStrings.Installation.DatabaseUsername, "数據庫使用者名" },
         { LocalizableStrings.Installation.EnterConnectionString, "輸入連接字符串" },
         { LocalizableStrings.Installation.InstallNow, "立即安裝" },

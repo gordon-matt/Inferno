@@ -8,22 +8,22 @@ namespace InfernoCMS.Infrastructure;
 public static class InfernoCmsDatabase
 {
     /// <summary>Registers <see cref="ApplicationDbContext"/> for <paramref name="provider"/>.</summary>
-    public static IServiceCollection AddInfernoCmsDatabase(this IServiceCollection services, string provider, string connectionString)
+    public static IServiceCollection AddInfernoCmsDatabase(this IServiceCollection services, string provider, string connectionString, string? mySqlServerVersion = null)
     {
-        services.AddDbContext<ApplicationDbContext>(options => Configure(options, provider, connectionString));
+        services.AddDbContext<ApplicationDbContext>(options => Configure(options, provider, connectionString, mySqlServerVersion));
         return services;
     }
 
     /// <summary>Creates a context for installation, before the host has registered the installed provider.</summary>
-    public static ApplicationDbContext CreateContext(string provider, string connectionString)
+    public static ApplicationDbContext CreateContext(string provider, string connectionString, string? mySqlServerVersion = null)
     {
         var options = new DbContextOptionsBuilder<ApplicationDbContext>();
-        Configure(options, provider, connectionString);
+        Configure(options, provider, connectionString, mySqlServerVersion);
         return new ApplicationDbContext(options.Options);
     }
 
     /// <summary>Applies the provider and points migrations at that provider's assembly.</summary>
-    public static void Configure(DbContextOptionsBuilder options, string provider, string connectionString)
+    public static void Configure(DbContextOptionsBuilder options, string provider, string connectionString, string? mySqlServerVersion = null)
     {
         switch (DatabaseProviders.Resolve(provider))
         {
@@ -34,7 +34,7 @@ public static class InfernoCmsDatabase
                 InfernoCMS.Data.Npgsql.ApplicationDbContextFactory.Configure(options, connectionString);
                 break;
             case DatabaseProviders.MySql:
-                InfernoCMS.Data.MySql.ApplicationDbContextFactory.Configure(options, connectionString);
+                InfernoCMS.Data.MySql.ApplicationDbContextFactory.Configure(options, connectionString, mySqlServerVersion);
                 break;
             default:
                 InfernoCMS.Data.Sql.ApplicationDbContextFactory.Configure(options, connectionString);
